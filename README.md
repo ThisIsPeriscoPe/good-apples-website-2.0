@@ -69,9 +69,11 @@ Read this first when picking the project up, from either Claude account.
   fewer case studies). A ruled grid of hairlines with + marks on each card's top corners, a header
   row with the name and a 001 number, the image, then tags and year. Cards ease up from 92% as they
   arrive. CSS only (end of style.css), so the More good ones rows on case pages match (no numbers there).
-- Zesty Paws thumb (Joey: "no actual clean vibrant product photography for zesty or switch"): the
-  supplied meadow product shot, `Desktop/Zesty Paws/Supplied Brand Assets/Figma photography (Sep 26)/SRC_P05.jpg`,
-  cropped square around the three products.
+- Zesty Paws thumb (Joey: "no actual clean vibrant product photography for zesty or switch", then of
+  the supplied meadow shot "zesty looks too ai"): a real customer review photo, a white spitz sniffing
+  an orange Pre/Post/Probiotic jar (`Desktop/Zesty Paws/Landing Page - 101 Hip & Joint/_downloaded/
+  reviews/64434a57-….jpeg`, the review photos on the Hip & Joint page we built). The supplied
+  "Figma photography (Sep 26)" set is AI imagery: don't use it on our site.
 - Switch thumb: the alpha jar with capsules from Switch's 2024 Alpha shoot (their shared Drive,
   `SN_AlphaSwitchCaps_EditsDSC04010-2.jpg`, copy in `Desktop/Good Apples/Web/Assets/Switch/2024 Alpha
   shoot (Switch Drive)/`). Alpha is a 2024 product in the black-tub pack system from our rebrand.
