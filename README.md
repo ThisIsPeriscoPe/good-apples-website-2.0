@@ -64,11 +64,11 @@ Read this first when picking the project up, from either Claude account.
   could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
 
 **Joey's calls, 1 Dec 2026 (night): home photos and services A vs B**
-- Intro photos are real candid people from our shoots: two women laughing on film at Outer Bound's
-  Baldo night (Lani Hancock, `Desktop/Archive/Outer Bound/Music/Content/07_Baldo/...00001041/000010410021_16A.jpg`),
-  the grinning BikeChain rider, Healthy Rituals over coffee and running the headland. The posed ELMNT
-  group on the rocks was rejected ("defs not that"), as were Sprout mum and baby, Kioni beach, She Means
-  Business (a cut-out on a graphic) and the Take Me smile. Studio photos are clean product shots
+- Intro photos are real candid people from our work: the Veteran Games crowd cheering at the Ninja
+  Wall (`Desktop/Veteran Games/Design Assets/Competitor Survey Email/Hero - Ninja Wall cheer (Darwin).jpg`),
+  the grinning BikeChain rider, Healthy Rituals over coffee and running the headland. Rejected: the
+  posed ELMNT group on the rocks ("defs not that"), the Outer Bound DJ film shot ("no not the dj shot"),
+  Sprout mum and baby, Kioni beach, She Means Business (a cut-out on a graphic) and the Take Me smile. Studio photos are clean product shots
   (Joey: "nice clean product shots or mockups"): ELMNT can, Kioni box, Harvest & Halo bottle, Take Me
   tin. All pre-cropped in `assets/img/home/`.
 - Services A vs B, both live on the home page. A (default):
