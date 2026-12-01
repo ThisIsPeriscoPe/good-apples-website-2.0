@@ -76,6 +76,10 @@ Read this first when picking the project up, from either Claude account.
   in a 58vw column. Markup: `.ga-sq` on the heading with the text in a `.ga-sq-in` span.
 - Services: Joey picked A of the A/B (1 Dec 2026, "Keep A"); B, its mouse trail and the `?services=b`
   switch are removed.
+- Joey, 2 Dec 2026: the "The studio / About us" row above the studio statement and the "What we
+  actually do / Start a project" row above services were "rando" and are gone (services keeps a hidden
+  heading for screen readers). About us now sits centred under the intro statement. The services rows
+  dropped their "N services" label; Start a project is left-aligned.
   - A: reconnectmethod.fr's list: four numbered rows (Brand, Digital, Content, Marketing), one giant
     squashed-caps word each; the row in view in full colour and the rest at 15%. Each row lists its
     services, then copy and a Start a project link. A 4:5 photo on the right is pinned 120px from the top

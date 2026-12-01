@@ -2774,7 +2774,10 @@ body.ga-thumb-on #ball {
 .ga-stage .ga-about-body p { margin: 0 0 1em; max-width: none; font: inherit; color: inherit; }
 .ga-stage .ga-about-body p:last-child { margin-bottom: 0; }
 .ga-stage .ga-about-cta { position: relative; z-index: 2; margin-top: clamp(24px, 2.6vw, 40px); }
-.ga-about.ga-stage { border-top: 1px solid rgba(10, 10, 10, 0.14); }
+/* Joey, 2 Dec 2026: the "The studio / About us" row above this was "rando"; it's gone, with its hairline,
+   and About us now sits centred under the intro statement instead */
+.ga-about.ga-stage { border-top: 0; }
+.ga-stage .ga-intro-cta { position: relative; z-index: 2; margin-top: clamp(24px, 2.6vw, 40px); }
 /* the old two-column studio layout and the first float pair are retired */
 .ga-about-stage, .ga-about-float, .ga-intro-label { display: none !important; }
 
@@ -2868,7 +2871,7 @@ body.ga-thumb-on #ball {
 }
 .ga-svcA-meta {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;   /* Joey, 2 Dec 2026: no "N services" label, link left-aligned */
     align-items: baseline;
     max-width: 33em;
     margin-top: clamp(22px, 2.2vw, 38px);
