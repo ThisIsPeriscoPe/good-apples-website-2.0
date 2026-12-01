@@ -2810,3 +2810,126 @@ body.ga-thumb-on #ball {
     .ga-float { display: none; }
     .ga-stage .ga-intro-lead, .ga-stage .ga-about-lead { max-width: none; }
 }
+
+/* Services A vs B (Joey, 1 Dec 2026: "maybe an a vs B?"). A shows by default; ?services=b shows B. */
+.ga-svc-b { display: none; }
+html.ga-svc-b-on .ga-svc-b { display: block; }
+html.ga-svc-b-on .ga-svc-a { display: none; }
+
+/* A: reconnectmethod.fr, measured at 1879px: numbered rows on hairlines; one giant word per row (168px =
+   8.94vw, line height 0.86; ours in the squashed Helvetica caps), the row in view in full colour and the
+   rest at 15%; a line, the copy, then a small label and an underlined link; a 4:5 photo on the right
+   (27vw wide, held 96px from the top) that changes with the row. Their colour-bar wipe is swapped for a
+   soft zoom dissolve (Joey: "instead of bar wipes maybe its something else"). main.js section 19. */
+.ga-svcA-area { padding: clamp(80px, 11vh, 170px) 0 clamp(70px, 9vh, 130px); }
+.ga-svcA {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 27vw;
+    gap: 0 6vw;
+    align-items: start;
+}
+.ga-svcA-list { list-style: none; margin: 0; padding: 0; }
+.ga-svcA-row {
+    display: grid;
+    grid-template-columns: 6vw minmax(0, 1fr);
+    padding: clamp(22px, 2vw, 36px) 0 clamp(64px, 7vw, 130px);
+    border-top: 1px solid rgba(254, 255, 248, 0.24);
+}
+.ga-svcA-num {
+    padding-top: 0.5em;
+    font: 600 13px/1.2 var(--ga-ff-ui);
+    letter-spacing: 0.02em;
+    color: rgba(254, 255, 248, 0.45);
+    transition: color .5s ease;
+}
+.ga-svcA-word {
+    margin: 0;
+    font-family: var(--ga-ff-heading);
+    font-weight: 500;
+    font-size: clamp(64px, 8.94vw, 168px);
+    line-height: 0.8;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(254, 255, 248, 0.15);
+    transition: color .6s ease;
+}
+.ga-svcA-word span { display: block; width: 200%; white-space: nowrap; transform: scaleX(0.5); transform-origin: 0 0; }
+.ga-svcA-row.is-on .ga-svcA-word { color: #FEFFF8; }
+.ga-svcA-row.is-on .ga-svcA-num { color: var(--ga-accent); }
+.ga-svcA-sub {
+    margin: clamp(18px, 1.8vw, 32px) 0 0;
+    max-width: 24em;
+    font: 500 clamp(19px, 1.9vw, 36px)/1.12 var(--ga-ff-ui);
+    letter-spacing: -0.02em;
+    color: #FEFFF8;
+}
+.ga-svcA-copy {
+    margin: clamp(12px, 1.1vw, 20px) 0 0;
+    max-width: 33em;
+    font: 400 clamp(15px, 1.05vw, 17px)/1.55 var(--ga-ff-ui);
+    color: rgba(254, 255, 248, 0.6);
+}
+.ga-svcA-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    max-width: 33em;
+    margin-top: clamp(22px, 2.2vw, 38px);
+    font: 400 13px/1.2 var(--ga-ff-ui);
+    color: rgba(254, 255, 248, 0.45);
+}
+.ga-svcA-meta a {
+    font: 500 15px/1.2 var(--ga-ff-ui);
+    color: #FEFFF8;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+.ga-svcA-meta a:hover { color: var(--ga-accent); }
+.ga-svcA-inline { display: none; }
+.ga-svcA-fig {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 0.8;
+    overflow: hidden;
+    background: #161616;
+}
+.ga-svcA-fig img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(12px);
+    transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform 1.2s cubic-bezier(.22, 1, .36, 1), filter .8s ease;
+}
+.ga-svcA-fig img.is-on { opacity: 1; transform: none; filter: none; }
+@media (max-width: 991px) {
+    .ga-svcA { grid-template-columns: minmax(0, 1fr); }
+    .ga-svcA-fig { display: none; }
+    .ga-svcA-row { grid-template-columns: 44px minmax(0, 1fr); padding-bottom: 56px; }
+    .ga-svcA-inline { display: block; width: 100%; max-width: 440px; aspect-ratio: 0.8; object-fit: cover; margin-top: 22px; }
+}
+@media (max-width: 767px) {
+    .ga-svcA-word { font-size: 22vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ga-svcA-fig img, .ga-svcA-word, .ga-svcA-num { transition: none; }
+}
+
+/* B: the list, with the service images trailing the mouse (Joey, 1 Dec 2026: the flip-through gifs were
+   "a little hectic, maybe they change as you move mouse, or its like a trail"). A new image drops at the
+   cursor for every ~120px of movement and fades as the next ones land; still mouse, no new images. */
+.ga-trail { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.ga-trail-img {
+    position: absolute;
+    width: clamp(130px, 10vw, 200px);
+    height: auto;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.86);
+    transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
+}
+.ga-trail-img.is-in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.ga-trail-img.is-out { opacity: 0; transform: translate(-50%, -38%) scale(0.94); transition: transform .8s ease, opacity .6s ease; }

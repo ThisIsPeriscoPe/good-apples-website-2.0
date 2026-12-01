@@ -63,23 +63,28 @@ Read this first when picking the project up, from either Claude account.
 - Joey is checking with Martin whether he wants more or fewer case studies; with fewer, the home
   could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
 
-**Picked up 1 Dec 2026 (night), remaining steps**
-- Done: intro photos are real candid people from our shoots (ELMNT friends on the rocks, the grinning
-  BikeChain rider, Healthy Rituals over coffee and running the headland); studio photos are clean
-  product shots (ELMNT can, Kioni box, Harvest & Halo bottle, Take Me tin). All pre-cropped in
-  `assets/img/home/` (sources: `Desktop/Archive/ELMNT/Content/06-24 - H3O Launch Shoot/Edited Photos`,
-  `Desktop/Archive/Healthy Rituals/Content/Shoot 1/Stills`, `~/BikeChain/.../Stills from video`).
-  Rejected along the way: Sprout mum and baby, Kioni beach, She Means Business (a cut-out on a graphic),
-  Take Me smile ("we can do better").
-3. Services A vs B (Joey asked twice; not built yet). A: reconnectmethod.fr list, measured: 4 rows (the
-   groups Brand / Digital / Content / Marketing), number 13px, one giant word per row (theirs 168px at
-   1879 = 8.94vw, line height 0.86; ours in the squashed Helvetica caps), the row in view full colour
-   and the rest at 15%, a line listing the group's services, the descriptions, a Start a project link;
-   a sticky 4:5 photo on the right (theirs 27vw wide, sticky top 96px) that changes with the row, with
-   a soft zoom/blur dissolve instead of their colour-bar wipe. B: the current list, with the hover
-   gifs replaced by a mouse trail (images appear as the mouse moves, one per ~90px, fade after ~0.7s;
-   Joey: the gifs are "hectic"). Show A by default and B on `?services=b`, then send Joey both links.
-4. The last push (150fbb5) has not been checked on the live site yet.
+**Joey's calls, 1 Dec 2026 (night): home photos and services A vs B**
+- Intro photos are real candid people from our shoots: two women laughing on film at Outer Bound's
+  Baldo night (Lani Hancock, `Desktop/Archive/Outer Bound/Music/Content/07_Baldo/...00001041/000010410021_16A.jpg`),
+  the grinning BikeChain rider, Healthy Rituals over coffee and running the headland. The posed ELMNT
+  group on the rocks was rejected ("defs not that"), as were Sprout mum and baby, Kioni beach, She Means
+  Business (a cut-out on a graphic) and the Take Me smile. Studio photos are clean product shots
+  (Joey: "nice clean product shots or mockups"): ELMNT can, Kioni box, Harvest & Halo bottle, Take Me
+  tin. All pre-cropped in `assets/img/home/`.
+- Services A vs B, both live on the home page. A (default):
+  https://thisisperiscope.github.io/good-apples-website-2.0/ . B: the same URL with `?services=b`.
+  - A: reconnectmethod.fr's list: four numbered rows (Brand, Digital, Content, Marketing), one giant
+    squashed-caps word each; the row in view in full colour and the rest at 15%. Each row lists its
+    services, then copy and a Start a project link. A 4:5 photo on the right is pinned 120px from the top
+    (ScrollTrigger pin) and swaps with a soft zoom/blur dissolve, not their colour-bar wipe. main.js
+    section 19. On tablets and phones the photo sits inline in each row.
+  - B: the original list, with the flip-through hover card replaced by a mouse trail. Each service's
+    images drop at the cursor every ~120px of travel, 5 at most, each fading after 0.7s; a still mouse
+    adds nothing. main.js section 13. The old card CSS (`.ga-service-thumb`) is unused now.
+  - The switch is a class on <html> set by a tiny script in the head (`ga-svc-b-on`). When Joey picks
+    one, delete the other block from index.html and its CSS.
+- Still open: Martin's call on more or fewer case studies (fewer could use Performance Lab's big
+  two-up cards).
 
 **Joey's calls, 1 Dec 2026 (evening): statements, cards, Zesty Paws and Switch**
 - Statements (home intro and studio strip), rebuilt from theperformancelab.ca measured in Chrome

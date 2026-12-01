@@ -942,198 +942,78 @@
     })();
 
     /*----------------------------------------*/
-    /*  13. Service hover thumbs
+    /*  13. Service images trail the mouse (services B)
     /*----------------------------------------*/
-    // Joey, 18 Nov: "something more interesting, maybe image thumbs on hover
-    // or something that correlate to services"; 23 Nov: no client label, no
-    // tilt, and flip through several client images per service like a gif.
-    // Hovering a service opens a card from its centre that follows the
-    // cursor and flips through that service's set (data-thumbs on each row:
-    // beautiful design and photography, never text-heavy screens). The
-    // list's own hover (green name, arrow, other rows dimming) is untouched.
-    // Mouse devices only: nothing is built or downloaded on a phone.
-    (function serviceThumbs() {
+    // Joey, 1 Dec 2026: the flip-through gifs were "a little hectic, maybe they change as you move mouse,
+    // or its like a trail". Moving over a service drops that service's images at the cursor, one for
+    // every ~120px of travel, each fading as the next lands. A still mouse adds nothing. Mouse devices
+    // only; images load when the section is close, and a row's set jumps the queue on hover.
+    (function serviceTrail() {
         const area = document.querySelector(".ga-services-area");
         if (!area) return;
         if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 992px)").matches) return;
         const rows = Array.from(area.querySelectorAll(".ga-service[data-thumbs]"));
         if (!rows.length) return;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const FRAME_MS = 280;   // close to the hero gif's pace
-
-        const box = document.createElement("div");
-        box.className = "ga-service-thumb";
-        box.setAttribute("aria-hidden", "true");
-        const card = document.createElement("div");
-        card.className = "ga-service-thumb-card";
-        box.appendChild(card);
-        // one stack of frames per service; sources are only set once the
-        // section is close, so nothing downloads for people who never get here
+        const STEP = 120, LIFE = 700, MAX = 5;   // calm: fewer, shorter-lived images (the gifs were "hectic")
         const sets = rows.map(function (r) {
-            return r.getAttribute("data-thumbs").split(",").map(function (src) {
-                const im = new Image();
-                im.alt = "";
-                im.decoding = "async";
-                im.setAttribute("data-src", src.trim());
-                card.appendChild(im);
-                return im;
+            return r.getAttribute("data-thumbs").split(",").map(function (x) { return x.trim(); });
+        });
+        const cache = {};
+        function load(src) {
+            if (!cache[src]) { const im = new Image(); im.decoding = "async"; im.src = src; cache[src] = im; }
+            return cache[src];
+        }
+        const layer = document.createElement("div");
+        layer.className = "ga-trail";
+        layer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(layer);   // outside the smoother, so position:fixed stays fixed
+
+        let row = -1, next = 0, lx = null, ly = null, travel = 0, live = [];
+        function drop(x, y) {
+            const set = sets[row];
+            if (!set) return;
+            for (let n = 0; n < set.length; n++) {
+                const k = (next + n) % set.length, im = cache[set[k]];
+                if (im && im.complete && im.naturalWidth) {
+                    next = (k + 1) % set.length;
+                    const el = document.createElement("img");
+                    el.className = "ga-trail-img";
+                    el.alt = "";
+                    el.src = im.src;
+                    el.style.left = x + "px";
+                    el.style.top = y + "px";
+                    layer.appendChild(el);
+                    live = live.filter(function (e) { return e.isConnected && !e.classList.contains("is-out"); });
+                    live.push(el);
+                    requestAnimationFrame(function () { el.classList.add("is-in"); });
+                    const fade = function (e) { e.classList.add("is-out"); setTimeout(function () { e.remove(); }, 800); };
+                    setTimeout(function () { fade(el); }, reduced ? 400 : LIFE);
+                    while (live.length > MAX) fade(live.shift());
+                    return;
+                }
+            }
+        }
+        rows.forEach(function (r, i) {
+            r.addEventListener("mouseenter", function () {
+                if (row !== i) { row = i; next = 0; sets[i].forEach(load); }
             });
         });
-        // on <body>: inside #smooth-wrapper the smoother's transform would
-        // turn position:fixed into absolute
-        document.body.appendChild(box);
-
-        // a few downloads at a time: on a slow connection 40-odd images at
-        // once split the bandwidth so finely that no card could open for many
-        // seconds. Each service's first frame goes first, then the rest, and
-        // the row being hovered jumps the queue.
-        const queue = [];
-        let inflight = 0, started = false;
-        function pump() {
-            while (inflight < 4 && queue.length) {
-                const im = queue.shift();
-                if (im.src) continue;
-                inflight++;
-                const done = function () { inflight--; pump(); };
-                im.addEventListener("load", done, { once: true });
-                im.addEventListener("error", done, { once: true });
-                im.src = im.getAttribute("data-src");
-            }
-        }
-        function load() {
-            if (started) return;
-            started = true;
-            sets.forEach(function (set) { queue.push(set[0]); });
-            sets.forEach(function (set) { set.slice(1).forEach(function (im) { queue.push(im); }); });
-            pump();
-        }
-        function prioritise(i) {
-            const mine = sets[i].filter(function (im) { return !im.src; });
-            for (let k = queue.length - 1; k >= 0; k--) {
-                if (mine.indexOf(queue[k]) > -1) queue.splice(k, 1);
-            }
-            queue.unshift.apply(queue, mine);
-            pump();
-        }
+        area.addEventListener("mousemove", function (e) {
+            if (row < 0) return;
+            if (lx === null) { lx = e.clientX; ly = e.clientY; drop(lx, ly); return; }
+            travel += Math.hypot(e.clientX - lx, e.clientY - ly);
+            lx = e.clientX; ly = e.clientY;
+            if (travel >= STEP) { travel = 0; drop(lx, ly); }
+        });
+        area.addEventListener("mouseleave", function () { row = -1; lx = null; travel = 0; });
+        // warm up each service's first two images once the section is close
         if ("IntersectionObserver" in window) {
             const io = new IntersectionObserver(function (es) {
-                if (es.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
-            }, { rootMargin: "800px 0px" });
+                if (es[0].isIntersecting) { sets.forEach(function (set) { set.slice(0, 2).forEach(load); }); io.disconnect(); }
+            }, { rootMargin: "700px 0px" });
             io.observe(area);
-        } else {
-            load();
         }
-
-        let tx = 0, ty = 0, x = 0, y = 0, on = false, want = false, raf = null;
-        let current = -1, frame = 0, flip = null, active = null;
-
-        function render() {
-            const k = reduced ? 1 : 0.18;
-            x += (tx - x) * k;
-            y += (ty - y) * k;
-            box.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-            if (on || Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4) {
-                raf = requestAnimationFrame(render);
-            } else {
-                raf = null;
-            }
-        }
-
-        // floats just above and to the right of the cursor, over the dimmed
-        // rows, so it never covers the row being hovered; flips left near the
-        // right edge and below the cursor near the top of the window
-        function aim(e) {
-            const w = box.offsetWidth, h = box.offsetHeight, gap = 24;
-            let nx = e.clientX + gap;
-            if (nx + w > window.innerWidth - 16) nx = e.clientX - w - gap;
-            let ny = e.clientY - h - gap;
-            if (ny < 16) ny = e.clientY + gap;
-            ny = Math.min(window.innerHeight - h - 16, ny);
-            tx = nx;
-            ty = ny;
-            if (!raf) raf = requestAnimationFrame(render);
-        }
-
-        // a frame only counts once it has arrived, so the card never opens as
-        // an empty box while its images are still downloading
-        function ready(im) { return im.complete && im.naturalWidth > 0; }
-
-        function open() {
-            on = true;
-            box.classList.add("is-on");
-            // the theme's cursor dot reads as a bite out of the green name
-            // under the card, and the card already follows the pointer
-            document.body.classList.add("ga-thumb-on");
-            if (!raf) raf = requestAnimationFrame(render);
-        }
-
-        function showFrame(img) {
-            if (active) active.classList.remove("is-active");
-            active = img;
-            active.classList.add("is-active");
-            if (want && !on) open();
-        }
-
-        // Joey: "make it gif through a bunch of different client images
-        // related to that service". Each service flips through its own set.
-        function show(i, e) {
-            load();
-            prioritise(i);
-            want = true;
-            if (!on) {
-                // first row entered: open where the cursor is, no fly-in
-                aim(e);
-                x = tx;
-                y = ty;
-            }
-            if (i === current) {
-                if (active && ready(active)) open();
-                return;
-            }
-            current = i;
-            frame = 0;
-            clearInterval(flip);
-            flip = null;
-            const set = sets[i], first = set[0];
-            if (ready(first)) {
-                showFrame(first);
-            } else {
-                // keep what is showing until this set's first frame lands,
-                // unless the flip has already moved on to a later one
-                first.addEventListener("load", function () {
-                    if (want && current === i && set.indexOf(active) < 1) showFrame(first);
-                }, { once: true });
-            }
-            if (!reduced && set.length > 1) {
-                flip = setInterval(function () {
-                    // the next frame that has arrived; skip any still on the way
-                    for (let n = 1; n <= set.length; n++) {
-                        const k = (frame + n) % set.length;
-                        if (ready(set[k])) { frame = k; showFrame(set[k]); return; }
-                    }
-                }, FRAME_MS);
-            }
-        }
-
-        function hide() {
-            want = false;
-            on = false;
-            box.classList.remove("is-on");
-            document.body.classList.remove("ga-thumb-on");
-            clearInterval(flip);
-            flip = null;
-            current = -1;
-        }
-
-        rows.forEach(function (r, i) {
-            r.addEventListener("mouseenter", function (e) { show(i, e); });
-            r.addEventListener("mouseleave", function (e) {
-                const to = e.relatedTarget;
-                if (!to || !to.closest || !to.closest(".ga-service[data-thumbs]")) hide();
-            });
-        });
-        area.addEventListener("mousemove", aim);
-        area.addEventListener("mouseleave", hide);
     })();
 
     /*----------------------------------------*/
@@ -1550,6 +1430,55 @@
         window.addEventListener("resize", function () { columns(); onScroll(); });
         if (window.gsap) gsap.ticker.add(update);
         update();
+    })();
+
+    /*----------------------------------------*/
+    /*  19. Services A: the row in view leads
+    /*----------------------------------------*/
+    // reconnectmethod.fr, measured: the row whose top has passed the middle of the window is in full colour
+    // (the others sit at 15%), and the photo on the right, held near the top of the window, swaps to that
+    // row's image. Joey asked for something other than their colour-bar wipe, so it's a soft zoom
+    // dissolve (CSS). The photo is pinned with ScrollTrigger, since CSS sticky can't work inside the
+    // smoother's moving content.
+    (function servicesA() {
+        const wrap = document.querySelector(".ga-svcA");
+        if (!wrap) return;
+        const rows = Array.from(wrap.querySelectorAll(".ga-svcA-row"));
+        const fig = wrap.querySelector(".ga-svcA-fig");
+        const imgs = fig ? Array.from(fig.querySelectorAll("img")) : [];
+        let cur = 0, ticking = false;
+        function set(i) {
+            if (i === cur) return;
+            cur = i;
+            rows.forEach(function (r, k) { r.classList.toggle("is-on", k === i); });
+            imgs.forEach(function (im, k) { im.classList.toggle("is-on", k === i); });
+        }
+        function pick() {
+            ticking = false;
+            if (wrap.offsetParent === null) return;           // version B is showing
+            const line = window.innerHeight * 0.55;
+            let best = 0;
+            rows.forEach(function (r, k) { if (r.getBoundingClientRect().top < line) best = k; });
+            set(best);
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        if (window.gsap) gsap.ticker.add(pick);
+        pick();
+
+        // hold the photo 120px from the top while the list scrolls past it (desktop layout only)
+        if (fig && window.ScrollTrigger && window.matchMedia("(min-width: 992px)").matches) {
+            const TOP = 120;
+            ScrollTrigger.create({
+                trigger: wrap,
+                start: "top top+=" + TOP,
+                end: function () { return "bottom top+=" + (TOP + fig.offsetHeight); },
+                pin: fig,
+                pinSpacing: false,
+                invalidateOnRefresh: true
+            });
+        }
     })();
 
 })();

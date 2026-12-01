@@ -16,12 +16,14 @@
         // running by setting this flag, and if it never does (stale cached copy,
         // blocked script) the hidden state is dropped so nothing stays invisible.
         document.documentElement.classList.add("ga-fades");
+        // services A vs B: ?services=b shows version B (Joey, 1 Dec 2026)
+        if (/[?&]services=b(&|$)/.test(location.search)) document.documentElement.classList.add("ga-svc-b-on");
         setTimeout(function () {
             if (!window.gaFadesReady) document.documentElement.classList.remove("ga-fades");
         }, 5000);
     </script>
-    <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css?v=20261201h">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201h">
+    <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css?v=20261201j">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201j">
     <link rel="preload" as="image" href="assets/img/splash/apple.webp" type="image/webp" fetchpriority="high">
 </head>
 
@@ -394,8 +396,70 @@
 
 
 
-            <!-- services start -->
-            <div class="ga-services-area ga-dark" id="services">
+            <!-- services start: A vs B (Joey, 1 Dec 2026: "maybe an a vs B?"). A by default, B on ?services=b -->
+            <div class="ga-svc" id="services">
+            <!-- A: reconnectmethod.fr list. The row in view in full colour, the rest at 15%; the photo on the
+                 right follows the row and changes with a soft zoom dissolve (main.js section 19) -->
+            <div class="ga-svcA-area ga-dark ga-svc-a">
+                <div class="container container-1830">
+                    <div class="ga-goods-head">
+                        <h2 class="ga-goods-title">What we actually do</h2>
+                        <a class="ga-box" href="contact.html">Start a project</a>
+                    </div>
+                    <div class="ga-svcA">
+                    <ol class="ga-svcA-list">
+                        <li class="ga-svcA-row is-on">
+                            <span class="ga-svcA-num">01</span>
+                            <div class="ga-svcA-body">
+                                <h3 class="ga-svcA-word"><span>Brand</span></h3>
+                                <p class="ga-svcA-sub">Brand Identity / Packaging Design</p>
+                                <p class="ga-svcA-copy">Names, marks and systems that still hold up three years and forty touchpoints later. Concept through to print ready artwork, built for the shelf it actually has to survive.</p>
+                                <img class="ga-svcA-inline" src="assets/img/services/02-1.jpg" alt="" loading="lazy" decoding="async">
+                                <div class="ga-svcA-meta"><span>2 services</span><a href="contact.html">Start a project</a></div>
+                            </div>
+                        </li>
+                        <li class="ga-svcA-row">
+                            <span class="ga-svcA-num">02</span>
+                            <div class="ga-svcA-body">
+                                <h3 class="ga-svcA-word"><span>Digital</span></h3>
+                                <p class="ga-svcA-sub">Websites and Shopify / Email and CRM</p>
+                                <p class="ga-svcA-copy">Sites that load fast, read clearly and don't need a manual. Budget build or fully bespoke. Flows and campaigns that sound like a person wrote them, because one did.</p>
+                                <img class="ga-svcA-inline" src="assets/img/services/03-3.jpg" alt="" loading="lazy" decoding="async">
+                                <div class="ga-svcA-meta"><span>2 services</span><a href="contact.html">Start a project</a></div>
+                            </div>
+                        </li>
+                        <li class="ga-svcA-row">
+                            <span class="ga-svcA-num">03</span>
+                            <div class="ga-svcA-body">
+                                <h3 class="ga-svcA-word"><span>Content</span></h3>
+                                <p class="ga-svcA-sub">Photography and Art Direction / Video and Motion / 3D and Product Renders</p>
+                                <p class="ga-svcA-copy">Shoots run end to end, from the moodboard to the files your team can actually use. Animation and edits that make a complicated thing land in about six seconds. Product shots before the product exists, close enough that nobody asks.</p>
+                                <img class="ga-svcA-inline" src="assets/img/services/05-2.jpg" alt="" loading="lazy" decoding="async">
+                                <div class="ga-svcA-meta"><span>3 services</span><a href="contact.html">Start a project</a></div>
+                            </div>
+                        </li>
+                        <li class="ga-svcA-row">
+                            <span class="ga-svcA-num">04</span>
+                            <div class="ga-svcA-body">
+                                <h3 class="ga-svcA-word"><span>Marketing</span></h3>
+                                <p class="ga-svcA-sub">Ad Creative / Print and Merch / Decks and Sales Collateral</p>
+                                <p class="ga-svcA-copy">Assets built for paid and organic, in the formats each channel really wants. Signage, uniforms, stationery and merch people keep rather than bin. Pitch decks and one pagers that carry the room when you aren't in it.</p>
+                                <img class="ga-svcA-inline" src="assets/img/services/09-1.jpg" alt="" loading="lazy" decoding="async">
+                                <div class="ga-svcA-meta"><span>3 services</span><a href="contact.html">Start a project</a></div>
+                            </div>
+                        </li>
+                    </ol>
+                    <figure class="ga-svcA-fig" aria-hidden="true">
+                        <img class="is-on" src="assets/img/services/02-1.jpg" alt="" loading="lazy" decoding="async">
+                        <img src="assets/img/services/03-3.jpg" alt="" loading="lazy" decoding="async">
+                        <img src="assets/img/services/05-2.jpg" alt="" loading="lazy" decoding="async">
+                        <img src="assets/img/services/09-1.jpg" alt="" loading="lazy" decoding="async">
+                    </figure>
+                    </div>
+                </div>
+            </div>
+            <!-- B: the list, with images that trail the mouse instead of the flip-through card (main.js section 13) -->
+            <div class="ga-services-area ga-dark ga-svc-b">
                 <div class="container container-1830">
                     <div class="ga-goods-head">
                         <h2 class="ga-goods-title">What we actually do</h2>
@@ -496,6 +560,7 @@
 
                 </div>
             </div>
+            </div>
             <!-- services end -->
 
             <!-- studio strip start -->
@@ -564,10 +629,10 @@
         </div>
     </div>
 
-    <script src="assets/vendor/gsap.min.js?v=20261201h"></script>
-    <script src="assets/vendor/ScrollTrigger.min.js?v=20261201h"></script>
-    <script src="assets/vendor/ScrollSmoother.min.js?v=20261201h"></script>
-    <script src="assets/js/main.js?v=20261201h"></script>
+    <script src="assets/vendor/gsap.min.js?v=20261201j"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js?v=20261201j"></script>
+    <script src="assets/vendor/ScrollSmoother.min.js?v=20261201j"></script>
+    <script src="assets/js/main.js?v=20261201j"></script>
 </body>
 
 </html>
