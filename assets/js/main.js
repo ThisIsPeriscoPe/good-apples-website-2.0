@@ -1477,4 +1477,79 @@
         });
     })();
 
+    /*----------------------------------------*/
+    /*  17. Statement photos at their own speeds
+    /*----------------------------------------*/
+    // Measured off theperformancelab.ca: the statement scrolls normally and the photos round it
+    // move at 1.03x to 1.35x the scroll, so they slide past the type and the layout keeps changing.
+    // data-rate is that multiple. Only transforms move, so nothing reflows.
+    (function statementFloats() {
+        const floats = Array.from(document.querySelectorAll(".ga-float[data-rate]"));
+        if (!floats.length) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let ticking = false;
+        function update() {
+            ticking = false;
+            const vh = window.innerHeight;
+            floats.forEach(function (el) {
+                if (el.offsetParent === null) return;           // hidden on phones
+                const stage = el.parentElement.getBoundingClientRect();
+                const centre = stage.top + stage.height / 2 - vh / 2;   // 0 when the stage is centred
+                const rate = parseFloat(el.getAttribute("data-rate")) || 1;
+                el.style.transform = "translate3d(0," + (centre * (rate - 1)).toFixed(1) + "px,0)";
+            });
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        if (window.ScrollTrigger) ScrollTrigger.addEventListener("refresh", update);
+        // ScrollSmoother moves the content with a transform rather than the window, so follow its ticker too
+        if (window.gsap) gsap.ticker.add(update);
+        update();
+    })();
+
+    /*----------------------------------------*/
+    /*  18. Work cards rise into place
+    /*----------------------------------------*/
+    // Measured off theperformancelab.ca: a card sits at scale 0.90 and 320px low while its top is
+    // ~1.5 window heights down, and eases to 1 / 0px by the time its top reaches the middle of the
+    // window (0.954 at 0.98vh, 0.984 at 0.76vh, 0.997 at 0.61vh: an ease-out). Cards later in a row
+    // trail by a fraction of a window, so a row lands one card after another.
+    (function workCardsRise() {
+        const cards = Array.from(document.querySelectorAll(".ga-work-grid .ga-work-item"));
+        if (!cards.length) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // fitted to their samples (scale 0.954 at 0.98vh, 0.984 at 0.76vh, 0.997 at 0.61vh, settled at
+        // 0.5vh): starts at 1.25 window heights with an ease-out quad; later columns trail 0.1vh
+        const START = 1.25, END = 0.5;          // card top, in window heights
+        let ticking = false, cols = 4;
+        function columns() {
+            const grid = cards[0].parentElement;
+            const t = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+            cols = Math.max(1, t);
+        }
+        function update() {
+            ticking = false;
+            const vh = window.innerHeight;
+            cards.forEach(function (c, i) {
+                const col = i % cols;
+                const st = START - col * 0.1, en = END - col * 0.05;   // later columns trail
+                const top = c.parentElement.getBoundingClientRect().top + c.offsetTop;   // untransformed top
+                let p = (st - top / vh) / (st - en);
+                p = Math.min(1, Math.max(0, p));
+                const e = 1 - Math.pow(1 - p, 2);          // ease-out
+                const s = 0.9 + 0.1 * e;
+                // their 320px drop is 43% of a 752px card; keep that ratio for our smaller cards
+                const y = c.offsetHeight * 0.43 * (1 - e);
+                c.style.transform = p >= 1 ? "" : "translate3d(0," + y.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+            });
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        columns();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () { columns(); onScroll(); });
+        if (window.gsap) gsap.ticker.add(update);
+        update();
+    })();
+
 })();

@@ -63,24 +63,34 @@ Read this first when picking the project up, from either Claude account.
 - Joey is checking with Martin whether he wants more or fewer case studies; with fewer, the home
   could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
 
-**Joey's calls, 1 Dec 2026 (later): work cards, Zesty Paws and Switch thumbs**
-- Work cards take theperformancelab.ca's card style (Joey: "perhaps the styling and motion can still
-  be applied on the little cards we currently have"; he may move to their big cards if Martin wants
-  fewer case studies). A ruled grid of hairlines with + marks on each card's top corners, a header
-  row with the name and a 001 number, the image, then tags and year. Cards ease up from 92% as they
-  arrive. CSS only (end of style.css), so the More good ones rows on case pages match (no numbers there).
-- Zesty Paws thumb (Joey: "no actual clean vibrant product photography for zesty or switch", then of
-  the supplied meadow shot "zesty looks too ai"): a real customer review photo, a white spitz sniffing
-  an orange Pre/Post/Probiotic jar (`Desktop/Zesty Paws/Landing Page - 101 Hip & Joint/_downloaded/
-  reviews/64434a57-….jpeg`, the review photos on the Hip & Joint page we built). The supplied
-  "Figma photography (Sep 26)" set is AI imagery: don't use it on our site.
-- Switch thumb: the alpha jar with capsules from Switch's 2024 Alpha shoot (their shared Drive,
-  `SN_AlphaSwitchCaps_EditsDSC04010-2.jpg`, copy in `Desktop/Good Apples/Web/Assets/Switch/2024 Alpha
-  shoot (Switch Drive)/`). Alpha is a 2024 product in the black-tub pack system from our rebrand.
-  Their 2022–23 lifestyle shots of our tubs only exist online at 360px; "Collagen photos 1008.jpg"
-  on Drive is the old pre-rebrand packaging, don't use it.
-- Footer apples land on GOOD PEOPLE MAKE and roll off to the right (they're nudged while touching
-  the type). On phones the footer line is 12.5vw with room underneath, and 4 apples fall, not 7.
+**Joey's calls, 1 Dec 2026 (evening): statements, cards, Zesty Paws and Switch**
+- Statements (home intro and studio strip), rebuilt from theperformancelab.ca measured in Chrome
+  (spec in `Claude tools/type-spec.md`). Joey: Martin "doesn't like scattered text... body should sit
+  centred underneath", "who we are label not needed", "only like 2 images", "lets chat is like anchored
+  to the footer". Now: statement centred, body centred under it, Let's chat under that inside the
+  section, four work photos round each statement. The statement itself stays still; the photos scroll
+  at 1.35x, 1.14x, 1.03x and 1.2x the page (their measured rates), main.js section 17. Photos hide on
+  phones; at tablet width the body narrows to 24em so they never touch it. The intro's photos are
+  people, not product (Joey: product shots "contradict the statement"): Sprout mum and baby, Kioni at
+  the beach, She Means Business, Take Me's smile. The studio strip keeps its mix.
+- Work cards: the ruled Performance Lab boxes (hairlines, + corners, 001 numbers) were tried and dropped
+  (Joey: "too techy gridy... keep the motion but keep the og styling"). The original goods-grid look is
+  back; the motion is theirs: each card rises from 90% and ~43% of its height lower, fitted to their
+  samples (starts when its top is 1.25 window heights down, settled by half way, ease-out; later columns
+  trail by 0.1 window heights). main.js section 18.
+- Zesty Paws thumb (Joey: "can you not find a shot like this but without the type overlay?", "probs
+  need product in it"): the Zesty Pause studio shot, a chocolate lab with the Hip & Joint Bites jar on
+  orange, from @zestypaws Instagram post DYfHArZkTK3 (slide 1 is a video; its 720x900 cover was used).
+  The "Zesty Pause" type was removed with Photoshop content-aware fill, scripted
+  (`Desktop/Good Apples/Web/Assets/Zesty Paws retouch/caf3.jsx`; result `Zesty Pause lab, type removed
+  (Photoshop CAF) 720x900.png`). Earlier picks rejected: the supplied "Figma photography (Sep 26)" set is
+  AI imagery ("too ai"), and the customer review phone photo ("are you joking"). Nothing cleaner exists:
+  Zesty Paws' own sites and Instagram only have type-covered versions of this shoot.
+- Switch thumb: Joey's pick of three @switch_nutrition posts (CnF9HfyLmZu keto, CtpPOOxgE5_ thermal,
+  CjrAqD1JZjw adrenal); the thermal tub, sharp and centred, is the thumb. Copies in
+  `Desktop/Good Apples/Web/Assets/Switch/Instagram (Joey picks, 1 Dec)/`.
+- Scripting Photoshop: run JSX through `osascript` with `do javascript` given the script TEXT (read the
+  file as UTF-8), not a file reference, and keep files outside /private/tmp (Photoshop can't read it).
 
 **Joey's calls, 1 Dec 2026: splash apple, home statements, black footer with apples**
 - Splash apple (Joey: "too juicy and polished... still photorealistic and high quality, but less shiny";
