@@ -53,6 +53,23 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 1 Dec 2026 (later): work cards, Zesty Paws and Switch thumbs**
+- Work cards take theperformancelab.ca's card style (Joey: "perhaps the styling and motion can still
+  be applied on the little cards we currently have"; he may move to their big cards if Martin wants
+  fewer case studies). A ruled grid of hairlines with + marks on each card's top corners, a header
+  row with the name and a 001 number, the image, then tags and year. Cards ease up from 92% as they
+  arrive. CSS only (end of style.css), so the More good ones rows on case pages match (no numbers there).
+- Zesty Paws thumb (Joey: "no actual clean vibrant product photography for zesty or switch"): the
+  supplied meadow product shot, `Desktop/Zesty Paws/Supplied Brand Assets/Figma photography (Sep 26)/SRC_P05.jpg`,
+  cropped square around the three products.
+- Switch thumb: the alpha jar with capsules from Switch's 2024 Alpha shoot (their shared Drive,
+  `SN_AlphaSwitchCaps_EditsDSC04010-2.jpg`, copy in `Desktop/Good Apples/Web/Assets/Switch/2024 Alpha
+  shoot (Switch Drive)/`). Alpha is a 2024 product in the black-tub pack system from our rebrand.
+  Their 2022–23 lifestyle shots of our tubs only exist online at 360px; "Collagen photos 1008.jpg"
+  on Drive is the old pre-rebrand packaging, don't use it.
+- Footer apples land on GOOD PEOPLE MAKE and roll off to the right (they're nudged while touching
+  the type). On phones the footer line is 12.5vw with room underneath, and 4 apples fall, not 7.
+
 **Joey's calls, 1 Dec 2026: splash apple, home statements, black footer with apples**
 - Splash apple (Joey: "too juicy and polished... still photorealistic and high quality, but less shiny";
   he picked a Granny Smith on a checkerboard): it is beam's "Green apple png fruit sticker" on
