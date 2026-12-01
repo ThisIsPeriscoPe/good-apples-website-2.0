@@ -2946,3 +2946,58 @@ body.ga-thumb-on #ball {
 @media (max-width: 767px) {
     .ga-stage .ga-sq { width: 100%; font-size: 15vw !important; }
 }
+
+/* Studio page, rebuilt (Joey, 2 Dec 2026: "studio page needs work. its just all walls and grids of text").
+   Built from the home page's parts: a narrow-caps statement with drifting photos, a full-bleed photo with
+   parallax (ScrollSmoother data-speed="auto"), the values as the services list (the value in view lit,
+   a pinned photo per value), how we work as three short steps, and a sign-off with two photos. */
+.ga-project-page .ga-studio-top { padding-bottom: 0; }
+.ga-studio-hero-area { padding-top: clamp(10px, 2vw, 40px); }
+.ga-studio-facts { position: relative; z-index: 2; margin: clamp(20px, 2vw, 32px) 0 0; font: 400 13px/1.4 var(--ga-ff-ui); color: #8a8a86; text-align: center; }
+.ga-studio-facts span { display: inline-block; white-space: nowrap; }
+.ga-studio-facts span:not(:last-child)::after { content: "/"; margin: 0 0.35em 0 0.6em; color: #c9c9c4; }
+.ga-band { position: relative; height: clamp(300px, 72vh, 800px); overflow: hidden; background: #1b1b1b; }
+.ga-band img { display: block; width: 100%; height: 130%; object-fit: cover; object-position: 50% 62%; }
+.ga-values .ga-svcA-word { font-size: clamp(56px, 7.2vw, 138px); }
+.ga-values .ga-svcA-word span { white-space: normal; }
+.ga-values .ga-svcA-copy { max-width: 25em; margin-top: clamp(16px, 1.6vw, 28px); font-size: clamp(17px, 1.35vw, 23px); line-height: 1.42; color: rgba(254, 255, 248, 0.72); }
+.ga-runs-area { padding: clamp(90px, 11vw, 200px) 0 clamp(30px, 4vw, 70px); }
+.ga-runs.ga-stage { padding-top: 0; padding-bottom: 0; }
+.ga-runs-steps {
+    list-style: none;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(20px, 3vw, 48px);
+    margin: clamp(56px, 6vw, 110px) 0 0;
+    padding: 0;
+    text-align: left;
+}
+.ga-runs-steps li { padding-top: 18px; border-top: 1px solid rgba(10, 10, 10, 0.14); }
+.ga-runs-num { display: block; font: 600 13px/1.2 var(--ga-ff-ui); color: #8a8a86; }
+.ga-runs-title {
+    margin: 16px 0 0;
+    font-family: var(--ga-ff-heading);
+    font-weight: 500;
+    font-size: clamp(36px, 3.6vw, 66px);
+    line-height: 0.82;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #0A0A0A;
+}
+.ga-runs-title > span { display: block; width: 200%; transform: var(--ga-squash); transform-origin: 0 0; }   /* child only: the reveal wraps each word in spans too */
+.ga-runs-steps p { margin: 16px 0 0; max-width: 24em; font: 400 clamp(15px, 1.05vw, 17px)/1.55 var(--ga-ff-ui); color: #55554f; }
+.ga-kettle-area { overflow: hidden; padding: clamp(40px, 6vw, 110px) 0 clamp(100px, 12vw, 220px); }
+.ga-kettle.ga-stage { padding-top: clamp(80px, 9vw, 170px); padding-bottom: clamp(40px, 5vw, 90px); }
+.ga-kettle .ga-float-a { left: 2%; top: 4%; width: 14vw; aspect-ratio: 1.38; }
+.ga-kettle .ga-float-c { right: 4%; top: 40%; bottom: auto; width: 10vw; aspect-ratio: 0.8; }
+@media (max-width: 991px) {
+    .ga-runs-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .ga-kettle .ga-float-a { width: 18vw; }
+    .ga-kettle .ga-float-c { width: 13vw; }
+}
+@media (max-width: 767px) {
+    .ga-band { height: 54vh; }
+    .ga-band img { object-position: 26% 60%; }   /* keep the woman in frame on a narrow screen */
+    .ga-values .ga-svcA-word { font-size: 17vw; }
+}

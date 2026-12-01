@@ -63,6 +63,25 @@ Read this first when picking the project up, from either Claude account.
 - Joey is checking with Martin whether he wants more or fewer case studies; with fewer, the home
   could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
 
+**Joey's calls, 2 Dec 2026: studio page rebuilt**
+- Joey: "studio page needs work. its just all walls and grids of text. you got lazy there pal". Rebuilt
+  from the home page's parts, top to bottom:
+  1. Crumbs, then the hook as a narrow-caps H1 ("A small creative studio on the Gold Coast. Ten years
+     in, still no account layer.") with four drifting photos (Volkanovski with the Volk Bar, Healthy
+     Rituals coffee in the trees, the Kioni bottle on a rock, the Healthy Rituals headland), the 2016
+     paragraph centred under it, and a facts line (Est. 2016 / Burleigh Heads / Kombumerri Country /
+     Part of PeriscoPe).
+  2. A full-bleed Healthy Rituals sunset with parallax (ScrollSmoother `data-speed="auto"`).
+  3. The five values as the services list: the value in view lit, a pinned photo per value (superfood
+     pour, glass coffee for transparency, beach yoga, the handstand, the ELMNT man with his dog).
+  4. "We would rather understand the business than collect a brief." with three short steps (A
+     conversation first / Made in the open / Handed over properly), trimmed from the old paragraphs.
+  5. "The kettle is on." sign-off with a Start a project box and two photos.
+- Photos are pre-cropped in `assets/img/studio/` (sources: `Desktop/Archive/Healthy Rituals/Content/
+  Shoot 1/Stills`, `Desktop/Archive/ELMNT/Content/06-24 - H3O Launch Shoot/Edited Photos`, and the
+  CMBT and Kioni work images). The old values grid and the "How it actually runs" paragraphs are gone;
+  their CSS (`.ga-studio-values*`, `.ga-studio-runs-area`) is unused.
+
 **Joey's calls, 1 Dec 2026 (night): home photos and services A vs B**
 - Intro photos are real candid people from our work: the Veteran Games crowd cheering at the Ninja
   Wall (`Desktop/Veteran Games/Design Assets/Competitor Survey Email/Hero - Ninja Wall cheer (Darwin).jpg`),
