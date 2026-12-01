@@ -1406,4 +1406,94 @@
         }
     })();
 
+    /*----------------------------------------*/
+    /*  20. Smooth, eased jumps to sections
+    /*----------------------------------------*/
+    // Joey, 2 Dec 2026: "when you hit work in nav it just jump cuts to work section. a nicer smooth scroll
+    // would be nice, with some easing". Any link to a section on the same page (Work, Services, the menu)
+    // glides there with easing: ScrollSmoother's own smoothing on desktop, a 1.4s ease-in-out elsewhere.
+    // Arriving from another page with a #hash glides there once the page has settled.
+    (function smoothAnchors() {
+        const DURATION = 1.4;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function samePage(url) {
+            const strip = function (p) { return p.replace(/index\.html$/, ""); };
+            return url.origin === location.origin && strip(url.pathname) === strip(location.pathname);
+        }
+        function targetOf(a) {
+            const href = a.getAttribute("href");
+            if (!href || href.indexOf("#") < 0) return null;
+            const url = new URL(href, location.href);
+            if (!samePage(url) || url.hash.length < 2) return null;
+            return document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        }
+        function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function go(el) {
+            const smoother = window.ScrollSmoother && ScrollSmoother.get();
+            if (smoother) {
+                // ScrollSmoother's own eased scroll (its 1.35s smoothing); tweening its scrollTop by hand
+                // fought the smoother and snapped back
+                smoother.scrollTo(el, !reduced, "top top");
+                return;
+            }
+            const start = window.scrollY;
+            const end = el.getBoundingClientRect().top + start;
+            if (reduced) { window.scrollTo(0, end); return; }
+            const t0 = performance.now();
+            requestAnimationFrame(function step(now) {
+                const p = Math.min(1, (now - t0) / (DURATION * 1000));
+                window.scrollTo(0, start + (end - start) * easeInOut(p));
+                if (p < 1) requestAnimationFrame(step);
+            });
+        }
+        document.addEventListener("click", function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const a = e.target.closest && e.target.closest("a[href*='#']");
+            if (!a) return;
+            const el = targetOf(a);
+            if (!el) return;
+            e.preventDefault();
+            go(el);
+            if (history.replaceState) history.replaceState(null, "", "#" + el.id);
+        });
+        if (location.hash.length > 1) {
+            const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (el) window.addEventListener("load", function () { setTimeout(function () { go(el); }, 500); });
+        }
+    })();
+
+    /*----------------------------------------*/
+    /*  21. How we work: sideways sequence (studio)
+    /*----------------------------------------*/
+    // The section pins and the track slides left as you scroll down: the statement, then the three steps.
+    // Each giant number drifts a little slower than its panel (containerAnimation), so the layers separate.
+    // Phones and reduced motion get the stacked layout from the CSS instead.
+    (function hSteps() {
+        const wrap = document.querySelector(".ga-hsteps");
+        const track = wrap && wrap.querySelector(".ga-hsteps-track");
+        if (!track || !window.gsap || !window.ScrollTrigger) return;
+        if (!window.matchMedia("(min-width: 768px)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+        const slide = gsap.to(track, {
+            x: function () { return -distance(); },
+            ease: "none",
+            scrollTrigger: {
+                trigger: wrap,
+                start: "top top",
+                end: function () { return "+=" + distance(); },
+                pin: true,
+                scrub: 0.8,
+                invalidateOnRefresh: true
+            }
+        });
+        track.querySelectorAll(".ga-hstep-num").forEach(function (num) {
+            gsap.fromTo(num, { xPercent: 18 }, {
+                xPercent: -18,
+                ease: "none",
+                scrollTrigger: { trigger: num.parentElement, containerAnimation: slide, start: "left right", end: "right left", scrub: true }
+            });
+        });
+    })();
+
 })();

@@ -7,7 +7,7 @@ the folder over HTTP (the fonts need a real origin, so `file://` won't do).
 python3 -m http.server 4321
 ```
 
-## Handoff (updated 1 Dec 2026)
+## Handoff (updated 2 Dec 2026)
 
 Read this first when picking the project up, from either Claude account.
 
@@ -53,15 +53,44 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
-**Next up (Joey, 1 Dec 2026, not started)**
-- Services as a list like reconnectmethod.fr: numbered rows (01, 02) with one huge word each, the
-  active row dark and the rest light grey, a line and a short description under each, and a
-  sticky photo on the right that changes with the row. Joey: "instead of bar wipes maybe its
-  something else", so pick a different reveal than their colour-bar wipe.
-- Also from Joey earlier: the services hover thumbnails are "a little hectic"; he suggested they
-  change as the mouse moves, or leave a trail. Fold this into the services rebuild.
-- Joey is checking with Martin whether he wants more or fewer case studies; with fewer, the home
-  could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
+**Open (2 Dec 2026)**
+- Joey to pick the home services photos from the sheet (one number per group), then swap them in (see below).
+- Martin's call on more or fewer case studies (fewer could use Performance Lab's big two-up cards).
+- The 1 Dec "next up" (services as a reconnectmethod.fr list, the "hectic" hover thumbnails) is done: services A, live.
+
+**Joey's calls, 2 Dec 2026 (evening): About page second pass, nav on every page, smooth scroll**
+- Joey on the studio page: "top padding a bit excessive", the value photos "a bit random", "not sure about
+  the healthy rituals full bleed image", the row of three steps "feels a bit lazy and claude defaulty", the
+  sign-off "not needed at all", the facts line "dont really need this", and "theres no nav menu on about?".
+- Now, top to bottom: crumbs; the hook with its four photos and the 2016 paragraph (tighter top:
+  `.ga-studio-hero-area .ga-intro.ga-stage`, 28-64px, shared with contact); the five values type only
+  (number, the value in giant squashed caps on one line, its line of copy in a right column; the one in view
+  lit, the rest at 15%, like Good Room's lists); then "How we work" as a sideways sequence: the section pins
+  and the track slides left as you scroll, the statement first, then 01 / 02 / 03 panels, each with a giant
+  pale number drifting slower than its panel. main.js section 21, CSS `.ga-hsteps`. Phones and reduced
+  motion get the panels stacked. The sunset band, value photos, facts line and sign-off are gone (photos binned).
+- Nav boxes (Work / Studio / Contact, the current page in black) are on every page now: studio, contact
+  and the 20 case pages, not just home.
+- Clicking Work (or any link to a section on the same page) glides there with easing instead of jumping:
+  main.js section 20. Desktop uses ScrollSmoother's own `scrollTo`; a hand-made tween fought the smoother
+  and snapped back, so don't go back to that. Elsewhere an eased 1.4s scroll; instant with reduced motion.
+- Footer apples: on phones a tilted apple resting on the right wall poked out and let the page pan
+  sideways. The apple layer now clips sideways only (`.ga-apples { overflow-x: clip }`).
+- Home services photos: Joey asked for a bank to pick from. Sheet sent 2 Dec:
+  `Desktop/Good Apples/Web/Assets/Site previews/Services image options (2 Dec).png` (B1-B12 Brand, D1-D10
+  Digital, C1-C12 Content, M1-M12 Marketing; the photos on the site now are B1, D1, C1, M1). The source file
+  for each number is in `Services image options (2 Dec) - file list.txt` beside it, one per line in sheet
+  order (line 1 = B1, line 13 = D1, line 23 = C1, line 35 = M1). Waiting on his picks; crop each to 4:5 and
+  swap both images in its row (`.ga-svcA-inline` and `.ga-svcA-fig`).
+
+**Joey's calls, 2 Dec 2026 (later): contact rebuilt, no "kettle is on"**
+- Joey: "contact page. similar kind of deal. doesn't need that much text", and "kettle is on doesn't make
+  any sense to me. not a fan of that language". Don't use that phrase (or similar idioms) anywhere.
+- Contact is now one big narrow-caps line ("Let's talk."), four drifting photos (Healthy Rituals lookout
+  and mug in the pandanus, the ELMNT can on a rock, the BSKT pour; `assets/img/contact/`), the email
+  address big, and phone / address / Instagram on one line. The old notes, hook and side column are gone.
+- Studio sign-off now reads "Let's make something good." (was "The kettle is on."); its photos were
+  renamed `signoff-a/b.jpg`. The home studio paragraph lost its "the kettle is on" sentence.
 
 **Joey's calls, 2 Dec 2026: studio page rebuilt**
 - Joey: "studio page needs work. its just all walls and grids of text. you got lazy there pal". Rebuilt
@@ -76,11 +105,12 @@ Read this first when picking the project up, from either Claude account.
      pour, glass coffee for transparency, beach yoga, the handstand, the ELMNT man with his dog).
   4. "We would rather understand the business than collect a brief." with three short steps (A
      conversation first / Made in the open / Handed over properly), trimmed from the old paragraphs.
-  5. "The kettle is on." sign-off with a Start a project box and two photos.
+  5. A sign-off ("Let's make something good.", was "The kettle is on.") with a Start a project box and two photos.
 - Photos are pre-cropped in `assets/img/studio/` (sources: `Desktop/Archive/Healthy Rituals/Content/
   Shoot 1/Stills`, `Desktop/Archive/ELMNT/Content/06-24 - H3O Launch Shoot/Edited Photos`, and the
   CMBT and Kioni work images). The old values grid and the "How it actually runs" paragraphs are gone;
   their CSS (`.ga-studio-values*`, `.ga-studio-runs-area`) is unused.
+- Superseded the same evening: 2, 5 and the facts line removed, 3 and 4 redone (see the evening entry above).
 
 **Joey's calls, 1 Dec 2026 (night): home photos and services A vs B**
 - Intro photos are real candid people from our work: the Veteran Games crowd cheering at the Ninja

@@ -2950,54 +2950,143 @@ body.ga-thumb-on #ball {
 /* Studio page, rebuilt (Joey, 2 Dec 2026: "studio page needs work. its just all walls and grids of text").
    Built from the home page's parts: a narrow-caps statement with drifting photos, a full-bleed photo with
    parallax (ScrollSmoother data-speed="auto"), the values as the services list (the value in view lit,
-   a pinned photo per value), how we work as three short steps, and a sign-off with two photos. */
+   a pinned photo per value), how we work as three short steps, and a sign-off with two photos ("Let's make something good."). */
 .ga-project-page .ga-studio-top { padding-bottom: 0; }
-.ga-studio-hero-area { padding-top: clamp(10px, 2vw, 40px); }
+.ga-studio-hero-area { padding-top: 0; }
+/* Joey, 2 Dec 2026: top padding "a bit excessive" - tighter on studio and contact */
+.ga-studio-hero-area .ga-intro.ga-stage { padding-top: clamp(28px, 3.4vw, 64px); }
+.ga-studio-hero-area .ga-intro .ga-float-b { top: 0; }
 .ga-studio-facts { position: relative; z-index: 2; margin: clamp(20px, 2vw, 32px) 0 0; font: 400 13px/1.4 var(--ga-ff-ui); color: #8a8a86; text-align: center; }
 .ga-studio-facts span { display: inline-block; white-space: nowrap; }
 .ga-studio-facts span:not(:last-child)::after { content: "/"; margin: 0 0.35em 0 0.6em; color: #c9c9c4; }
-.ga-band { position: relative; height: clamp(300px, 72vh, 800px); overflow: hidden; background: #1b1b1b; }
-.ga-band img { display: block; width: 100%; height: 130%; object-fit: cover; object-position: 50% 62%; }
-.ga-values .ga-svcA-word { font-size: clamp(56px, 7.2vw, 138px); }
-.ga-values .ga-svcA-word span { white-space: normal; }
-.ga-values .ga-svcA-copy { max-width: 25em; margin-top: clamp(16px, 1.6vw, 28px); font-size: clamp(17px, 1.35vw, 23px); line-height: 1.42; color: rgba(254, 255, 248, 0.72); }
-.ga-runs-area { padding: clamp(90px, 11vw, 200px) 0 clamp(30px, 4vw, 70px); }
-.ga-runs.ga-stage { padding-top: 0; padding-bottom: 0; }
-.ga-runs-steps {
-    list-style: none;
-    align-self: stretch;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 clamp(20px, 3vw, 48px);
-    margin: clamp(56px, 6vw, 110px) 0 0;
-    padding: 0;
-    text-align: left;
+/* Contact page, rebuilt (Joey, 2 Dec 2026: "similar kind of deal. doesn't need that much text"): one big
+   narrow-caps line with four drifting photos, the email address big, and phone / address / Instagram on
+   one line. */
+.ga-contact-area { padding-bottom: clamp(70px, 8vw, 150px); }
+.ga-contact-stage { min-height: clamp(520px, 66vh, 800px); justify-content: center; }
+.ga-contact-stage .ga-sq { font-size: clamp(84px, 13vw, 250px) !important; }
+.ga-contact-big {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(28px, 3vw, 52px);
+    font: 500 clamp(22px, 2.6vw, 48px)/1.1 var(--ga-ff-ui);
+    letter-spacing: -0.02em;
+    color: #0A0A0A;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
-.ga-runs-steps li { padding-top: 18px; border-top: 1px solid rgba(10, 10, 10, 0.14); }
-.ga-runs-num { display: block; font: 600 13px/1.2 var(--ga-ff-ui); color: #8a8a86; }
-.ga-runs-title {
-    margin: 16px 0 0;
+.ga-contact-big:hover { color: #0A0A0A; text-decoration-color: var(--ga-accent); text-decoration-thickness: 3px; }
+.ga-contact-line { font-size: 15px; color: #55554f; }
+.ga-contact-line a { color: inherit; text-decoration: none; }
+.ga-contact-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+    .ga-contact-stage { min-height: 0; }
+    .ga-contact-stage .ga-sq { font-size: 26vw !important; }
+}
+
+/* Nav boxes on every page (Joey, 2 Dec 2026: "theres no nav menu on about?" - only the home header had
+   them, and the menu button is hidden on desktop). White boxes vanish on the cream pages, so away from the
+   dark home hero they take a light grey fill; the page you're on shows in black. */
+.px-header-2-area:not(.over-hero) .ga-boxnav a { background: #EDEDE8; }
+.px-header-2-area:not(.over-hero) .ga-boxnav a:hover { background: var(--ga-accent); }
+.ga-boxnav a[aria-current="page"],
+.px-header-2-area:not(.over-hero) .ga-boxnav a[aria-current="page"] { background: #0A0A0A; color: #FEFFF8; }
+
+/* Studio, second pass (Joey, 2 Dec 2026: the value photos were "a bit random", the sunset band and the
+   sign-off weren't needed, and the row of three steps felt "lazy and claude defaulty").
+   Values: type only, like Good Room's lists: number, the value in giant squashed caps on one line, the
+   line of copy on the right; the value in view lit, the rest at 15%. */
+.ga-values.ga-svcA { grid-template-columns: minmax(0, 1fr); }
+.ga-values .ga-svcA-row {
+    grid-template-columns: 5vw minmax(0, 1fr) minmax(0, 21em);
+    column-gap: clamp(16px, 2.6vw, 48px);
+    align-items: end;
+    padding: clamp(16px, 1.4vw, 26px) 0 clamp(26px, 2.6vw, 48px);
+}
+.ga-values .ga-svcA-num { align-self: start; padding-top: 0.4em; }
+.ga-values .ga-svcA-word { font-size: clamp(56px, 7.4vw, 140px); }
+.ga-values .ga-svcA-word span { white-space: nowrap; }
+.ga-values .ga-svcA-copy {
+    max-width: none;
+    margin: 0 0 0.35em;
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.45;
+    color: rgba(254, 255, 248, 0.28);
+    transition: color .6s ease;
+}
+.ga-values .ga-svcA-row.is-on .ga-svcA-copy { color: rgba(254, 255, 248, 0.82); }
+@media (max-width: 991px) {
+    .ga-values .ga-svcA-row { grid-template-columns: 40px minmax(0, 1fr); row-gap: 14px; padding-bottom: 40px; }
+    .ga-values .ga-svcA-word span { white-space: normal; }
+    .ga-values .ga-svcA-copy { grid-column: 2; max-width: 30em; }
+}
+
+/* How we work: a sideways sequence. The section pins while you scroll and the track slides left: first
+   the statement, then the three steps, each with a giant pale number drifting a touch slower than the
+   panel. main.js section 21. Phones and reduced motion get the panels stacked. */
+.ga-hsteps { position: relative; overflow: hidden; background: #FEFFF8; }
+.ga-hsteps-track { display: flex; height: 100vh; min-height: 560px; will-change: transform; }
+.ga-hstep {
+    position: relative;
+    flex: 0 0 auto;
+    width: 44vw;
+    height: 100%;
+    padding: clamp(110px, 16vh, 170px) clamp(24px, 3vw, 56px) clamp(48px, 9vh, 100px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-left: 1px solid rgba(10, 10, 10, 0.12);
+}
+.ga-hstep-intro { width: 64vw; justify-content: center; border-left: 0; padding-left: max(15px, calc((100vw - 1830px) / 2 + 15px)); }
+.ga-hstep-lead,
+.ga-hstep-title,
+.ga-hstep-num {
+    margin: 0;
     font-family: var(--ga-ff-heading);
     font-weight: 500;
-    font-size: clamp(36px, 3.6vw, 66px);
-    line-height: 0.82;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: #0A0A0A;
 }
-.ga-runs-title > span { display: block; width: 200%; transform: var(--ga-squash); transform-origin: 0 0; }   /* child only: the reveal wraps each word in spans too */
-.ga-runs-steps p { margin: 16px 0 0; max-width: 24em; font: 400 clamp(15px, 1.05vw, 17px)/1.55 var(--ga-ff-ui); color: #55554f; }
-.ga-kettle-area { overflow: hidden; padding: clamp(40px, 6vw, 110px) 0 clamp(100px, 12vw, 220px); }
-.ga-kettle.ga-stage { padding-top: clamp(80px, 9vw, 170px); padding-bottom: clamp(40px, 5vw, 90px); }
-.ga-kettle .ga-float-a { left: 2%; top: 4%; width: 14vw; aspect-ratio: 1.38; }
-.ga-kettle .ga-float-c { right: 4%; top: 40%; bottom: auto; width: 10vw; aspect-ratio: 0.8; }
-@media (max-width: 991px) {
-    .ga-runs-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .ga-kettle .ga-float-a { width: 18vw; }
-    .ga-kettle .ga-float-c { width: 13vw; }
+.ga-hstep-lead { font-size: clamp(48px, 6.6vw, 128px); line-height: 0.82; color: #0A0A0A; max-width: 9em; }
+.ga-hstep-lead > span,
+.ga-hstep-title > span,
+.ga-hstep-num > span { display: block; width: 200%; transform: var(--ga-squash); transform-origin: 0 0; }
+.ga-hstep-num {
+    position: absolute;
+    top: clamp(90px, 13vh, 140px);
+    left: clamp(24px, 3vw, 56px);
+    font-size: clamp(180px, 46vh, 520px);
+    line-height: 0.8;
+    color: #EBEBE5;
+    pointer-events: none;
+    will-change: transform;
 }
+.ga-hstep-title { position: relative; font-size: clamp(38px, 4.2vw, 80px); line-height: 0.82; color: #0A0A0A; }
+.ga-hstep-copy { position: relative; margin: clamp(16px, 1.6vw, 26px) 0 0; max-width: 23em; font: 400 clamp(15px, 1.1vw, 18px)/1.5 var(--ga-ff-ui); color: #55554f; }
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .ga-hsteps-track { flex-direction: column; height: auto; min-height: 0; }
+    .ga-hstep, .ga-hstep-intro { width: auto; height: auto; padding: 56px 16px 40px; border-left: 0; border-top: 1px solid rgba(10, 10, 10, 0.12); }
+    .ga-hstep-intro { border-top: 0; padding-top: 80px; }
+    .ga-hstep-num { position: relative; top: auto; left: auto; font-size: 34vw; margin-bottom: -0.2em; }
+}
+/* titles line up across the panels whatever the length of the copy under them; the statement balances */
+.ga-hstep-copy { min-height: 6em; }
+.ga-hstep-lead > span { text-wrap: balance; }
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    .ga-hstep-copy { min-height: 0; }
+    .ga-hstep-num { margin-bottom: 10px; }
+}
+/* phones: the facts lines stack, no slash left hanging at the end of a line */
 @media (max-width: 767px) {
-    .ga-band { height: 54vh; }
-    .ga-band img { object-position: 26% 60%; }   /* keep the woman in frame on a narrow screen */
-    .ga-values .ga-svcA-word { font-size: 17vw; }
+    .ga-studio-facts span { display: block; }
+    .ga-studio-facts span:not(:last-child)::after { content: none; }
 }
+/* tablets: wider panels so the copy keeps to four lines */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .ga-hstep { width: 58vw; }
+    .ga-hstep-intro { width: 84vw; }
+}
+/* the footer apples could poke a few px past the right edge on phones when one came to rest tilted against
+   the wall, which let the page pan sideways; clip sideways only, so they still fall in from above */
+.ga-apples { overflow-x: clip; }
