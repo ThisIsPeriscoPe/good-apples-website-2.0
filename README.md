@@ -71,6 +71,9 @@ Read this first when picking the project up, from either Claude account.
   Sprout mum and baby, Kioni beach, She Means Business (a cut-out on a graphic) and the Take Me smile. Studio photos are clean product shots
   (Joey: "nice clean product shots or mockups"): ELMNT can, Kioni box, Harvest & Halo bottle, Take Me
   tin. All pre-cropped in `assets/img/home/`.
+- Both home statements are in the heading type now (Joey: "these Hs need to be all caps narrow whatever
+  font we're using"): Helvetica Neue Medium caps squashed to half width, 7.2vw (15vw on phones), centred
+  in a 58vw column. Markup: `.ga-sq` on the heading with the text in a `.ga-sq-in` span.
 - Services A vs B, both live on the home page. A (default):
   https://thisisperiscope.github.io/good-apples-website-2.0/ . B: the same URL with `?services=b`.
   - A: reconnectmethod.fr's list: four numbered rows (Brand, Digital, Content, Marketing), one giant

@@ -2933,3 +2933,30 @@ html.ga-svc-b-on .ga-svc-a { display: none; }
 }
 .ga-trail-img.is-in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .ga-trail-img.is-out { opacity: 0; transform: translate(-50%, -38%) scale(0.94); transition: transform .8s ease, opacity .6s ease; }
+
+/* The two home statements in the heading type (Joey, 1 Dec 2026: "these Hs need to be all caps narrow
+   whatever font we're using"): Helvetica Neue Medium caps squashed to half width, like the page titles
+   and the footer line. The inner span is laid out at double width and scaled back, so lines break at
+   double width and the block lands centred in its 58vw column, clear of the photos. */
+.ga-stage .ga-sq {
+    align-self: center;
+    width: min(58vw, 100%);
+    max-width: none;
+    font-family: var(--ga-ff-heading) !important;
+    font-weight: 500 !important;
+    font-size: clamp(48px, 7.2vw, 138px) !important;
+    line-height: 0.82 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase !important;
+}
+.ga-sq-in {
+    display: block;
+    width: 200%;
+    text-align: center;
+    text-wrap: balance;
+    transform: var(--ga-squash);
+    transform-origin: 0 0;
+}
+@media (max-width: 767px) {
+    .ga-stage .ga-sq { width: 100%; font-size: 15vw !important; }
+}
