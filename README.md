@@ -53,6 +53,16 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Next up (Joey, 1 Dec 2026, not started)**
+- Services as a list like reconnectmethod.fr: numbered rows (01, 02) with one huge word each, the
+  active row dark and the rest light grey, a line and a short description under each, and a
+  sticky photo on the right that changes with the row. Joey: "instead of bar wipes maybe its
+  something else", so pick a different reveal than their colour-bar wipe.
+- Also from Joey earlier: the services hover thumbnails are "a little hectic"; he suggested they
+  change as the mouse moves, or leave a trail. Fold this into the services rebuild.
+- Joey is checking with Martin whether he wants more or fewer case studies; with fewer, the home
+  could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
+
 **Joey's calls, 1 Dec 2026 (later): work cards, Zesty Paws and Switch thumbs**
 - Work cards take theperformancelab.ca's card style (Joey: "perhaps the styling and motion can still
   be applied on the little cards we currently have"; he may move to their big cards if Martin wants
