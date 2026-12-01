@@ -74,18 +74,15 @@ Read this first when picking the project up, from either Claude account.
 - Both home statements are in the heading type now (Joey: "these Hs need to be all caps narrow whatever
   font we're using"): Helvetica Neue Medium caps squashed to half width, 7.2vw (15vw on phones), centred
   in a 58vw column. Markup: `.ga-sq` on the heading with the text in a `.ga-sq-in` span.
-- Services A vs B, both live on the home page. A (default):
-  https://thisisperiscope.github.io/good-apples-website-2.0/ . B: the same URL with `?services=b`.
+- Services: Joey picked A of the A/B (1 Dec 2026, "Keep A"); B, its mouse trail and the `?services=b`
+  switch are removed.
   - A: reconnectmethod.fr's list: four numbered rows (Brand, Digital, Content, Marketing), one giant
     squashed-caps word each; the row in view in full colour and the rest at 15%. Each row lists its
     services, then copy and a Start a project link. A 4:5 photo on the right is pinned 120px from the top
     (ScrollTrigger pin) and swaps with a soft zoom/blur dissolve, not their colour-bar wipe. main.js
     section 19. On tablets and phones the photo sits inline in each row.
-  - B: the original list, with the flip-through hover card replaced by a mouse trail. Each service's
-    images drop at the cursor every ~120px of travel, 5 at most, each fading after 0.7s; a still mouse
-    adds nothing. main.js section 13. The old card CSS (`.ga-service-thumb`) is unused now.
-  - The switch is a class on <html> set by a tiny script in the head (`ga-svc-b-on`). When Joey picks
-    one, delete the other block from index.html and its CSS.
+  - The old services list CSS (`.ga-service*`, `.ga-service-thumb`) is unused on the home page now
+    (studio.html still uses `.ga-service-num`).
 - Still open: Martin's call on more or fewer case studies (fewer could use Performance Lab's big
   two-up cards).
 

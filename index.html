@@ -16,14 +16,12 @@
         // running by setting this flag, and if it never does (stale cached copy,
         // blocked script) the hidden state is dropped so nothing stays invisible.
         document.documentElement.classList.add("ga-fades");
-        // services A vs B: ?services=b shows version B (Joey, 1 Dec 2026)
-        if (/[?&]services=b(&|$)/.test(location.search)) document.documentElement.classList.add("ga-svc-b-on");
         setTimeout(function () {
             if (!window.gaFadesReady) document.documentElement.classList.remove("ga-fades");
         }, 5000);
     </script>
-    <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css?v=20261201l">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201l">
+    <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css?v=20261201m">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201m">
     <link rel="preload" as="image" href="assets/img/splash/apple.webp" type="image/webp" fetchpriority="high">
 </head>
 
@@ -396,7 +394,7 @@
 
 
 
-            <!-- services start: A vs B (Joey, 1 Dec 2026: "maybe an a vs B?"). A by default, B on ?services=b -->
+            <!-- services start (Joey picked version A of the A/B, 1 Dec 2026) -->
             <div class="ga-svc" id="services">
             <!-- A: reconnectmethod.fr list. The row in view in full colour, the rest at 15%; the photo on the
                  right follows the row and changes with a soft zoom dissolve (main.js section 19) -->
@@ -456,108 +454,6 @@
                         <img src="assets/img/services/09-1.jpg" alt="" loading="lazy" decoding="async">
                     </figure>
                     </div>
-                </div>
-            </div>
-            <!-- B: the list, with images that trail the mouse instead of the flip-through card (main.js section 13) -->
-            <div class="ga-services-area ga-dark ga-svc-b">
-                <div class="container container-1830">
-                    <div class="ga-goods-head">
-                        <h2 class="ga-goods-title">What we actually do</h2>
-                        <a class="ga-box" href="contact.html">Start a project</a>
-                    </div>
-
-                    <div class="ga-service-group px-fade-anim" data-delay=".1">
-                        <div class="ga-service-group-head">
-                            <h3 class="ga-service-group-name">Brand</h3>
-                        </div>
-                        <ul class="ga-service-list">
-                            <li class="ga-service" data-thumbs="assets/img/services/01-1.jpg,assets/img/services/01-2.jpg,assets/img/services/01-3.jpg,assets/img/services/01-4.jpg,assets/img/services/01-5.jpg">
-                                <span class="ga-service-num">01</span>
-                                <h4 class="ga-service-name">Brand Identity</h4>
-                                <p class="ga-service-desc">Names, marks and systems that still hold up three years and forty touchpoints later.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                            <li class="ga-service" data-thumbs="assets/img/services/02-1.jpg,assets/img/services/02-2.jpg,assets/img/services/02-3.jpg,assets/img/services/02-4.jpg,assets/img/services/02-5.jpg">
-                                <span class="ga-service-num">02</span>
-                                <h4 class="ga-service-name">Packaging Design</h4>
-                                <p class="ga-service-desc">Concept through to print ready artwork, built for the shelf it actually has to survive.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="ga-service-group px-fade-anim" data-delay=".2">
-                        <div class="ga-service-group-head">
-                            <h3 class="ga-service-group-name">Digital</h3>
-                        </div>
-                        <ul class="ga-service-list">
-                            <li class="ga-service" data-thumbs="assets/img/services/03-1.jpg,assets/img/services/03-2.jpg,assets/img/services/03-3.jpg,assets/img/services/03-4.jpg">
-                                <span class="ga-service-num">03</span>
-                                <h4 class="ga-service-name">Websites and Shopify</h4>
-                                <p class="ga-service-desc">Sites that load fast, read clearly and don't need a manual. Budget build or fully bespoke.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                            <li class="ga-service" data-thumbs="assets/img/services/04-1.jpg,assets/img/services/04-2.jpg,assets/img/services/04-3.jpg,assets/img/services/04-4.jpg">
-                                <span class="ga-service-num">04</span>
-                                <h4 class="ga-service-name">Email and CRM</h4>
-                                <p class="ga-service-desc">Flows and campaigns that sound like a person wrote them, because one did.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="ga-service-group px-fade-anim" data-delay=".3">
-                        <div class="ga-service-group-head">
-                            <h3 class="ga-service-group-name">Content</h3>
-                        </div>
-                        <ul class="ga-service-list">
-                            <li class="ga-service" data-thumbs="assets/img/services/05-1.jpg,assets/img/services/05-2.jpg,assets/img/services/05-3.jpg,assets/img/services/05-4.jpg,assets/img/services/05-5.jpg">
-                                <span class="ga-service-num">05</span>
-                                <h4 class="ga-service-name">Photography and Art Direction</h4>
-                                <p class="ga-service-desc">Shoots run end to end, from the moodboard to the files your team can actually use.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                            <li class="ga-service" data-thumbs="assets/img/services/06-1.jpg,assets/img/services/06-2.jpg,assets/img/services/06-3.jpg,assets/img/services/06-4.jpg">
-                                <span class="ga-service-num">06</span>
-                                <h4 class="ga-service-name">Video and Motion</h4>
-                                <p class="ga-service-desc">Animation and edits that make a complicated thing land in about six seconds.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                            <li class="ga-service" data-thumbs="assets/img/services/07-1.jpg,assets/img/services/07-2.jpg,assets/img/services/07-3.jpg">
-                                <span class="ga-service-num">07</span>
-                                <h4 class="ga-service-name">3D and Product Renders</h4>
-                                <p class="ga-service-desc">Product shots before the product exists, close enough that nobody asks.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="ga-service-group px-fade-anim" data-delay=".4">
-                        <div class="ga-service-group-head">
-                            <h3 class="ga-service-group-name">Marketing</h3>
-                        </div>
-                        <ul class="ga-service-list">
-                            <li class="ga-service" data-thumbs="assets/img/services/08-1.jpg,assets/img/services/08-2.jpg,assets/img/services/08-3.jpg,assets/img/services/08-4.jpg,assets/img/services/08-5.jpg">
-                                <span class="ga-service-num">08</span>
-                                <h4 class="ga-service-name">Ad Creative</h4>
-                                <p class="ga-service-desc">Assets built for paid and organic, in the formats each channel really wants.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                            <li class="ga-service" data-thumbs="assets/img/services/09-1.jpg,assets/img/services/09-2.jpg,assets/img/services/09-3.jpg,assets/img/services/09-4.jpg">
-                                <span class="ga-service-num">09</span>
-                                <h4 class="ga-service-name">Print and Merch</h4>
-                                <p class="ga-service-desc">Signage, uniforms, stationery and merch people keep rather than bin.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                            <li class="ga-service" data-thumbs="assets/img/services/10-1.jpg,assets/img/services/10-2.jpg,assets/img/services/10-3.jpg">
-                                <span class="ga-service-num">10</span>
-                                <h4 class="ga-service-name">Decks and Sales Collateral</h4>
-                                <p class="ga-service-desc">Pitch decks and one pagers that carry the room when you aren't in it.</p>
-                                <i class="ga-service-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 11L11 1M11 1V11M11 1H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                            </li>
-                        </ul>
-                    </div>
-
                 </div>
             </div>
             </div>
@@ -629,10 +525,10 @@
         </div>
     </div>
 
-    <script src="assets/vendor/gsap.min.js?v=20261201l"></script>
-    <script src="assets/vendor/ScrollTrigger.min.js?v=20261201l"></script>
-    <script src="assets/vendor/ScrollSmoother.min.js?v=20261201l"></script>
-    <script src="assets/js/main.js?v=20261201l"></script>
+    <script src="assets/vendor/gsap.min.js?v=20261201m"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js?v=20261201m"></script>
+    <script src="assets/vendor/ScrollSmoother.min.js?v=20261201m"></script>
+    <script src="assets/js/main.js?v=20261201m"></script>
 </body>
 
 </html>

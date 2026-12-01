@@ -2811,10 +2811,7 @@ body.ga-thumb-on #ball {
     .ga-stage .ga-intro-lead, .ga-stage .ga-about-lead { max-width: none; }
 }
 
-/* Services A vs B (Joey, 1 Dec 2026: "maybe an a vs B?"). A shows by default; ?services=b shows B. */
-.ga-svc-b { display: none; }
-html.ga-svc-b-on .ga-svc-b { display: block; }
-html.ga-svc-b-on .ga-svc-a { display: none; }
+/* Services: version A of the A/B (Joey, 1 Dec 2026: "Keep A"). B and its mouse trail are removed. */
 
 /* A: reconnectmethod.fr, measured at 1879px: numbered rows on hairlines; one giant word per row (168px =
    8.94vw, line height 0.86; ours in the squashed Helvetica caps), the row in view in full colour and the
@@ -2919,20 +2916,6 @@ html.ga-svc-b-on .ga-svc-a { display: none; }
     .ga-svcA-fig img, .ga-svcA-word, .ga-svcA-num { transition: none; }
 }
 
-/* B: the list, with the service images trailing the mouse (Joey, 1 Dec 2026: the flip-through gifs were
-   "a little hectic, maybe they change as you move mouse, or its like a trail"). A new image drops at the
-   cursor for every ~120px of movement and fades as the next ones land; still mouse, no new images. */
-.ga-trail { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
-.ga-trail-img {
-    position: absolute;
-    width: clamp(130px, 10vw, 200px);
-    height: auto;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.86);
-    transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
-}
-.ga-trail-img.is-in { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.ga-trail-img.is-out { opacity: 0; transform: translate(-50%, -38%) scale(0.94); transition: transform .8s ease, opacity .6s ease; }
 
 /* The two home statements in the heading type (Joey, 1 Dec 2026: "these Hs need to be all caps narrow
    whatever font we're using"): Helvetica Neue Medium caps squashed to half width, like the page titles
