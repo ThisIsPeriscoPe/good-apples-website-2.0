@@ -451,8 +451,9 @@
     /*----------------------------------------*/
     (function bannerFlipbook() {
         // Pace. It read fine at 175 as a mid-page band, but the hero fills the
-        // whole screen now, so the same rate felt frantic. Another 25% slower.
-        const FRAME_MS = 220;
+        // whole screen now, so the same rate felt frantic. 220 was still "too
+        // fast" (Joey, 1 Dec 2026), so each frame now holds about twice as long.
+        const FRAME_MS = 450;
 
         const wrap = document.querySelector(".ga-banner-frames");
         if (!wrap) return;

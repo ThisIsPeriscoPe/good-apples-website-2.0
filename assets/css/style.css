@@ -2021,7 +2021,7 @@ body.ga-thumb-on #ball {
     /* above the logo: its bottom offset + the logo's height (1.46em at the
        tablet size) + a gap */
     .ga-hero-meta {
-        bottom: calc(clamp(28px, 4.6vh, 64px) + 1.46 * min(19vw, 24vh) + clamp(14px, 2.2vh, 22px));
+        bottom: calc(clamp(28px, 4.6vh, 64px) + 1.4915 * min(19vw, 24vh) + clamp(14px, 2.2vh, 22px)); /* logo SVG height, 1 Dec 2026 */
     }
 
     .ga-hero-meta-text {
@@ -2033,8 +2033,8 @@ body.ga-thumb-on #ball {
 
 @media (max-width: 767px) {
     .ga-hero-meta {
-        /* the logo SVG is 1.4915em tall and 2.964em wide (Helvetica lockup, 24 Nov 2026) */
-        bottom: calc(clamp(28px, 4.6vh, 64px) + 1.4915 * min(calc((100vw - 32px) / 2.964), 21vh) + clamp(14px, 2.2vh, 22px));
+        /* the logo SVG is 1.4915em tall and 2.371em wide (Helvetica Bold lockup, tracked -80, 1 Dec 2026) */
+        bottom: calc(clamp(28px, 4.6vh, 64px) + 1.4915 * min(calc((100vw - 32px) / 2.3714), 21vh) + clamp(14px, 2.2vh, 22px));
     }
 }
 
@@ -2639,23 +2639,19 @@ body.ga-thumb-on #ball {
     .ga-menu-list a:hover { transform: var(--ga-squash); }
 }
 
-/* GOOD APPLES logo (Joey, 24 Nov 2026: "a phater version of that"): Helvetica Neue
-   Condensed Black squashed to 72% across, outlined to SVG by Claude tools/logo_svg.py so it
+/* GOOD APPLES logo: Helvetica Neue Bold squashed to half width (Joey, 1 Dec 2026: "this one
+   for logo i reckon", after a Condensed Black version on 24 Nov), outlined to SVG by Claude tools/logo_svg.py so it
    is the same on every device. The header logo and the hero wordmark are the same SVG
    shape, so the hero's flight into the header (main.js) is still one scale. The viewBox
    carries 16 units of overshoot room top and bottom: 1517 units tall for 1485 of caps. */
 .ga-logo { transform: none; }
-.ga-logo-svg { display: block; height: 49px; width: auto; } /* 48px of caps: narrower than the Archivo logo, so a touch taller */
+.ga-logo-svg { display: block; height: 49px; width: auto; } /* 48px of caps: narrower than the old Archivo logo, so a touch taller */
 /* real text for the hero heading, read by screen readers and search, not shown */
 .ga-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ga-wm-svg { display: block; height: 1.4915em; width: auto; overflow: visible; }
 .ga-wm-svg .ga-wm-inner { transform-box: fill-box; }
 @media (max-width: 767px) {
-    /* full phone width inside the 16px gutters: the lockup is 2.964em wide */
-    .ga-wm-stage { font-size: min(calc((100vw - 32px) / 2.964), 21vh); }
+    /* full phone width inside the 16px gutters: the lockup is 2.371em wide */
+    .ga-wm-stage { font-size: min(calc((100vw - 32px) / 2.3714), 21vh); }
 }
 
-/* Zesty Paws hero frame (24 Nov 2026): the pets sit on the right so the wordmark gets the dark
-   space on a desktop; where only a slice of the frame shows (phones, tablets upright), hold the
-   dog in view instead of the empty middle. */
-.ga-banner-frame[src$="frame-15.jpg"] { object-position: 100% 50%; } /* the dog, its crown and bone: no doodle cut at any phone width */

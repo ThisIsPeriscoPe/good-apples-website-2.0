@@ -7,7 +7,7 @@ the folder over HTTP (the fonts need a real origin, so `file://` won't do).
 python3 -m http.server 4321
 ```
 
-## Handoff (updated 24 Nov 2026)
+## Handoff (updated 1 Dec 2026)
 
 Read this first when picking the project up, from either Claude account.
 
@@ -25,8 +25,11 @@ Read this first when picking the project up, from either Claude account.
   Everything else stays plain Helvetica Neue.
   - Plain Spiritland-style caps were option A. Bootzy vs A vs B is in
     `Desktop/Good Apples/Web/Assets/Site previews/Heading type: Bootzy vs Spiritland vs Good Room (24 Nov).png`.
-- **Logo (Joey: "can we get good apples logo in a phater version of that"):** Helvetica Neue
-  Condensed Black squashed to 72% across, same GOOD / APPLES lockup. It is outlined to SVG by
+- **Logo (Joey: "can we get good apples logo in a phater version of that"):** now Helvetica Neue
+  Bold squashed to half width, same GOOD / APPLES lockup, tracked -80 (font units before the squash;
+  some letters kiss, as Joey picked from the tracking sheet). Joey, 1 Dec 2026: "this one for logo i
+  reckon", "tighter tracking on the logo though", "-80 tracking". The 24 Nov version was Condensed
+  Black at 72%. It is outlined to SVG by
   `Claude tools/logo_svg.py` from the Mac's own font file, so it looks the same on every device.
   - The file is `assets/img/ga-logo.svg`. The SVG is also inline in every header and in the home
     hero, where the two words still rise in.
@@ -50,13 +53,19 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 1 Dec 2026: home banner**
+- "home banner gif is too fast": the flipbook now holds each frame 450ms (was 220ms), main.js
+  section 04 (`FRAME_MS`).
+- "zesty paws is out of place just remove": frame 15 (the Zesty Paws Black Friday banner) is out of
+  the banner. It now has 15 frames; frame-15.jpg is deleted from the repo (in git history).
+
 **Joey's calls, 24 Nov (late): Zesty Paws and Harvest & Halo images**
 - Zesty Paws (Joey: "zesty paws hero could be far better pick. not the xmas baubals for starters"):
   - The card thumb and hero frame 15 are now our Black Friday homepage banner (cat and sheltie on
     charcoal and yellow, white doodles), not the Christmas one.
   - Thumb: a square from `ZPAU_WebHero_BlackFriday_HeroSection1_Desktop_2560x1440.jpg`, widened
     with the banner's flat charcoal (34,35,39) so no doodle is cut.
-  - Frame 15: from the TextOverMedia 3840x2160 version, pets on the right so the wordmark gets
+  - Frame 15 (removed from the banner 1 Dec): from the TextOverMedia 3840x2160 version, pets on the right so the wordmark gets
     the dark side. The art is set at 94% and 90px down on the flat ground, so no doodle is cut by
     the hero's parallax.
   - On phones the frame shows the dog (`object-position: 100%` in style.css). Every doodle was
@@ -667,7 +676,7 @@ index.html            markup for every section
 assets/css/style.css  all styling, numbered sections in the header comment
 assets/js/main.js     preloader, smooth scroll, hero hover, banner flipbook, cursor
 assets/fonts/         Archivo variable (OFL). Unused since 24 Nov 2026: the logo is
-                      assets/img/ga-logo.svg (Helvetica Neue Condensed Black, 72%)
+                      assets/img/ga-logo.svg (Helvetica Neue Bold, half width)
 assets/vendor/        GSAP + ScrollTrigger + ScrollSmoother, Swiper
 assets/img/hero/      hero grid thumbnails, cropped per subject
 assets/img/banner/    16 frames for the full-bleed flipbook band
