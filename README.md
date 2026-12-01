@@ -63,6 +63,29 @@ Read this first when picking the project up, from either Claude account.
 - Joey is checking with Martin whether he wants more or fewer case studies; with fewer, the home
   could use theperformancelab.ca's big two-up cards instead of the 4-up grid.
 
+**PAUSED 1 Dec 2026 (late), pick up here, in this order**
+1. Intro statement photos: replace all four (Joey: "nah those people ones we can do better", and the
+   She Means Business one is a cut-out on a graphic, "wtf"). Use REAL candid people photography only,
+   from our shoots: Healthy Rituals Shoot 1 stills (`Desktop/Archive/Healthy Rituals/Content/Shoot 1/Stills`,
+   55 photos), ELMNT H3O launch shoot (`Desktop/Archive/ELMNT/Content/06-24 - H3O Launch Shoot`),
+   Kioni (`Desktop/Good Apples/Web/Assets/Kioni`), Volk Bar (`Assets/CMBT/Volk Bar 2026 (Instagram)`),
+   BikeChain Santini film stills (`~/BikeChain/BikeChain Batch 1 Assets/04 Santini riding video…`),
+   Outer Bound (`Desktop/Archive/Outer Bound`, 1146 images). No graphics, no cut-outs, no product-led
+   shots. Slots: index.html `.ga-intro .ga-float-a..d` (a landscape 1.38, b 0.92, c 0.8, d 1.6).
+2. Studio statement photos (`.ga-about .ga-float-a..d`): swap to clean product shots or mockups
+   (Joey: "bottom statement can maybe use nice clean product shots or mockups"). Good candidates:
+   ELMNT 12-pack on white (elmnt-h3o-5), H3O can on orange (elmnt-h3o-4), Kioni box (kioni-7),
+   Take Me tins (take-me-wellness-5/6), INJCT box (services/02-2). Avoid repeating the card thumbs.
+3. Services A vs B (Joey asked twice; not built yet). A: reconnectmethod.fr list, measured: 4 rows (the
+   groups Brand / Digital / Content / Marketing), number 13px, one giant word per row (theirs 168px at
+   1879 = 8.94vw, line height 0.86; ours in the squashed Helvetica caps), the row in view full colour
+   and the rest at 15%, a line listing the group's services, the descriptions, a Start a project link;
+   a sticky 4:5 photo on the right (theirs 27vw wide, sticky top 96px) that changes with the row, with
+   a soft zoom/blur dissolve instead of their colour-bar wipe. B: the current list, with the hover
+   gifs replaced by a mouse trail (images appear as the mouse moves, one per ~90px, fade after ~0.7s;
+   Joey: the gifs are "hectic"). Show A by default and B on `?services=b`, then send Joey both links.
+4. The last push (150fbb5) has not been checked on the live site yet.
+
 **Joey's calls, 1 Dec 2026 (evening): statements, cards, Zesty Paws and Switch**
 - Statements (home intro and studio strip), rebuilt from theperformancelab.ca measured in Chrome
   (spec in `Claude tools/type-spec.md`). Joey: Martin "doesn't like scattered text... body should sit
