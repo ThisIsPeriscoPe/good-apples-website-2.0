@@ -2790,11 +2790,13 @@ body.ga-thumb-on #ball {
 .ga-float-b { right: 7%; top: 2%; width: 10.6vw; aspect-ratio: 0.92; }
 .ga-float-c { right: 0; top: 66%; width: 11vw; aspect-ratio: 0.8; }
 .ga-float-d { left: 9%; top: 84%; width: 9vw; aspect-ratio: 0.8; }
-.ga-intro .ga-float-a { top: 18%; object-position: 50% 30%; }
-.ga-intro .ga-float-b { top: -6%; object-position: 50% 25%; }
-/* the intro is people, not product (Joey, 1 Dec 2026: "more emotive people imagery... product only
-   shots contradict the statement"): Sprout mum and baby, Kioni at the beach, She Means Business, Take Me */
-.ga-intro .ga-float-d { width: 12vw; aspect-ratio: 1.6; object-position: 62% 50%; }
+.ga-intro .ga-float-a { top: 18%; }
+.ga-intro .ga-float-b { top: -6%; }
+/* Intro: real candid people from our shoots (Joey, 1 Dec 2026: "more emotive people imagery", then "we can
+   do better"): ELMNT friends on the rocks, the grinning BikeChain rider, Healthy Rituals over coffee and
+   running the headland. Studio: clean product shots ("nice clean product shots or mockups"): ELMNT can,
+   Kioni box, Harvest & Halo bottle, Take Me tin. Pre-cropped to each slot in assets/img/home/. */
+.ga-intro .ga-float-d { width: 12vw; aspect-ratio: 1.6; }
 @media (max-width: 991px) {
     .ga-float-a { width: 15vw; }
     .ga-float-b { width: 12vw; right: 2%; }
