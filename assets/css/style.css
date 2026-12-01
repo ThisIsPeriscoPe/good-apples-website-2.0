@@ -2363,25 +2363,43 @@ body.ga-thumb-on #ball {
     much", "really tall narrow blocks of text"). Small type in wide, short
     blocks. The one big graphic moment is the fitted line in the footer. */
 /*----------------------------------------*/
-.ga-intro-area { padding: clamp(34px, 3.6vw, 60px) 0 clamp(38px, 4vw, 66px); }
+/* Big statements (Joey, 1 Dec 2026: Martin "likes the bigger statement vibes, like jack nimble
+   had... doesn't have to be so blocky or centred... the larger helvetica style"). The line runs
+   wide in big Helvetica; the small copy sits under it from the middle of the page. */
+.ga-intro-area { padding: clamp(60px, 7vw, 130px) 0 clamp(56px, 6.5vw, 120px); }
 .ga-intro {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 14px clamp(20px, 3vw, 48px);
+    gap: clamp(26px, 3vw, 48px) clamp(20px, 3vw, 48px);
     align-items: start;
 }
-.ga-intro-lead {
+/* measured off theperformancelab.ca: 4.167vw, line height 1, -0.04em (Claude tools/type-spec.md) */
+.ga-intro-lead,
+.ga-about .ga-about-lead {
+    grid-column: 1 / -1;
     margin: 0;
-    max-width: 21em;
-    font: 500 23px/1.22 var(--ga-ff-ui) !important;
-    letter-spacing: -0.01em !important;
+    font: 500 clamp(30px, 4.167vw, 84px)/1 var(--ga-ff-ui) !important;
+    letter-spacing: -0.04em !important;
     text-transform: none !important;
     color: #0A0A0A;
 }
+/* the intro runs the full width, first line indented 13.9vw with the label sitting in the gap */
+.ga-intro-lead { text-indent: 13.9vw; }
+/* the line reveal wraps each word in its own box, which would inherit the indent */
+.ga-intro-lead .ga-w, .ga-intro-lead .ga-wi { text-indent: 0; }
+.ga-intro-label {
+    position: absolute;
+    left: 0;
+    top: calc(clamp(30px, 4.167vw, 84px) * 0.34);
+    font: 400 13px/1.2 var(--ga-ff-ui);
+    color: #8a8a86;
+}
 .ga-intro-sub {
+    grid-column: 2;
     margin: 0;
-    max-width: 33em;
-    font: 400 15px/1.45 var(--ga-ff-ui);
+    max-width: 30em;
+    font: 400 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui);
     color: #55554f;
 }
 .ga-intro-area + .ga-work-area { padding-top: 0; }
@@ -2393,8 +2411,8 @@ body.ga-thumb-on #ball {
 .ga-about-area { padding: clamp(70px, 8vw, 130px) 0 0; }
 .ga-about {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px clamp(20px, 3vw, 48px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(26px, 3vw, 48px) clamp(20px, 3vw, 48px);
     align-items: start;
     padding-top: 18px;
     border-top: 1px solid rgba(10, 10, 10, 0.14);
@@ -2402,14 +2420,27 @@ body.ga-thumb-on #ball {
 .ga-about p {
     margin: 0 0 1em;
     max-width: 30em;
-    font: 400 15px/1.45 var(--ga-ff-ui);
+    font: 400 clamp(15px, 1.05vw, 17px)/1.45 var(--ga-ff-ui);
     color: #0A0A0A;
 }
-.ga-about .ga-about-lead {
-    max-width: 14em;
-    font: 500 23px/1.22 var(--ga-ff-ui);
-    letter-spacing: -0.01em;
+/* the studio line is centred, 14em wide, with two photos floating round it */
+.ga-about-stage {
+    grid-column: 1 / -1;
+    position: relative;
+    padding: clamp(150px, 15vw, 290px) 0 clamp(40px, 5vw, 90px);
 }
+.ga-about .ga-about-lead {
+    position: relative;
+    z-index: 1;
+    max-width: 14em;
+    margin: 0 auto;
+    text-align: center;
+}
+.ga-about-float { position: absolute; display: block; object-fit: cover; }
+.ga-about-float-l { left: 0; top: calc(clamp(150px, 15vw, 290px) - 90px * 0.79); width: 16vw; aspect-ratio: 1.38; object-position: 50% 30%; } /* 16vw (theirs 19.4) keeps it clear of the first line */
+.ga-about-float-r { right: 12.3vw; top: 0; width: 11.4vw; aspect-ratio: 0.92; }
+.ga-about > p:not(.ga-about-lead) { grid-column: 3; }
+.ga-about-last { grid-column: 4; }
 .ga-about-last .ga-box { margin-top: 4px; }
 
 /* footer: small columns, one fitted line, a base row */
@@ -2450,12 +2481,19 @@ body.ga-thumb-on #ball {
 @media (max-width: 991px) {
     .ga-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ga-about { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ga-about .ga-about-lead { grid-column: 1 / -1; }
+    .ga-about > p:not(.ga-about-lead) { grid-column: 1; }
+    .ga-about-last { grid-column: 2; }
 }
 @media (max-width: 767px) {
     .ga-intro { grid-template-columns: minmax(0, 1fr); }
-    .ga-intro-lead, .ga-about .ga-about-lead { font-size: 20px !important; }
+    .ga-intro-lead { text-indent: 0; }
+    .ga-intro-label { position: static; }
+    .ga-about-stage { padding: 10px 0 24px; }
+    .ga-about .ga-about-lead { text-align: left; margin: 0; }
+    .ga-about-float { display: none; }
+    .ga-intro-sub { grid-column: 1; }
     .ga-about { grid-template-columns: minmax(0, 1fr); }
+    .ga-about > p:not(.ga-about-lead), .ga-about-last { grid-column: 1; }
 }
 .ga-intro-lead, .ga-intro-sub, .ga-about p { text-wrap: pretty; }
 /* no floating buttons (Joey's rule); it also sat on top of text on phones */
@@ -2619,7 +2657,7 @@ body.ga-thumb-on #ball {
 .ga-case-head .ga-case-title { font-size: clamp(72px, 9vw, 170px); line-height: 0.8; }
 .ga-foot-big { font-size: clamp(40px, 9vw, 170px); line-height: 0.8; }
 @media (max-width: 767px) {
-    .ga-foot-big { font-size: 14.5vw; } /* each half close to the full width on phones */
+    .ga-foot-big { font-size: 12.5vw; margin-bottom: 19vw; } /* room on the right and underneath for the apples to land */
 }
 .ga-foot-line { display: block; white-space: nowrap; }
 .ga-service-name { font-size: clamp(40px, 4.5vw, 84px); line-height: 0.8; }
@@ -2655,3 +2693,35 @@ body.ga-thumb-on #ball {
     .ga-wm-stage { font-size: min(calc((100vw - 32px) / 2.3714), 21vh); }
 }
 
+
+/* Footer as a black block (Joey, 1 Dec 2026: "footer i reckon needs to be a block colour", then
+   green apples fall into it, so "the footer may need to be a dif colour to green"). Cream type,
+   the block edge replaces the hairline over the columns. */
+.ga-foot { position: relative; background: #0A0A0A; color: #FEFFF8; }
+.ga-foot .ga-foot-cols { border-top: 0; padding-top: 0; }
+.ga-foot .ga-foot-col p,
+.ga-foot .ga-foot-col li,
+.ga-foot .ga-foot-big { color: #FEFFF8; }
+.ga-foot .ga-foot-label,
+.ga-foot .ga-foot-base { color: rgba(254, 255, 248, 0.5); }
+.ga-foot .ga-foot-base { border-top-color: rgba(254, 255, 248, 0.18); }
+.ga-foot .ga-box-dark { background: #FEFFF8 !important; color: #0A0A0A !important; }
+.ga-foot .ga-box-dark:hover { background: var(--ga-accent) !important; color: #0A0A0A !important; }
+
+/* Footer apples (main.js section 16): they fall in from above, so the layer may spill up over
+   the section before the footer; only the apples themselves take the pointer. */
+.ga-apples { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+.ga-apple-body {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    transform-origin: 50% 54%;
+    will-change: transform;
+}
+.ga-apple-body.is-held { cursor: grabbing; }

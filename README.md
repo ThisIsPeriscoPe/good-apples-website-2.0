@@ -53,6 +53,28 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 1 Dec 2026: splash apple, home statements, black footer with apples**
+- Splash apple (Joey: "too juicy and polished... still photorealistic and high quality, but less shiny";
+  he picked a Granny Smith on a checkerboard): it is beam's "Green apple png fruit sticker" on
+  rawpixel (image 6151331). rawpixel marks it personal use only; Joey: "we've agreed to manually give
+  royalties to by beam". The 1300px copy had the checkerboard baked in, so it was cut out with
+  macOS Vision (`Claude tools/lift_subject.swift`), edge colour cleaned, and fitted to the old
+  apple's outline (widest at y 112, x 3 to 196 in the 200 x 224 box) so the bites still land.
+  Files: `assets/img/splash/apple.webp`; sources in `Desktop/Good Apples/Web/Assets/Splash apple
+  (beam, rawpixel 6151331)/`.
+- Home intro and studio strip are big statements now (Joey: Martin "likes the bigger statement vibes,
+  like jack nimble"; refs from theperformancelab.ca). Measured: 4.167vw, line height 1, -0.04em
+  (spec in `Claude tools/type-spec.md`). Intro: "Who we are" label in a 13.9vw first-line indent,
+  statement full width, small copy from the middle. Studio: centred, max 14em, Veteran Games crowd
+  photo left and Kioni bottles top right (both hidden on phones). The intro statement now includes
+  "We make design, content and campaigns the human way." (moved up from the small copy).
+- Footer is a black block (green apples fall into it; green was the first pick, Joey changed it).
+- Footer apples (main.js section 16, Matter.js vendored at `assets/vendor/matter.min.js`, MIT,
+  loaded only near the footer): when a third of the footer shows, 7 apples (5 on phones) drop from
+  just above the window, over the right end of GOOD PEOPLE MAKE, land on the type and roll off to
+  the right (a small shove while touching the type), then rest on the base line. Drag and throw
+  with mouse or finger. Reduced motion: they just sit on the floor. Sprite `assets/img/footer/apple.webp`.
+
 **Joey's calls, 1 Dec 2026: home banner**
 - "home banner gif is too fast": the flipbook now holds each frame 450ms (was 220ms), main.js
   section 04 (`FRAME_MS`).

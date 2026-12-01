@@ -1221,4 +1221,260 @@
         });
     })();
 
+    /*----------------------------------------*/
+    /*  16. Footer apples
+    /*----------------------------------------*/
+    // Joey, 1 Dec 2026: apples "fall from the top of the viewport into the footer and roll around
+    // and be draggable and thrown around", dropping "from centreish so they hit the good people
+    // make text and bounce off/roll down to the right". Matter.js (assets/vendor/matter.min.js,
+    // MIT) is only fetched once the footer is close, so it costs nothing on the first load.
+    // The world is in footer coordinates; the apples are plain <img>s moved every frame, so they
+    // ride along with the smooth scroll and stay sharp.
+    (function footerApples() {
+        const foot = document.querySelector(".ga-foot");
+        const base = foot && foot.querySelector(".ga-foot-base");
+        const lines = foot ? Array.from(foot.querySelectorAll(".ga-foot-line")) : [];
+        if (!foot || !base || !lines.length || !("IntersectionObserver" in window)) return;
+
+        const me = document.querySelector('script[src*="assets/js/main.js"]');
+        const ROOT = me ? me.getAttribute("src").split("assets/js/main.js")[0] : "";
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const STEP = 1000 / 60;
+
+        const layer = document.createElement("div");
+        layer.className = "ga-apples";
+        layer.setAttribute("aria-hidden", "true");
+        foot.appendChild(layer);
+
+        let M = null, engine = null, statics = [], textBodies = [], textTops = [], running = false, dropped = false, raf = 0, last = 0, acc = 0;
+        const apples = [];
+
+        function loadMatter(cb) {
+            if (window.Matter) { cb(); return; }
+            const s = document.createElement("script");
+            s.src = ROOT + "assets/vendor/matter.min.js";
+            s.onload = cb;
+            document.head.appendChild(s);
+        }
+
+        function box(el, f) {
+            const r = el.getBoundingClientRect();
+            return { x: r.left - f.left, y: r.top - f.top, w: r.width, h: r.height };
+        }
+
+        // the caps of each footer line, from the text itself (the line box is twice as wide)
+        function capsBox(line, f) {
+            const range = document.createRange();
+            range.selectNodeContents(line);
+            const r = range.getBoundingClientRect();
+            const fs = parseFloat(getComputedStyle(line).fontSize);
+            const top = r.top - f.top + fs * 0.24;
+            return { x: r.left - f.left, y: top, w: r.width, h: fs * 0.71 };
+        }
+
+        function radius() {
+            const w = foot.clientWidth;
+            return Math.max(24, Math.min(60, w * 0.031));
+        }
+
+        function buildStatics() {
+            const f = foot.getBoundingClientRect();
+            const W = foot.clientWidth;
+            const floorY = box(base, f).y;
+            if (statics.length) M.Composite.remove(engine.world, statics);
+            const solid = { isStatic: true, friction: 0.5, restitution: 0.2 };
+            statics = [
+                M.Bodies.rectangle(W / 2, floorY + 100, W * 4, 200, solid),
+                M.Bodies.rectangle(-100, floorY - 4000, 200, 8000, solid),
+                M.Bodies.rectangle(W + 100, floorY - 4000, 200, 8000, solid)
+            ];
+            textTops = [];
+            textBodies = lines.map(function (line) {
+                const c = capsBox(line, f);
+                textTops.push({ x0: c.x, x1: c.x + c.w, top: c.y });
+                return M.Bodies.rectangle(c.x + c.w / 2, c.y + c.h / 2, c.w, c.h, {
+                    isStatic: true, friction: 0.08, restitution: 0.4, chamfer: { radius: Math.min(10, c.h * 0.12) }
+                });
+            });
+            statics = statics.concat(textBodies);
+            M.Composite.add(engine.world, statics);
+            // anything a resize left outside the walls comes back in
+            apples.forEach(function (a) {
+                const p = a.body.position;
+                if (p.x < a.r || p.x > W - a.r || p.y > floorY) {
+                    M.Body.setPosition(a.body, { x: Math.min(Math.max(p.x, a.r), W - a.r), y: Math.min(p.y, floorY - a.r) });
+                }
+            });
+        }
+
+        function place(a) {
+            const p = a.body.position;
+            a.el.style.transform = "translate3d(" + (p.x - a.w / 2).toFixed(1) + "px," + (p.y - a.h * 0.54).toFixed(1) + "px,0) rotate(" + a.body.angle.toFixed(3) + "rad)";
+        }
+
+        function makeApple(x, y, r) {
+            const body = M.Bodies.circle(x, y, r, { restitution: 0.42, friction: 0.04, frictionAir: 0.006, density: 0.0018 });
+            const el = document.createElement("img");
+            el.src = ROOT + "assets/img/footer/apple.webp";
+            el.alt = "";
+            el.draggable = false;
+            el.className = "ga-apple-body";
+            const w = r * 2, h = r * 2 * 300 / 260;           // the sprite is 260 x 300, fruit fills the width
+            el.style.width = w + "px";
+            el.style.height = h + "px";
+            layer.appendChild(el);
+            const a = { body: body, el: el, r: r, w: w, h: h, hold: null, trail: [] };
+            apples.push(a);
+            M.Composite.add(engine.world, body);
+            place(a);
+            if (!reduced) grab(a);
+            return a;
+        }
+
+        function toWorld(e) {
+            const f = foot.getBoundingClientRect();
+            return { x: e.clientX - f.left, y: e.clientY - f.top };
+        }
+
+        // pick up, drag, throw: a stiff spring to the pointer, and on release the pointer's own
+        // speed goes into the apple so a flick actually throws it
+        function grab(a) {
+            a.el.addEventListener("pointerdown", function (e) {
+                e.preventDefault();
+                try { a.el.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
+                const pt = toWorld(e);
+                M.Sleeping.set(a.body, false);
+                const c = M.Constraint.create({
+                    pointA: pt, bodyB: a.body,
+                    pointB: M.Vector.rotate({ x: pt.x - a.body.position.x, y: pt.y - a.body.position.y }, -a.body.angle),
+                    stiffness: 0.3, damping: 0.08, length: 0
+                });
+                M.Composite.add(engine.world, c);
+                a.hold = c;
+                a.trail = [{ x: pt.x, y: pt.y, t: performance.now() }];
+                a.el.classList.add("is-held");
+                start();
+            });
+            a.el.addEventListener("pointermove", function (e) {
+                if (!a.hold) return;
+                const pt = toWorld(e);
+                a.hold.pointA = pt;
+                a.trail.push({ x: pt.x, y: pt.y, t: performance.now() });
+                if (a.trail.length > 6) a.trail.shift();
+            });
+            function drop() {
+                if (!a.hold) return;
+                M.Composite.remove(engine.world, a.hold);
+                a.hold = null;
+                a.el.classList.remove("is-held");
+                const t = a.trail;
+                if (t.length > 1) {
+                    const p0 = t[0], p1 = t[t.length - 1];
+                    const dt = Math.max(16, p1.t - p0.t);
+                    const vx = (p1.x - p0.x) / dt * STEP, vy = (p1.y - p0.y) / dt * STEP;
+                    const cap = 45;
+                    M.Body.setVelocity(a.body, { x: Math.max(-cap, Math.min(cap, vx)), y: Math.max(-cap, Math.min(cap, vy)) });
+                }
+            }
+            a.el.addEventListener("pointerup", drop);
+            a.el.addEventListener("pointercancel", drop);
+            a.el.addEventListener("lostpointercapture", drop);
+        }
+
+        function frame(now) {
+            acc += Math.min(100, now - last);
+            last = now;
+            let steps = 0;
+            while (acc >= STEP && steps < 4) {
+                // anything sitting on the type gets a gentle shove to the right, so they roll off
+                // the line and down to the right rather than parking on top of it
+                apples.forEach(function (a) {
+                    if (a.hold || a.body.velocity.x > 2.5) return;
+                    const p = a.body.position;
+                    const onType = textTops.some(function (t) {
+                        return p.x > t.x0 - a.r * 0.6 && p.x < t.x1 + a.r * 0.6 && Math.abs(p.y + a.r - t.top) < 8;
+                    });
+                    if (onType) {
+                        M.Sleeping.set(a.body, false);
+                        M.Body.applyForce(a.body, p, { x: a.body.mass * 0.00016, y: 0 });
+                    }
+                });
+                M.Engine.update(engine, STEP);
+                acc -= STEP;
+                steps++;
+            }
+            if (steps === 4) acc = 0;
+            apples.forEach(place);
+            raf = running ? requestAnimationFrame(frame) : 0;
+        }
+        function start() {
+            if (running || reduced || !engine) return;
+            running = true;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+        }
+        function stop() {
+            running = false;
+            if (raf) cancelAnimationFrame(raf);
+            raf = 0;
+        }
+
+        function init() {
+            if (engine) return;
+            M = window.Matter;
+            engine = M.Engine.create({ enableSleeping: true });
+            engine.gravity.y = 1.1;
+            buildStatics();
+            let t = null;
+            window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(buildStatics, 200); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildStatics);
+        }
+
+        // centre-ish: over the right end of GOOD PEOPLE MAKE, from just above the top of the window,
+        // nudged right so they skid off the line and roll down to the right
+        function dropApples() {
+            if (dropped) return;
+            dropped = true;
+            const f = foot.getBoundingClientRect();
+            const W = foot.clientWidth;
+            const r = radius();
+            const n = W < 768 ? 4 : 7;
+            const first = capsBox(lines[0], f);
+            const cx = first.x + first.w * 0.8;
+            if (reduced) {
+                // no fall: they sit on the floor to the right
+                const floorY = box(base, f).y;
+                for (let i = 0; i < n; i++) makeApple(W - r * (1.2 + i * 2.1), floorY - r, r);
+                return;
+            }
+            const topY = -f.top - r * 2.4;
+            for (let i = 0; i < n; i++) {
+                setTimeout(function () {
+                    const a = makeApple(cx + (Math.random() - 0.35) * r * 2.4, topY - Math.random() * r, r);
+                    M.Body.setVelocity(a.body, { x: 0.8 + Math.random() * 1.8, y: 1 + Math.random() });
+                    M.Body.setAngularVelocity(a.body, (Math.random() - 0.3) * 0.12);
+                }, i * 280);
+            }
+            start();
+        }
+
+        // fetch the engine while the footer is still a screen away; drop once a third of it shows
+        new IntersectionObserver(function (es, obs) {
+            if (es[0].isIntersecting) { loadMatter(init); obs.disconnect(); }
+        }, { rootMargin: "900px 0px" }).observe(foot);
+
+        new IntersectionObserver(function (es) {
+            const e = es[0];
+            if (e.isIntersecting && e.intersectionRatio >= 0.3) {
+                loadMatter(function () { init(); dropApples(); start(); });
+            } else if (!e.isIntersecting) {
+                stop();
+            }
+        }, { threshold: [0, 0.3] }).observe(foot);
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) stop(); else if (dropped) start();
+        });
+    })();
+
 })();
