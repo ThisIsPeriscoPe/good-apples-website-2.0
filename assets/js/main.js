@@ -452,8 +452,9 @@
     (function bannerFlipbook() {
         // Pace. It read fine at 175 as a mid-page band, but the hero fills the
         // whole screen now, so the same rate felt frantic. 220 was still "too
-        // fast" (Joey, 1 Dec 2026), so each frame now holds about twice as long.
-        const FRAME_MS = 450;
+        // fast" (Joey, 1 Dec 2026), so each frame held twice as long; 450 was still too fast for Martin
+        // (2 Dec 2026), so twice again.
+        const FRAME_MS = 900;
 
         const wrap = document.querySelector(".ga-banner-frames");
         if (!wrap) return;
@@ -464,6 +465,7 @@
 
         let index = 0;
         let timer = null;
+        let inView = false;
 
         function step() {
             frames[index].classList.remove("is-active");
@@ -496,15 +498,19 @@
             // only run while the band is actually on screen
             if ("IntersectionObserver" in window) {
                 new IntersectionObserver(function (entries) {
-                    entries[0].isIntersecting ? start() : stop();
+                    inView = entries[0].isIntersecting;
+                    inView ? start() : stop();
                 }, { rootMargin: "200px 0px" }).observe(wrap);
             } else {
+                inView = true;
                 start();
             }
         });
 
+        // pause in a background tab, and pick up again on return (it used to stay frozen until you scrolled)
         document.addEventListener("visibilitychange", function () {
             if (document.hidden) stop();
+            else if (inView) start();
         });
     })();
 

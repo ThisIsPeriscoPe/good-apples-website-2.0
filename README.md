@@ -216,7 +216,7 @@ Read this first when picking the project up, from either Claude account.
   with mouse or finger. Reduced motion: they just sit on the floor. Sprite `assets/img/footer/apple.webp`.
 
 **Joey's calls, 1 Dec 2026: home banner**
-- "home banner gif is too fast": the flipbook now holds each frame 450ms (was 220ms), main.js
+- "home banner gif is too fast": the flipbook holds each frame 900ms (220ms, then 450ms on 1 Dec; Martin, 2 Dec: "still too fast"), main.js
   section 04 (`FRAME_MS`).
 - "zesty paws is out of place just remove": frame 15 (the Zesty Paws Black Friday banner) is out of
   the banner. It now has 15 frames; frame-15.jpg is deleted from the repo (in git history).
