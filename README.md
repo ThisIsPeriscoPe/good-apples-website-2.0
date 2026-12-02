@@ -53,6 +53,24 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 2 Dec 2026 (night): Take five games page, values on phones, no orphans**
+- Joey wanted an easter egg ("like a game of chess? tie it into strategy... our strategy is better than yours"), then
+  "i actually like them all" (the three ideas) and "i dont think anyone is going to find out how to access those
+  easter eggs... maybe its not so hidden". So: `play.html`, "Take five", linked from a fifth footer column on every
+  page (Noughts and crosses / Mate in two / Bad apples, each to its anchor). Games are full-width bands in the brand
+  colours; code in `assets/js/play.js`; marks are hand-drawn marker strokes from `Claude tools/play_marks.py`.
+  1. Noughts and crosses: the bot plays perfect minimax, so a person can only draw or lose ("Our strategy doesn't
+     lose. Best you'll get is a draw."). Proven: every possible human line, 15 runs, 8,703 games, 0 human wins
+     (`scratchpad/xo_exhaustive.js` pulls the bot's own functions out of play.js).
+  2. Mate in two: a smothered mate, r4r1k/pp4pp/1q5N/8/2Q5/8/5PPP/3R2K1 w. Checked with python-chess: Qg8+ is the
+     only winning first move, Rxg8 is forced, Nf7 mates. Tap a piece, then its square; a hint appears after two misses.
+  3. Bad apples: 30 seconds catching the footer's green apples in a hand-drawn basket and leaving brown, bruised ones
+     (`assets/img/play/bad-apple.webp`, made from the footer apple). Mouse, finger or arrow keys.
+- Values on phones (Joey: the accordion "feels so text cluttered"): a short row of five colour squares with just the
+  icons (the open one wider), and one panel underneath with the open value's name and line in its colour. Tap to switch.
+- "orphan is ick" (the work title broke "SOME OF THE GOOD / ONES" on phones): every h1-h4 now balances its lines and
+  copy avoids a lone last word (`text-wrap: balance / pretty`, end of style.css).
+
 **Joey's calls, 2 Dec 2026 (late): headings in Coolvetica caps (trial)**
 - Joey: Martin "isn't fan of the narrow helvetica... could we try coolvetica all caps? logo can stay as is".
   Every squashed heading (statements, services and values words, case titles, footer line, menu, Let's talk)
@@ -69,8 +87,7 @@ Read this first when picking the project up, from either Claude account.
 **Open (2 Dec 2026)**
 - Joey to pick the home services photos from the sheet (one number per group), then swap them in (see below).
 - Coolvetica: Martin's verdict on the trial, and the MyFonts webfont licence if it stays (Joey/Martin).
-- Easter egg (Joey's idea, 2 Dec): Claude suggested unbeatable noughts and crosses with apples, a one-move chess
-  puzzle, or a bad-apples catch game; waiting on Joey's pick.
+- Easter egg: built as the Take five page (see the 2 Dec night entry).
 - Martin's call on more or fewer case studies (fewer could use Performance Lab's big two-up cards).
 - The 1 Dec "next up" (services as a reconnectmethod.fr list, the "hectic" hover thumbnails) is done: services A, live.
 

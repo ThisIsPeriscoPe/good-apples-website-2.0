@@ -3235,3 +3235,118 @@ body.ga-thumb-on #ball {
     .ga-val, .ga-val-icon, .ga-val-icon path, .ga-val-text, .ga-val-tab, .ga-val-more { transition: none !important; }
     .ga-val-icon path, .ga-val-icon g { animation: none !important; }
 }
+
+/* Footer: a fifth column, "Take five", linking the three games on the Play page */
+.ga-foot-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 991px) { .ga-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .ga-foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/*----------------------------------------*/
+/*  Play page, "Take five" (Joey, 2 Dec 2026: an easter egg game, "test your strategy", then "i actually like them
+    all" and "maybe its not so hidden"). Three games on brand-colour panels: noughts and crosses against a bot that
+    can't lose, a mate-in-two chess puzzle, and bad apples. Marks are hand-drawn marker strokes (play_marks.py).
+    assets/js/play.js. */
+/*----------------------------------------*/
+.ga-play-area { padding: 0 0 clamp(70px, 8vw, 150px); }
+.ga-play-intro { text-align: center; padding: clamp(28px, 3.4vw, 64px) 0 clamp(36px, 4vw, 72px); }
+.ga-play-title { margin: 0; font: 500 clamp(52px, 7vw, 136px)/0.9 var(--ga-ff-heading); letter-spacing: 0; text-transform: uppercase; color: #0A0A0A; }
+.ga-play-sub { margin: clamp(14px, 1.4vw, 24px) auto 0; max-width: 30em; font: 400 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui); color: #55554f; }
+.ga-game {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4vw, 80px);
+    align-items: center;
+    padding: clamp(28px, 3.6vw, 68px);
+    scroll-margin-top: 90px;
+}
+.ga-game + .ga-game { margin-top: clamp(12px, 1.2vw, 20px); }
+.ga-game--xo { background: #9DC93B; color: #0D3B01; }
+.ga-game--chess { background: #0D3B01; color: #F3F2EE; }
+.ga-game--apples { background: #40303A; color: #F3F2EE; }
+.ga-game-title { margin: 0; font: 500 clamp(34px, 3.6vw, 68px)/0.92 var(--ga-ff-heading); letter-spacing: 0; text-transform: uppercase; color: inherit; }
+.ga-game-pitch { margin: clamp(12px, 1.2vw, 20px) 0 0; max-width: 24em; font: 400 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui); color: inherit; }
+.ga-game-status { margin: clamp(20px, 2vw, 34px) 0 0; min-height: 2.9em; max-width: 24em; font: 500 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui); color: inherit; }
+.ga-game-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ga-game-btns { display: flex; gap: 10px; margin-top: 14px; min-height: 46px; }
+.ga-game-btn { appearance: none; border: 0; border-radius: 0; cursor: pointer; padding: 14px 22px; font: 500 15px/1 var(--ga-ff-ui); background: #0A0A0A; color: #FEFFF8; }
+.ga-game--chess .ga-game-btn, .ga-game--apples .ga-game-btn { background: #F3F2EE; color: #0A0A0A; }
+.ga-game-btn:hover, .ga-game-btn:focus-visible { background: var(--ga-accent); color: #0A0A0A; }
+.ga-game-stage { display: flex; justify-content: center; }
+.ga-mark path, .ga-xo-grid path, .ga-xo-strike path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; animation: ga-redraw .5s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
+/* noughts and crosses */
+.ga-xo { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 470px); aspect-ratio: 1; }
+.ga-xo-grid, .ga-xo-strike { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ga-xo-grid path { stroke-width: 5; animation-duration: .7s; }
+.ga-xo-strike path { stroke-width: 9; animation-duration: .45s; }
+.ga-xo-cell { position: relative; appearance: none; border: 0; background: transparent; padding: 14%; cursor: pointer; color: inherit; }
+.ga-xo-cell:disabled { cursor: default; }
+.ga-xo-cell:focus-visible { outline: 3px solid #0D3B01; outline-offset: -8px; }
+.ga-mark { display: block; width: 100%; height: 100%; overflow: visible; }
+.ga-mark path { stroke-width: 9; }
+/* mate in two */
+.ga-chess { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 560px); aspect-ratio: 1; }
+.ga-sq-cell {
+    appearance: none; border: 0; border-radius: 0; padding: 0; margin: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif;
+    font-size: clamp(24px, 3.3vw, 54px); line-height: 1; color: #0A0A0A; cursor: pointer;
+}
+.ga-sq-cell.is-light { background: #F3F2EE; }
+.ga-sq-cell.is-dark { background: #9DC93B; }
+.ga-sq-cell.is-moved { background: #E8E36A; }
+.ga-sq-cell.is-sel, .ga-sq-cell.is-hint { outline: 4px solid #0A0A0A; outline-offset: -4px; }
+.ga-sq-cell.is-hint { outline-color: #40303A; animation: ga-pulse .9s ease-in-out 3; }
+@keyframes ga-pulse { 50% { outline-offset: -8px; } }
+/* bad apples */
+.ga-apples-canvas { display: block; width: 100%; max-width: 660px; aspect-ratio: 4 / 3; background: rgba(243, 242, 238, 0.06); touch-action: pan-y; cursor: crosshair; }
+.ga-apples-canvas.is-running { touch-action: none; cursor: none; }
+@media (max-width: 991px) {
+    .ga-game { grid-template-columns: minmax(0, 1fr); padding: 28px 20px 32px; }
+    .ga-game-status { min-height: 0; }
+    .ga-apples-canvas { aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ga-mark path, .ga-xo-grid path, .ga-xo-strike path, .ga-sq-cell.is-hint { animation: none !important; }
+}
+/* Phones and tablets, second go (Joey, 2 Dec 2026: the stacked accordion "feels so text cluttered"): a row of five
+   colour squares with just the icons, and one panel underneath with the open value's name and line, in its colour.
+   Tap a square to switch. */
+.ga-vals-panel { display: none; }
+@media (max-width: 991px), (hover: none) {
+    .ga-vals { flex-direction: row; height: auto; }
+    .ga-val { flex: 1 1 0; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.08; padding: 0; }
+    .ga-val-icon, .ga-val.is-open .ga-val-icon { position: static; width: 60%; max-width: 72px; }
+    .ga-val-tab, .ga-val-text { display: none; }
+    .ga-vals-panel { display: block; min-height: 172px; padding: 22px 20px 28px; }
+    .ga-vals-panel .ga-val-name { font-size: clamp(24px, 6.4vw, 34px); }
+    .ga-vals-panel .ga-val-copy { margin-top: 10px; max-width: 30em; font-size: 16px; }
+    .ga-vals-panel.is-in > * { animation: ga-panel-in .35s ease both; }
+    .ga-vals-panel.is-in > .ga-val-copy { animation-delay: .06s; }
+}
+@keyframes ga-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 991px), (hover: none) {
+    /* the open square widens like the desktop strips; the row stays short so the panel does the talking */
+    .ga-vals { height: clamp(112px, 30vw, 160px); }
+    .ga-val { aspect-ratio: auto; }
+    .ga-val.is-open .ga-val-icon { width: auto; height: 62%; max-width: none; }
+    .ga-val:not(.is-open) .ga-val-icon { width: 62%; max-width: 46px; }
+}
+/* Play page, second pass: the games are full-width colour bands stacked edge to edge (no boxed panels), like the
+   About strips; the chess board keeps eight equal rows; last-move squares are tints of the board colours */
+.ga-game { display: block; padding: clamp(48px, 6vw, 110px) 0; }
+.ga-game + .ga-game { margin-top: 0; }
+.ga-game-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 80px); align-items: center; }
+.ga-chess { grid-template-rows: repeat(8, minmax(0, 1fr)); }
+.ga-sq-cell { min-width: 0; min-height: 0; overflow: hidden; }
+.ga-sq-cell.is-light.is-moved { background: #DFE3BE; }
+.ga-sq-cell.is-dark.is-moved { background: #BBD978; }
+@media (max-width: 991px) {
+    .ga-game { padding: 40px 0 44px; }
+    .ga-game-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}
+/* footer on phones: two columns now there are five groups (Say hello still runs full width underneath) */
+@media (max-width: 767px) { .ga-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* no orphans anywhere (Joey, 2 Dec 2026: "orphan is ick"): headings balance their lines, copy avoids a lone last word */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption, .ga-game-status { text-wrap: pretty; }
+@media (max-width: 991px) { .ga-sq-cell { font-size: clamp(26px, 8.6vw, 54px); } }

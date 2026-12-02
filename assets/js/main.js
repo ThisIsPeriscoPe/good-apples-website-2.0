@@ -1488,7 +1488,21 @@
         if (!list) return;
         const items = Array.from(list.querySelectorAll(".ga-val"));
         const desk = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 992px)");
+        // phones show the strips as a row of icon squares, with the open one's name and line in a panel underneath
+        const panel = list.parentNode.querySelector(".ga-vals-panel");
+        function fill(li) {
+            if (!panel) return;
+            const colour = (li.className.match(/ga-val--(\w+)/) || [])[1];
+            panel.className = "ga-vals-panel ga-val--" + colour;
+            panel.innerHTML = "";
+            const name = li.querySelector(".ga-val-name"), copy = li.querySelector(".ga-val-copy");
+            if (name) panel.appendChild(name.cloneNode(true));
+            if (copy) panel.appendChild(copy.cloneNode(true));
+            void panel.offsetWidth;
+            panel.classList.add("is-in");
+        }
         function open(li, replay) {
+            fill(li);
             items.forEach(function (x) {
                 const on = x === li;
                 x.classList.toggle("is-open", on);
