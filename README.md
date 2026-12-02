@@ -64,11 +64,18 @@ Read this first when picking the project up, from either Claude account.
   sign-off "not needed at all", the facts line "dont really need this", and "theres no nav menu on about?".
 - Now, top to bottom: crumbs; the hook with its four photos and the 2016 paragraph (tighter top:
   `.ga-studio-hero-area .ga-intro.ga-stage`, 28-64px, shared with contact); the five values type only
-  (number, the value in giant squashed caps on one line, its line of copy in a right column; the one in view
-  lit, the rest at 15%, like Good Room's lists); then "How we work" as a sideways sequence: the section pins
-  and the track slides left as you scroll, the statement first, then 01 / 02 / 03 panels, each with a giant
-  pale number drifting slower than its panel. main.js section 21, CSS `.ga-hsteps`. Phones and reduced
-  motion get the panels stacked. The sunset band, value photos, facts line and sign-off are gone (photos binned).
+  (number, the value in giant squashed caps on one line, its line of copy in a right column, like Good Room's
+  lists); then a closing statement, "We would rather understand the business than collect a brief.", in home's
+  studio-strip layout with four drifting product photos (Super Cubes, Take Me bottle, Switch Adrenal, Sprout;
+  `assets/img/studio/close-a..d.jpg`) and the three steps run into one line under it, their names in black.
+  The sunset band, value photos, facts line and sign-off are gone (photos binned).
+- The values follow the mouse on a desktop (Joey: lighting them by scroll position is "weird on desktop"):
+  all lit at rest, the one under the mouse leads and the rest dim (`.ga-values.is-hover`, main.js section 19).
+  Phones and tablets keep lighting the one in the middle of the screen. Home's services list still lights by
+  scroll (it drives the pinned photo); Joey only asked about the values.
+- Tried and dropped the same evening: "How we work" as a pinned sideways sequence (statement, then 01 / 02 / 03
+  panels with giant pale numbers). Joey: "cooked". In his 1891px-wide Chrome it held the page for about two
+  screens of scrolling and the panels looked empty. Don't bring back sideways scroll-jacking.
 - Nav boxes (Work / Studio / Contact, the current page in black) are on every page now: studio, contact
   and the 20 case pages, not just home.
 - Clicking Work (or any link to a section on the same page) glides there with easing instead of jumping:

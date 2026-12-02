@@ -3022,71 +3022,25 @@ body.ga-thumb-on #ball {
     .ga-values .ga-svcA-copy { grid-column: 2; max-width: 30em; }
 }
 
-/* How we work: a sideways sequence. The section pins while you scroll and the track slides left: first
-   the statement, then the three steps, each with a giant pale number drifting a touch slower than the
-   panel. main.js section 21. Phones and reduced motion get the panels stacked. */
-.ga-hsteps { position: relative; overflow: hidden; background: #FEFFF8; }
-.ga-hsteps-track { display: flex; height: 100vh; min-height: 560px; will-change: transform; }
-.ga-hstep {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44vw;
-    height: 100%;
-    padding: clamp(110px, 16vh, 170px) clamp(24px, 3vw, 56px) clamp(48px, 9vh, 100px);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    border-left: 1px solid rgba(10, 10, 10, 0.12);
-}
-.ga-hstep-intro { width: 64vw; justify-content: center; border-left: 0; padding-left: max(15px, calc((100vw - 1830px) / 2 + 15px)); }
-.ga-hstep-lead,
-.ga-hstep-title,
-.ga-hstep-num {
-    margin: 0;
-    font-family: var(--ga-ff-heading);
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: uppercase;
-}
-.ga-hstep-lead { font-size: clamp(48px, 6.6vw, 128px); line-height: 0.82; color: #0A0A0A; max-width: 9em; }
-.ga-hstep-lead > span,
-.ga-hstep-title > span,
-.ga-hstep-num > span { display: block; width: 200%; transform: var(--ga-squash); transform-origin: 0 0; }
-.ga-hstep-num {
-    position: absolute;
-    top: clamp(90px, 13vh, 140px);
-    left: clamp(24px, 3vw, 56px);
-    font-size: clamp(180px, 46vh, 520px);
-    line-height: 0.8;
-    color: #EBEBE5;
-    pointer-events: none;
-    will-change: transform;
-}
-.ga-hstep-title { position: relative; font-size: clamp(38px, 4.2vw, 80px); line-height: 0.82; color: #0A0A0A; }
-.ga-hstep-copy { position: relative; margin: clamp(16px, 1.6vw, 26px) 0 0; max-width: 23em; font: 400 clamp(15px, 1.1vw, 18px)/1.5 var(--ga-ff-ui); color: #55554f; }
-@media (max-width: 767px), (prefers-reduced-motion: reduce) {
-    .ga-hsteps-track { flex-direction: column; height: auto; min-height: 0; }
-    .ga-hstep, .ga-hstep-intro { width: auto; height: auto; padding: 56px 16px 40px; border-left: 0; border-top: 1px solid rgba(10, 10, 10, 0.12); }
-    .ga-hstep-intro { border-top: 0; padding-top: 80px; }
-    .ga-hstep-num { position: relative; top: auto; left: auto; font-size: 34vw; margin-bottom: -0.2em; }
-}
-/* titles line up across the panels whatever the length of the copy under them; the statement balances */
-.ga-hstep-copy { min-height: 6em; }
-.ga-hstep-lead > span { text-wrap: balance; }
-@media (max-width: 767px), (prefers-reduced-motion: reduce) {
-    .ga-hstep-copy { min-height: 0; }
-    .ga-hstep-num { margin-bottom: 10px; }
-}
 /* phones: the facts lines stack, no slash left hanging at the end of a line */
 @media (max-width: 767px) {
     .ga-studio-facts span { display: block; }
     .ga-studio-facts span:not(:last-child)::after { content: none; }
 }
-/* tablets: wider panels so the copy keeps to four lines */
-@media (min-width: 768px) and (max-width: 1199px) {
-    .ga-hstep { width: 58vw; }
-    .ga-hstep-intro { width: 84vw; }
-}
 /* the footer apples could poke a few px past the right edge on phones when one came to rest tilted against
    the wall, which let the page pan sideways; clip sideways only, so they still fall in from above */
 .ga-apples { overflow-x: clip; }
+
+/* The values on a desktop with a mouse (Joey, 2 Dec 2026: lit by scroll position felt "weird on desktop"):
+   all lit at rest, the one under the mouse leads and the others dim. main.js section 19 adds .is-hover. */
+.ga-values.is-hover .ga-svcA-word { color: #FEFFF8; }
+.ga-values.is-hover .ga-svcA-copy { color: rgba(254, 255, 248, 0.82); }
+.ga-values.is-hover .ga-svcA-list:hover .ga-svcA-row:not(:hover) .ga-svcA-word { color: rgba(254, 255, 248, 0.15); }
+.ga-values.is-hover .ga-svcA-list:hover .ga-svcA-row:not(:hover) .ga-svcA-copy { color: rgba(254, 255, 248, 0.28); }
+.ga-values.is-hover .ga-svcA-row:hover .ga-svcA-num { color: var(--ga-accent); }
+
+/* About, closing statement (Joey, 2 Dec 2026: the sideways steps were "cooked"). Home's studio strip layout:
+   the statement centred with four drifting product photos (Super Cubes, Take Me, Switch, Sprout), the three
+   steps run into one line under it with their names in black. */
+.ga-close-area { padding-top: 0; padding-bottom: clamp(40px, 5vw, 90px); }
+.ga-close-body strong { font-weight: 500; color: #0A0A0A; }

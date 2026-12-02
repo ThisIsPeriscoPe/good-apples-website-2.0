@@ -1368,6 +1368,14 @@
     (function servicesA() {
         const wrap = document.querySelector(".ga-svcA");
         if (!wrap) return;
+        // The About page's values: on a desktop with a mouse they follow the mouse, not the scroll (Joey,
+        // 2 Dec 2026: lighting by scroll position is "weird on desktop"). All lit at rest; the row under the
+        // mouse leads and the rest dim (CSS, .is-hover). Phones and tablets keep the scroll version below.
+        if (wrap.classList.contains("ga-values") && window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 992px)").matches) {
+            wrap.classList.add("is-hover");
+            wrap.querySelectorAll(".ga-svcA-row").forEach(function (r) { r.classList.remove("is-on"); });
+            return;
+        }
         const rows = Array.from(wrap.querySelectorAll(".ga-svcA-row"));
         const fig = wrap.querySelector(".ga-svcA-fig");
         const imgs = fig ? Array.from(fig.querySelectorAll("img")) : [];
@@ -1462,38 +1470,5 @@
         }
     })();
 
-    /*----------------------------------------*/
-    /*  21. How we work: sideways sequence (studio)
-    /*----------------------------------------*/
-    // The section pins and the track slides left as you scroll down: the statement, then the three steps.
-    // Each giant number drifts a little slower than its panel (containerAnimation), so the layers separate.
-    // Phones and reduced motion get the stacked layout from the CSS instead.
-    (function hSteps() {
-        const wrap = document.querySelector(".ga-hsteps");
-        const track = wrap && wrap.querySelector(".ga-hsteps-track");
-        if (!track || !window.gsap || !window.ScrollTrigger) return;
-        if (!window.matchMedia("(min-width: 768px)").matches) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-        const slide = gsap.to(track, {
-            x: function () { return -distance(); },
-            ease: "none",
-            scrollTrigger: {
-                trigger: wrap,
-                start: "top top",
-                end: function () { return "+=" + distance(); },
-                pin: true,
-                scrub: 0.8,
-                invalidateOnRefresh: true
-            }
-        });
-        track.querySelectorAll(".ga-hstep-num").forEach(function (num) {
-            gsap.fromTo(num, { xPercent: 18 }, {
-                xPercent: -18,
-                ease: "none",
-                scrollTrigger: { trigger: num.parentElement, containerAnimation: slide, start: "left right", end: "right left", scrub: true }
-            });
-        });
-    })();
 
 })();
