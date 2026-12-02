@@ -81,7 +81,10 @@ Read this first when picking the project up, from either Claude account.
   (`assets/img/play/wall-apple.png`, made by play_pixels.py). Headland photos were tried as the wallpaper first; dithered,
   their skies went green and they read as posters.
 - Joey asked whether it should also live on Contact or About. Claude's view: About, not Contact (Contact has one job);
-  keep the games on their own page and add a doorway at the end of About. Waiting on Joey's yes.
+  keep the games on their own page and add a doorway at the end of About. Joey: "Yes, add it". The end of studio.html now
+  has a strip of the Good Apples 2000 desktop (plum dither, the dithered apple peeking in from the right, the three game
+  icons on plum chips, the taskbar with Start and a "Take five" tray); each icon opens that game on play.html, Start opens
+  the desktop. CSS block "Take five doorway".
   1. Noughts and crosses: Minesweeper's head (two green 7-segment counters, You and Us) with the brand's smiling
      apple as the face button: "o" while you press, sunglasses when we win, straight on a draw, click it for a new
      game. The bot plays perfect minimax, alternates who starts, and keeps score in the browser. Proven: every human

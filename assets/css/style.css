@@ -3531,3 +3531,30 @@ p, li, figcaption { text-wrap: pretty; }
     .ga-os-wins { inset: 96px 0 35px; }
 }
 @media (max-width: 767px) { .ga-os-taskbtn { flex-basis: 44px; } }
+
+/* Take five doorway at the end of About (Joey, 2 Dec 2026: "Yes, add it"): a strip of the Good Apples 2000 desktop,
+   same plum dither, apple wallpaper, icons on plum chips and Windows 2000 taskbar as play.html. */
+.ga-door-area { padding: 0 0 clamp(60px, 7vw, 130px); }
+.ga-door { border: 1px solid #0A0A0A; font: 400 12px/1.3 Tahoma, Verdana, "Segoe UI", sans-serif; -webkit-font-smoothing: none; color: #0A0A0A; }
+.ga-door img { image-rendering: pixelated; }
+.ga-door-desk {
+    display: flex; align-items: flex-start; gap: 6px; height: 132px; padding: 12px;
+    background: url("../img/play/wall-apple.png") right 9% center / 208px auto no-repeat, repeating-conic-gradient(#40303A 0 25%, #47363F 0 50%) 0 0 / 4px 4px;
+    image-rendering: pixelated;
+}
+.ga-door-icon { width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 4px; color: #FEFFF8; text-decoration: none; text-align: center; }
+.ga-door-icon img { display: block; width: 32px; height: 32px; }
+.ga-door-icon span { padding: 1px 3px; background: #40303A; }
+.ga-door-icon:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ga-door-icon:focus-visible { outline: none; }
+.ga-door-icon:focus-visible span { background: #0D3B01; outline: 1px dotted #F3F2EE; }
+.ga-door-bar { display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0 3px; background: #ECEAE4; border-top: 1px solid #0A0A0A; box-shadow: inset 0 1px 0 #FFFFFF; }
+.ga-door-start, .ga-door-tray { display: flex; align-items: center; height: 26px; }
+.ga-door-start { gap: 6px; padding: 0 9px 0 6px; color: #0A0A0A; text-decoration: none; border: 1px solid #0A0A0A; box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #A9A49B; }
+.ga-door-start:hover, .ga-door-start:active { background: repeating-conic-gradient(#FFFFFF 0 25%, #ECEAE4 0 50%) 0 0 / 2px 2px; box-shadow: inset 1px 1px 0 #A9A49B, inset -1px -1px 0 #FFFFFF; }
+.ga-door-start:focus-visible { outline: 1px dotted #0A0A0A; outline-offset: -5px; }
+.ga-door-tray { padding: 0 9px; box-shadow: inset 1px 1px 0 #A9A49B, inset -1px -1px 0 #FFFFFF; }
+@media (max-width: 767px) {
+    .ga-door-desk { height: 124px; gap: 0; padding: 10px 4px; background-size: 150px auto, 4px 4px; background-position: right -24px center, 0 0; }
+    .ga-door-icon { width: 76px; }
+}
