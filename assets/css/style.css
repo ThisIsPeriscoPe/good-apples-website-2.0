@@ -3215,3 +3215,12 @@ body.ga-thumb-on #ball {
     .ga-val { min-height: clamp(320px, 88vw, 380px); }
     .ga-val-icon { width: clamp(88px, 24vw, 120px); }
 }
+/* Joey, 2 Dec 2026 (later): the 6vw left-aligned version "doesn't look visually appealing or balanced". Now a
+   mid-size centred title on the same axis as the statement above, clearly smaller than it. */
+.ga-goods-head { justify-content: center; margin-bottom: clamp(26px, 2.6vw, 48px); }
+.ga-goods-title { font-size: clamp(30px, 3vw, 58px) !important; text-align: center; }
+.ga-intro-area + .ga-work-area { padding-top: clamp(30px, 3vw, 60px); }
+@media (max-width: 767px) {
+    .ga-goods-title { font-size: 8.4vw !important; }
+}
+.ga-goods-title { text-wrap: balance; }
