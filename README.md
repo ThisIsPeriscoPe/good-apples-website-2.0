@@ -53,41 +53,54 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
-**Joey's calls, 2 Dec 2026 (night): Take five games page, values on phones, no orphans**
-- Joey wanted an easter egg ("like a game of chess? tie it into strategy... our strategy is better than yours"), then
-  "i actually like them all" (the three ideas) and "i dont think anyone is going to find out how to access those
-  easter eggs... maybe its not so hidden". So: `play.html`, "Take five", linked from a fifth footer column on every
-  page (Noughts and crosses / Mate in two / Bad apples, each to its anchor). Games are full-width bands in the brand
-  colours; code in `assets/js/play.js`; marks are hand-drawn marker strokes from `Claude tools/play_marks.py`.
-  1. Noughts and crosses: the bot plays perfect minimax, so a person can only draw or lose ("Our strategy doesn't
-     lose. Best you'll get is a draw."). Proven: every possible human line, 15 runs, 8,703 games, 0 human wins
-     (`scratchpad/xo_exhaustive.js` pulls the bot's own functions out of play.js).
-  2. Mate in two: a smothered mate, r4r1k/pp4pp/1q5N/8/2Q5/8/5PPP/3R2K1 w. Checked with python-chess: Qg8+ is the
-     only winning first move, Rxg8 is forced, Nf7 mates. Tap a piece, then its square; a hint appears after two misses.
-  3. Bad apples: 30 seconds catching the footer's green apples in a hand-drawn basket and leaving brown, bruised ones
-     (`assets/img/play/bad-apple.webp`, made from the footer apple). Mouse, finger or arrow keys.
+**Joey's calls, 2 Dec 2026 (night): Take five rebuilt as Good Apples 2000, values on phones, no orphans**
+- Joey wanted an easter egg ("like a game of chess? tie it into strategy"), liked all three game ideas, and asked for
+  it not to be hidden. A first page of stacked colour bands was "a bit slapsticky", "so blocky", "dumb claude shit".
+  He asked for "retro windows inspired... lean into y2k", then "contemporary modern retro... retro done tastefully and
+  aligns with a modern site", "pull only the best of the best references", and pointed out no research had happened.
+- Research (2 Dec, in Chrome, measured): PostHog's desktop-style site, Poolsuite (the benchmark), ryOS, Playdate,
+  Nothing; Windows 98 chrome from 98.css. Board: `Desktop/Good Apples/Web/Assets/Site previews/Take five references
+  (2 Dec).png`. Spec: `Claude tools/play-spec.md`.
+- `play.html` is now Good Apples 2000, a desktop inside the page: a plum desktop with a fine dither and the GOOD APPLES
+  wordmark as wallpaper; icons (click once to open, Windows 98's "web style") for the three games plus Work and
+  Contact; cream windows with a 1px ink outline and 6px corners (Poolsuite), the active title bar in Skin Green, a
+  menu bar (Game / Help with real items), a status bar; windows drag by the title bar, minimise to the taskbar and
+  close; a Start menu with a vertical "Good Apples 2000" banner, the games, Work / Studio / Contact and an About box;
+  message boxes for results; a Gold Coast clock dated 2000. Pixel type for UI labels only (Pixelify Sans, open
+  licence, `assets/fonts/pixelify-sans.woff2`); pixel icons drawn by `Claude tools/play_pixels.py`
+  (`assets/img/play/`). Phones: icons in a row, one window at a time, full width. Code: `assets/js/play.js`; CSS block
+  "Take five: Good Apples 2000" at the end of style.css. Linked from the "Take five" footer column on every page
+  (play.html#xo / #chess / #apples open that window).
+  1. Noughts and crosses: Minesweeper's head (two green 7-segment counters, You and Us) with the brand's smiling
+     apple as the face button: "o" while you press, sunglasses when we win, straight on a draw, click it for a new
+     game. The bot plays perfect minimax, alternates who starts, and keeps score in the browser. Proven: every human
+     line, 7,935 games, 0 human wins (`scratchpad/xo_exhaustive.js` runs the bot's own code from play.js).
+  2. Mate in two: r4r1k/pp4pp/1q5N/8/2Q5/8/5PPP/3R2K1 w, checked with python-chess (Qg8+ is the only winning first
+     move, Rxg8 forced, Nf7 mate). Legal moves only, with dots (a move that leaves the king in check is refused, so
+     the pinned f2 pawn can't move); drag or tap; a legal wrong move plays then slides back; Hint; move list in the
+     status bar. Pieces from Noto Sans Symbols 2 (open licence, `assets/fonts/chess-pieces.woff2`).
+  3. Bad apples: 30 seconds catching pixel apples in a pixel basket; a bad one costs three; countdown, time bar,
+     best score kept; mouse, finger or arrow keys; pauses when minimised or the tab is hidden.
 - Values on phones (Joey: the accordion "feels so text cluttered"): a short row of five colour squares with just the
   icons (the open one wider), and one panel underneath with the open value's name and line in its colour. Tap to switch.
 - "orphan is ick" (the work title broke "SOME OF THE GOOD / ONES" on phones): every h1-h4 now balances its lines and
   copy avoids a lone last word (`text-wrap: balance / pretty`, end of style.css).
 
-**Joey's calls, 2 Dec 2026 (late): headings in Coolvetica caps (trial)**
-- Joey: Martin "isn't fan of the narrow helvetica... could we try coolvetica all caps? logo can stay as is".
-  Every squashed heading (statements, services and values words, case titles, footer line, menu, Let's talk)
-  is now Coolvetica Rg in caps at normal width; the squash is off (`--ga-squash: scaleX(1)`, the 200% wrappers
-  reset). Coolvetica runs ~1.72x wider than the squash at the same size, so sizes were retuned (block at the end
-  of style.css; measurements in `Claude tools/type-spec.md`). The logo SVG is unchanged.
-- Licence (checked 2 Dec on typodermicfonts.com/license and /coolvetica): the free desktop licence excludes
-  "Embedding in websites"; web use needs a paid MyFonts webfont licence. So no font file ships: the stack is
-  `"Coolvetica Rg", ..., "Helvetica Neue"`, which uses the copy installed on the viewer's computer (Joey's Mac
-  has it, in Chrome; Safari ignores user-installed fonts). Anyone without it sees Helvetica Neue Medium caps.
-  Martin needs the free desktop font installed to see it, or screenshots. Before launch: Joey/Martin to buy the
-  MyFonts webfont licence if Coolvetica stays; then self-host the licensed WOFF2.
+**Joey's calls, 2 Dec 2026 (late): headings, Coolvetica tried, Archivo chosen**
+- Joey: Martin "isn't fan of the narrow helvetica... could we try coolvetica all caps? logo can stay as is". Coolvetica's
+  free licence excludes web embedding (typodermicfonts.com/license), so it only showed where installed. Joey: "pick the
+  closest websafe version please".
+- Twenty free (open licence) grotesks were scored against Coolvetica letter by letter in caps (overlap of the rendered
+  letters at the same cap height, `scratchpad/fontwork/fontscore.py`). Archivo at weight 700, width 90% won (0.888; then
+  Geist 0.877, Inter 0.865) and it is the brand guide's own family (Archivo Narrow). Headings now use the Archivo
+  variable file the site already self-hosts: caps, 700, `font-stretch: 90%`, letters closed up by -0.033em (the
+  measured gap difference to Coolvetica). Block "Headings in Archivo" in style.css; workings in
+  `Claude tools/type-spec.md`. The logo SVG is unchanged.
 
 **Open (2 Dec 2026)**
 - Joey to pick the home services photos from the sheet (one number per group), then swap them in (see below).
-- Coolvetica: Martin's verdict on the trial, and the MyFonts webfont licence if it stays (Joey/Martin).
-- Easter egg: built as the Take five page (see the 2 Dec night entry).
+- Martin's verdict on the Archivo headings (the closest free match to Coolvetica).
+- Take five: Joey's verdict on Good Apples 2000 (see the 2 Dec night entry).
 - Martin's call on more or fewer case studies (fewer could use Performance Lab's big two-up cards).
 - The 1 Dec "next up" (services as a reconnectmethod.fr list, the "hectic" hover thumbnails) is done: services A, live.
 

@@ -18,7 +18,7 @@
             if (!window.gaFadesReady) document.documentElement.classList.remove("ga-fades");
         }, 5000);
     </script>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202o">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261202p">
 </head>
 
 <body class="tp-magic-cursor ga-project-page">
@@ -88,59 +88,32 @@
     <div id="smooth-wrapper">
         <div id="smooth-content">
 
-            <!-- Take five (Joey, 2 Dec 2026): three small games, linked from every footer. assets/js/play.js -->
+            <!-- Take five: Good Apples 2000 (Joey, 2 Dec 2026: "something retro windows inspired and lean into y2k... with
+                 intention and effort and attention to detail"). A Windows 2000 style desktop: the three games are icons that
+                 open as windows, with a taskbar, a Start menu and a Gold Coast clock. Built in assets/js/play.js; the
+                 measurements behind it are in Claude tools/play-spec.md, the pixel icons come from Claude tools/play_pixels.py. -->
             <div class="ga-case-head ga-studio-top">
                 <div class="container container-1830">
                     <div class="ga-case-crumbs"><a href="index.html">Home</a><span>/</span><span class="ga-case-crumb-current">Take five</span></div>
                 </div>
             </div>
 
-            <div class="ga-play-area">
+            <h1 class="ga-sr">Take five: three small games</h1>
+            <div class="ga-os-area">
                 <div class="container container-1830">
-                    <div class="ga-play-intro">
-                        <h1 class="ga-play-title">Take five.</h1>
-                        <p class="ga-play-sub">Three small games, for when the inbox can wait.</p>
+                    <div class="ga-os" id="ga-os" aria-label="Good Apples 2000">
+                        <div class="ga-os-wall" aria-hidden="true"><span class="ga-os-wall-logo"></span><span class="ga-os-wall-sub">2000</span></div>
+                        <ul class="ga-os-icons" aria-label="Desktop"></ul>
+                        <div class="ga-os-wins"></div>
+                        <div class="ga-os-startmenu" hidden></div>
+                        <div class="ga-os-taskbar">
+                            <button class="ga-os-start" type="button" aria-haspopup="true" aria-expanded="false"><img src="assets/img/play/apple-16.png" width="16" height="16" alt=""><b>Start</b></button>
+                            <div class="ga-os-tasks"></div>
+                            <div class="ga-os-tray"><span class="ga-os-clock"></span></div>
+                        </div>
+                        <noscript><p class="ga-os-nojs">Turn on JavaScript to play.</p></noscript>
                     </div>
                 </div>
-
-                <section class="ga-game ga-game--xo" id="xo" aria-labelledby="xo-title">
-                    <div class="container container-1830 ga-game-in">
-                            <div class="ga-game-text">
-                                <h2 class="ga-game-title" id="xo-title">Noughts and crosses</h2>
-                                <p class="ga-game-pitch">Our strategy doesn't lose. Best you'll get is a draw.</p>
-                                <p class="ga-game-status" id="xo-status" aria-live="polite"></p>
-                                <div class="ga-game-btns"><button class="ga-game-btn" id="xo-again" type="button" hidden>Again</button></div>
-                            </div>
-                            <div class="ga-game-stage"><div class="ga-xo" id="xo-board"></div></div>
-                    
-                    </div>
-                </section>
-
-                <section class="ga-game ga-game--chess" id="chess" aria-labelledby="chess-title">
-                    <div class="container container-1830 ga-game-in">
-                            <div class="ga-game-text">
-                                <h2 class="ga-game-title" id="chess-title">Mate in two</h2>
-                                <p class="ga-game-pitch">White to move. Tap a piece, then where it goes.</p>
-                                <p class="ga-game-status" id="chess-status" aria-live="polite"></p>
-                                <div class="ga-game-btns"><button class="ga-game-btn" id="chess-hint" type="button" hidden>Hint</button><button class="ga-game-btn" id="chess-again" type="button" hidden>Again</button></div>
-                            </div>
-                            <div class="ga-game-stage"><div class="ga-chess" id="chess-board" aria-label="Chess board"></div></div>
-                    
-                    </div>
-                </section>
-
-                <section class="ga-game ga-game--apples" id="apples" aria-labelledby="apples-title">
-                    <div class="container container-1830 ga-game-in">
-                            <div class="ga-game-text">
-                                <h2 class="ga-game-title" id="apples-title">Bad apples</h2>
-                                <p class="ga-game-pitch">Catch the good ones. Leave the bad.</p>
-                                <p class="ga-game-status" id="apples-status" aria-live="polite"></p>
-                                <div class="ga-game-btns"><button class="ga-game-btn" id="apples-start" type="button">Start</button></div>
-                            </div>
-                            <div class="ga-game-stage"><canvas class="ga-apples-canvas" id="apples-canvas" data-good="assets/img/play/good-apple.webp" data-bad="assets/img/play/bad-apple.webp" aria-label="Bad apples game"></canvas></div>
-                    
-                    </div>
-                </section>
             </div>
 
             <!-- footer start -->
@@ -193,11 +166,11 @@
         </div>
     </div>
 
-    <script src="assets/vendor/gsap.min.js?v=20261202o"></script>
-    <script src="assets/vendor/ScrollTrigger.min.js?v=20261202o"></script>
-    <script src="assets/vendor/ScrollSmoother.min.js?v=20261202o"></script>
-    <script src="assets/js/main.js?v=20261202o"></script>
-    <script src="assets/js/play.js?v=20261202o"></script>
+    <script src="assets/vendor/gsap.min.js?v=20261202p"></script>
+    <script src="assets/vendor/ScrollTrigger.min.js?v=20261202p"></script>
+    <script src="assets/vendor/ScrollSmoother.min.js?v=20261202p"></script>
+    <script src="assets/js/main.js?v=20261202p"></script>
+    <script src="assets/js/play.js?v=20261202p"></script>
 </body>
 
 </html>

@@ -1,51 +1,383 @@
-/*  Good Apples: the Play page (Joey, 2 Dec 2026: "would be cool to have a little easter egg on the site like a game of
-    chess?... open to ideas", then "i actually like them all" and "maybe its not so hidden"). Three small games, linked
-    from every footer under "Take five":
-    1. Noughts and crosses against a bot that plays perfectly (minimax), so the best a person can do is draw.
-    2. Mate in two: a smothered mate, checked with python-chess (the only winning first move is Qg8+; Rxg8 is forced;
-       Nf7 is mate).
-    3. Bad apples: thirty seconds catching the good apples in a basket and leaving the bad ones.
-    The marks are hand-drawn marker strokes in the brand guide's icon style, made by Claude tools/play_marks.py. */
+/*  Take five: Good Apples 2000 (Joey, 2 Dec 2026).
+    A small desktop in the page: the three games are icons that open as windows, with a menu bar, a status bar, a
+    taskbar, a Start menu and a Gold Coast clock dated 2000. Modern-retro, from the references on the board in
+    Assets/Site previews/Take five references (2 Dec).png (Poolsuite, PostHog, ryOS, Playdate, Nothing); the
+    measurements are in Claude tools/play-spec.md, the pixel icons come from Claude tools/play_pixels.py.
+    1. Noughts and crosses: the bot plays perfect minimax, so a person can only draw or lose. Minesweeper's head:
+       two counters and the brand's smiling apple as the face button (it goes "o" while you press, sunglasses when
+       we win). Proven: every human line against it, 0 human wins (scratchpad/xo_exhaustive.js).
+    2. Mate in two: r4r1k/pp4pp/1q5N/8/2Q5/8/5PPP/3R2K1 w. Checked with python-chess: Qg8+ is the only winning first
+       move, Rxg8 is forced, Nf7 mates. Legal moves only (a move that leaves the king in check is refused), drag or
+       tap, dots show where a piece can go; a legal wrong move plays, then slides back.
+    3. Bad apples: thirty seconds catching pixel apples in a basket; a bad one costs three. */
 (function () {
     "use strict";
-    const MARKS = {"x": [["M22.6 21.4C23.1 22.0 24.4 24.0 25.3 25.1C26.3 26.3 27.4 27.4 28.3 28.5C29.3 29.7 30.3 30.8 31.2 32.1C32.0 33.4 32.4 35.2 33.5 36.2C34.6 37.2 36.4 37.5 37.8 38.2C39.3 38.9 40.8 39.4 42.0 40.4C43.1 41.3 43.8 42.9 44.8 44.0C45.8 45.1 47.3 45.7 48.2 46.9C49.2 48.1 49.7 49.7 50.5 51.0C51.3 52.4 51.9 54.0 53.0 55.0C54.2 55.9 56.2 56.0 57.6 56.7C59.0 57.5 60.1 58.5 61.2 59.5C62.4 60.4 63.4 61.6 64.5 62.6C65.6 63.6 67.1 64.2 68.0 65.5C68.9 66.7 69.0 68.7 69.8 70.1C70.6 71.4 71.6 72.6 72.8 73.5C74.0 74.4 75.9 74.6 77.2 75.4C78.5 76.3 79.7 77.8 80.5 78.5C81.2 79.2 81.4 79.3 81.6 79.5", "M78.0 20.7C77.3 21.0 74.7 21.7 73.6 22.7C72.5 23.7 72.2 25.6 71.3 26.8C70.4 28.1 69.2 29.0 68.2 30.2C67.3 31.4 66.4 32.7 65.6 34.0C64.7 35.3 64.3 37.1 63.3 38.1C62.2 39.2 60.2 39.4 59.0 40.4C57.9 41.3 57.3 42.9 56.1 43.9C54.9 44.8 53.0 45.2 51.8 46.0C50.5 46.9 49.3 47.9 48.3 49.0C47.3 50.2 46.7 51.8 45.8 52.9C44.8 54.1 43.2 54.7 42.4 56.0C41.5 57.3 41.5 59.4 40.6 60.7C39.7 61.9 38.2 62.5 37.0 63.5C35.9 64.6 34.9 65.7 33.8 66.7C32.6 67.7 31.6 68.9 30.3 69.7C28.9 70.5 26.9 70.7 25.8 71.6C24.6 72.6 24.0 74.6 23.2 75.5C22.4 76.5 21.3 77.2 20.9 77.5"], ["M19.9 19.6C20.5 20.1 22.1 21.6 23.2 22.7C24.2 23.8 25.1 25.0 26.1 26.1C27.2 27.2 28.7 27.8 29.5 29.1C30.4 30.3 30.5 32.3 31.2 33.7C31.9 35.1 32.7 36.4 33.7 37.4C34.8 38.5 36.4 39.1 37.5 40.1C38.6 41.2 39.1 42.7 40.3 43.7C41.4 44.6 43.1 45.1 44.4 46.0C45.7 46.8 47.2 47.5 48.1 48.7C49.0 49.9 49.2 51.8 50.0 53.1C50.8 54.3 52.1 55.2 53.0 56.4C53.9 57.6 54.7 59.0 55.5 60.3C56.3 61.6 56.7 63.3 57.8 64.3C58.9 65.3 60.8 65.5 62.1 66.4C63.4 67.2 64.5 68.3 65.6 69.3C66.7 70.4 67.5 71.6 68.6 72.6C69.8 73.6 71.4 74.2 72.3 75.4C73.2 76.6 73.8 79.1 74.1 79.9", "M77.6 22.8C76.9 23.2 74.5 24.1 73.4 25.1C72.2 26.1 71.6 27.6 70.7 28.8C69.7 30.0 68.8 31.2 67.7 32.3C66.7 33.5 65.3 34.3 64.4 35.5C63.5 36.7 63.1 38.4 62.3 39.8C61.6 41.2 61.0 42.7 60.0 43.8C58.9 45.0 57.3 45.5 56.0 46.4C54.7 47.3 53.4 48.1 52.3 49.2C51.2 50.2 50.4 51.6 49.3 52.6C48.1 53.6 46.6 54.2 45.3 55.2C44.1 56.1 42.7 56.9 41.8 58.1C40.9 59.3 40.6 61.1 39.8 62.5C39.1 63.9 38.3 65.3 37.4 66.5C36.4 67.6 35.0 68.4 33.9 69.5C32.9 70.6 32.2 72.0 31.2 73.2C30.2 74.4 29.3 75.7 28.1 76.6C26.8 77.5 24.4 78.3 23.6 78.6"], ["M25.6 24.8C26.0 25.5 27.1 27.6 28.0 28.9C28.8 30.2 29.5 31.6 30.7 32.6C31.9 33.6 33.8 33.8 35.1 34.8C36.3 35.7 37.0 37.1 38.1 38.2C39.3 39.2 40.5 40.1 41.7 41.1C42.9 42.0 44.5 42.7 45.4 43.9C46.3 45.2 46.4 47.1 47.2 48.5C48.0 49.8 49.1 50.8 50.1 52.0C51.0 53.2 52.1 54.4 52.9 55.6C53.8 56.9 54.1 58.6 55.3 59.7C56.4 60.8 58.3 61.1 59.6 61.9C60.9 62.8 62.0 63.9 63.1 64.9C64.2 66.0 65.0 67.3 66.2 68.3C67.4 69.3 69.1 69.7 70.1 70.9C71.1 72.1 71.6 74.1 72.1 75.3C72.7 76.5 73.3 77.7 73.5 78.1", "M80.4 19.0C80.0 19.6 78.7 21.5 77.7 22.6C76.7 23.8 75.6 24.8 74.6 25.9C73.5 26.9 72.1 27.7 71.2 28.9C70.3 30.2 69.9 31.8 69.2 33.2C68.5 34.6 68.0 36.2 67.0 37.4C66.1 38.6 64.6 39.3 63.4 40.2C62.2 41.2 61.0 42.1 59.9 43.1C58.8 44.2 58.1 45.6 57.0 46.6C55.9 47.6 54.4 48.3 53.1 49.2C51.8 50.0 50.2 50.6 49.1 51.7C48.1 52.7 47.5 54.3 46.8 55.6C46.0 57.0 45.4 58.5 44.5 59.7C43.6 60.9 42.3 61.8 41.3 62.9C40.3 64.1 39.5 65.4 38.7 66.6C37.8 67.9 37.3 69.5 36.3 70.6C35.2 71.7 33.7 72.4 32.4 73.2C31.1 74.0 29.1 74.9 28.2 75.5C27.4 76.0 27.3 76.4 27.1 76.5"], ["M20.1 23.3C20.4 24.1 21.1 26.5 21.9 27.9C22.6 29.2 23.5 30.5 24.6 31.5C25.8 32.5 27.5 32.9 28.9 33.7C30.2 34.5 31.6 35.3 32.7 36.3C33.8 37.3 34.6 38.6 35.6 39.7C36.7 40.8 37.9 41.7 38.9 42.8C40.0 43.9 41.1 44.9 41.9 46.2C42.7 47.5 43.1 49.2 43.9 50.5C44.7 51.9 45.4 53.3 46.6 54.2C47.8 55.2 49.6 55.5 51.0 56.3C52.4 57.0 53.9 57.6 55.0 58.6C56.1 59.6 56.8 61.1 57.8 62.3C58.7 63.5 59.6 64.7 60.6 65.8C61.5 67.0 62.7 67.9 63.6 69.2C64.5 70.4 65.1 71.9 66.0 73.2C66.8 74.4 67.5 75.9 68.7 76.8C69.9 77.8 71.8 78.4 73.0 78.9C74.2 79.5 75.5 80.0 76.0 80.2", "M73.8 18.3C73.4 19.0 72.4 21.2 71.5 22.4C70.6 23.7 69.4 24.6 68.4 25.8C67.4 26.9 66.3 28.0 65.5 29.3C64.7 30.7 64.4 32.5 63.5 33.8C62.7 35.1 61.5 36.1 60.2 37.0C59.0 37.9 57.3 38.4 56.0 39.3C54.8 40.2 54.0 41.6 52.9 42.6C51.8 43.7 50.7 44.8 49.5 45.7C48.3 46.7 46.6 47.2 45.5 48.3C44.5 49.4 43.9 50.9 43.1 52.3C42.4 53.7 42.0 55.5 41.1 56.7C40.3 58.0 38.9 58.8 37.8 59.9C36.8 61.0 35.8 62.1 34.8 63.3C33.8 64.5 33.2 66.0 32.0 67.0C30.9 68.0 29.2 68.5 27.8 69.3C26.4 70.1 24.9 70.8 23.8 71.8C22.7 72.9 21.6 75.0 21.2 75.7"]], "o": [["M66.1 24.8C66.6 25.3 68.2 26.8 69.5 27.6C70.8 28.3 72.6 28.5 73.8 29.4C75.0 30.3 75.4 31.9 76.5 33.0C77.6 34.1 79.5 34.8 80.4 36.1C81.2 37.4 81.4 39.1 81.7 40.7C81.9 42.2 81.6 43.8 81.7 45.4C81.8 46.9 82.4 48.4 82.2 49.9C81.9 51.3 80.6 52.7 80.3 54.2C80.1 55.6 80.9 57.2 80.8 58.7C80.7 60.2 80.2 61.7 79.7 63.1C79.3 64.5 78.6 65.9 78.0 67.4C77.4 68.8 77.2 70.7 76.1 71.8C75.0 72.9 72.9 73.0 71.5 73.8C70.2 74.6 69.2 75.8 67.9 76.5C66.5 77.1 64.9 77.2 63.5 77.6C62.0 78.0 60.6 78.1 59.3 78.7C57.9 79.3 56.6 80.8 55.2 81.2C53.8 81.6 52.2 81.0 50.6 81.1C49.1 81.3 47.4 82.2 45.9 82.0C44.3 81.9 42.8 81.0 41.5 80.2C40.1 79.4 39.1 78.0 37.8 77.2C36.6 76.3 35.0 75.9 34.0 74.9C32.9 73.9 32.6 72.0 31.6 71.0C30.5 69.9 28.8 69.6 27.6 68.6C26.5 67.6 25.5 66.4 24.6 65.2C23.8 63.9 23.3 62.4 22.6 61.0C21.8 59.6 20.5 58.3 20.3 56.8C20.2 55.3 21.4 53.5 21.7 52.0C21.9 50.4 21.6 48.9 21.9 47.5C22.2 46.0 22.9 44.6 23.4 43.3C23.9 41.9 24.7 40.7 25.1 39.2C25.4 37.7 24.8 35.8 25.4 34.4C25.9 33.0 27.4 32.1 28.3 30.8C29.2 29.5 29.7 27.8 30.8 26.7C31.9 25.6 33.4 24.9 34.9 24.4C36.4 23.9 38.1 24.0 39.6 23.5C41.1 23.1 42.2 22.0 43.6 21.7C45.1 21.5 46.7 22.3 48.2 22.0C49.6 21.8 51.0 20.7 52.5 20.3C54.0 19.9 55.6 19.8 57.1 19.9C58.6 20.0 60.1 20.7 61.6 21.0C63.1 21.4 65.0 21.2 66.3 22.0C67.5 22.9 68.3 25.1 69.2 26.1C70.0 27.1 70.9 27.9 71.3 28.2"], ["M43.4 20.6C44.1 20.4 46.4 19.4 47.9 19.5C49.4 19.6 51.0 20.8 52.4 21.4C53.9 22.0 55.2 22.7 56.6 23.1C58.0 23.6 59.6 23.5 60.9 24.1C62.2 24.8 63.1 26.1 64.3 26.9C65.5 27.7 66.8 28.3 68.2 29.0C69.6 29.8 71.5 30.2 72.5 31.3C73.6 32.4 73.9 34.2 74.6 35.6C75.2 37.0 75.9 38.4 76.5 39.8C77.0 41.3 77.7 42.8 77.7 44.3C77.7 45.8 76.5 47.4 76.2 48.9C75.9 50.4 75.8 51.8 75.7 53.2C75.5 54.7 75.8 56.3 75.4 57.7C75.0 59.1 73.8 60.2 73.3 61.6C72.7 62.9 72.6 64.6 72.0 66.0C71.5 67.5 71.0 69.3 69.9 70.4C68.9 71.5 67.1 71.9 65.7 72.6C64.4 73.4 63.2 74.4 61.8 75.0C60.4 75.7 58.9 76.3 57.4 76.4C55.9 76.5 54.2 75.7 52.7 75.6C51.2 75.6 49.9 76.2 48.4 76.3C47.0 76.5 45.4 76.9 44.0 76.7C42.5 76.6 41.2 75.7 39.7 75.3C38.2 75.0 36.5 75.3 35.0 74.9C33.5 74.5 31.8 73.9 30.7 72.8C29.5 71.8 29.0 70.0 28.1 68.7C27.2 67.4 26.0 66.5 25.2 65.2C24.5 63.9 23.9 62.4 23.6 61.0C23.3 59.5 23.8 57.8 23.4 56.4C23.1 54.9 22.0 53.8 21.5 52.4C21.1 50.9 20.6 49.4 20.6 47.9C20.5 46.4 21.2 45.0 21.3 43.5C21.4 41.9 20.8 40.1 21.1 38.6C21.5 37.1 22.2 35.6 23.2 34.4C24.2 33.2 26.0 32.5 27.1 31.5C28.3 30.4 28.9 29.0 30.1 28.1C31.3 27.2 32.7 26.6 34.1 26.0C35.5 25.5 37.0 25.5 38.3 24.8C39.7 24.1 40.6 22.6 42.0 21.9C43.3 21.2 45.1 20.8 46.3 20.6C47.6 20.4 48.9 20.7 49.4 20.7"], ["M37.8 21.9C38.5 21.6 40.7 20.7 42.1 20.5C43.6 20.2 45.2 19.9 46.7 20.2C48.2 20.4 49.6 21.6 51.1 21.9C52.5 22.2 53.9 21.9 55.4 22.0C56.9 22.0 58.6 21.7 60.0 22.1C61.5 22.5 62.6 23.6 64.0 24.3C65.4 25.0 67.0 25.5 68.3 26.3C69.6 27.2 71.1 28.1 71.8 29.4C72.6 30.7 72.5 32.8 72.9 34.3C73.3 35.8 73.9 37.1 74.4 38.4C74.9 39.8 75.7 41.1 76.0 42.5C76.3 43.9 75.8 45.4 76.0 46.9C76.2 48.4 76.8 49.8 77.1 51.4C77.4 52.9 78.1 54.7 77.8 56.2C77.5 57.7 76.2 59.0 75.4 60.3C74.5 61.6 73.7 62.9 72.8 64.1C71.9 65.4 71.1 66.8 69.9 67.6C68.7 68.5 66.8 68.7 65.5 69.4C64.2 70.1 63.2 71.0 62.1 72.0C61.0 72.9 60.0 74.5 58.7 75.3C57.5 76.0 55.8 76.1 54.3 76.4C52.9 76.8 51.4 77.3 49.8 77.5C48.3 77.7 46.6 78.3 45.1 77.9C43.6 77.5 42.3 76.1 41.0 75.2C39.7 74.3 38.5 73.5 37.2 72.8C35.9 72.1 34.3 71.9 33.1 71.1C31.9 70.3 31.1 69.0 30.0 68.0C28.9 67.0 27.8 66.2 26.5 65.2C25.3 64.3 23.4 63.5 22.5 62.3C21.7 61.0 21.6 59.2 21.4 57.6C21.1 56.1 21.1 54.5 21.0 53.0C20.9 51.5 20.3 50.0 20.6 48.5C20.8 47.0 21.9 45.6 22.4 44.2C22.9 42.8 23.3 41.6 23.5 40.1C23.7 38.6 23.2 36.8 23.6 35.3C24.0 33.9 25.0 32.6 25.8 31.3C26.7 30.1 27.7 29.0 28.7 27.8C29.7 26.6 30.5 24.9 31.8 24.1C33.1 23.4 35.0 23.3 36.6 23.1C38.1 22.9 39.9 22.9 41.1 22.7C42.3 22.4 43.4 21.7 43.8 21.5"], ["M39.9 21.8C40.6 21.4 42.6 19.8 44.1 19.7C45.6 19.5 47.4 20.7 49.0 20.9C50.5 21.1 51.9 20.9 53.3 20.9C54.8 20.9 56.3 20.7 57.8 20.9C59.2 21.1 60.5 21.9 62.1 22.1C63.6 22.3 65.7 21.6 67.1 22.2C68.5 22.8 69.4 24.4 70.5 25.6C71.5 26.7 72.6 27.9 73.5 29.1C74.4 30.3 75.3 31.6 75.8 33.0C76.3 34.4 76.0 36.1 76.7 37.5C77.4 38.8 79.2 39.6 79.9 41.0C80.6 42.3 80.7 43.9 81.0 45.4C81.4 46.9 81.9 48.4 82.0 49.9C82.1 51.5 82.3 53.2 81.7 54.6C81.2 56.1 79.3 57.2 78.5 58.5C77.7 59.8 77.7 61.4 76.9 62.6C76.2 63.9 74.8 64.7 73.9 65.9C73.0 67.1 72.4 68.4 71.6 69.7C70.8 71.0 70.3 73.0 69.1 73.9C67.9 74.9 66.1 74.9 64.6 75.6C63.2 76.2 62.0 77.4 60.5 77.7C59.0 77.9 57.2 77.2 55.7 77.0C54.2 76.8 52.8 76.4 51.3 76.4C49.8 76.5 48.3 77.3 46.8 77.2C45.4 77.1 44.1 76.1 42.5 75.8C41.0 75.6 39.0 76.2 37.6 75.7C36.1 75.2 34.9 74.0 33.8 72.8C32.8 71.7 32.1 70.1 31.2 68.9C30.3 67.7 29.0 66.7 28.4 65.4C27.7 64.1 28.1 62.2 27.5 60.9C26.8 59.5 25.2 58.7 24.4 57.4C23.6 56.1 23.0 54.6 22.6 53.1C22.3 51.6 22.3 50.1 22.2 48.5C22.1 47.0 21.4 45.2 21.9 43.8C22.4 42.3 24.3 41.2 25.1 39.9C25.9 38.5 26.2 37.1 26.9 35.8C27.6 34.6 28.4 33.4 29.3 32.2C30.1 31.0 31.2 30.1 32.0 28.7C32.8 27.4 33.0 25.2 34.1 24.1C35.2 23.1 37.1 23.0 38.5 22.4C40.0 21.8 41.6 21.0 42.8 20.6C44.0 20.2 45.3 20.1 45.8 20.0"]], "basket": ["M4.0 10.2C4.8 10.2 7.0 10.4 8.5 10.5C10.0 10.6 11.5 10.9 13.0 10.8C14.6 10.7 16.1 10.0 17.6 9.7C19.1 9.4 20.6 9.0 22.1 9.0C23.6 9.0 25.1 9.5 26.6 9.7C28.1 9.9 29.6 10.1 31.1 10.2C32.7 10.3 34.2 10.1 35.7 10.2C37.2 10.3 38.7 10.8 40.2 10.8C41.7 10.8 43.2 10.7 44.7 10.4C46.2 10.1 47.7 9.3 49.2 9.1C50.8 8.9 52.3 9.1 53.8 9.3C55.3 9.4 56.8 9.9 58.3 10.1C59.8 10.2 61.3 10.1 62.8 10.1C64.3 10.2 65.8 10.4 67.3 10.5C68.9 10.6 70.4 10.9 71.9 10.8C73.4 10.7 74.9 10.0 76.4 9.7C77.9 9.4 79.4 9.0 80.9 9.0C82.4 9.0 83.9 9.6 85.4 9.8C87.0 10.0 88.5 10.1 90.0 10.1C91.5 10.2 93.5 10.2 94.5 10.2C95.5 10.3 95.7 10.4 96.0 10.4", "M9.4 12.1C9.7 12.8 10.8 14.9 11.3 16.3C11.8 17.8 11.8 19.3 12.2 20.8C12.6 22.2 13.0 23.6 13.5 25.1C14.0 26.5 14.7 27.9 15.0 29.4C15.2 30.9 15.0 32.5 15.1 34.0C15.2 35.5 15.2 37.0 15.5 38.5C15.8 40.0 16.5 41.4 16.8 42.9C17.0 44.3 16.9 45.9 17.2 47.4C17.5 48.9 17.8 50.4 18.3 51.8C18.8 53.1 19.2 55.0 20.3 55.7C21.3 56.3 23.0 55.5 24.5 55.5C26.0 55.5 27.5 55.7 29.0 55.6C30.5 55.5 32.0 55.1 33.5 55.1C35.0 55.2 36.5 55.6 38.0 55.9C39.5 56.1 41.0 56.6 42.5 56.7C44.0 56.8 45.5 56.4 47.0 56.4C48.5 56.4 50.0 56.5 51.5 56.6C53.0 56.6 54.5 56.9 56.0 56.7C57.5 56.5 59.0 55.8 60.5 55.6C62.0 55.3 63.5 55.2 65.0 55.3C66.5 55.3 68.0 55.7 69.5 55.7C71.0 55.7 72.5 55.3 74.0 55.3C75.5 55.4 77.3 56.1 78.5 55.8C79.7 55.4 80.9 54.4 81.5 53.3C82.1 52.1 82.0 50.3 82.2 48.8C82.5 47.3 82.7 45.8 83.0 44.3C83.3 42.9 84.0 41.5 84.2 40.0C84.4 38.5 84.2 36.9 84.3 35.4C84.4 33.9 84.4 32.3 84.7 30.9C85.1 29.4 85.9 28.0 86.3 26.6C86.8 25.1 87.0 23.6 87.3 22.2C87.7 20.7 87.9 19.2 88.5 17.8C89.0 16.4 90.1 14.6 90.5 13.7C90.9 12.7 90.9 12.5 91.0 12.2", "M16.0 25.4C16.8 25.4 19.0 25.7 20.5 25.7C22.0 25.7 23.6 25.2 25.1 25.3C26.6 25.4 28.1 26.0 29.6 26.2C31.1 26.5 32.6 27.0 34.1 26.9C35.6 26.9 37.2 26.3 38.7 26.1C40.2 26.0 41.7 26.3 43.2 26.2C44.7 26.0 46.2 25.4 47.7 25.3C49.2 25.1 50.8 25.0 52.3 25.2C53.8 25.4 55.3 26.2 56.8 26.4C58.3 26.6 59.8 26.2 61.3 26.3C62.8 26.3 64.4 26.8 65.9 26.8C67.4 26.8 68.9 26.5 70.4 26.3C71.9 26.0 73.4 25.2 74.9 25.1C76.4 25.0 78.0 25.6 79.5 25.7C81.0 25.8 83.2 25.6 84.0 25.6", "M19.0 40.3C19.8 40.5 22.0 41.4 23.5 41.6C25.0 41.8 26.6 41.6 28.1 41.5C29.6 41.5 31.1 41.4 32.6 41.4C34.1 41.3 35.6 41.5 37.1 41.3C38.7 41.0 40.2 40.1 41.7 40.0C43.2 39.9 44.7 40.3 46.2 40.5C47.7 40.7 49.2 41.0 50.8 41.1C52.3 41.2 53.8 41.0 55.3 41.2C56.8 41.3 58.3 42.1 59.8 42.0C61.3 42.0 62.9 41.4 64.4 41.1C65.9 40.8 67.4 40.5 68.9 40.4C70.4 40.3 71.9 40.7 73.4 40.6C75.0 40.6 76.7 40.2 78.0 40.3C79.2 40.3 80.5 40.8 81.0 40.9", "M36.9 11.9C36.8 12.7 36.5 15.0 36.5 16.5C36.4 18.1 36.5 19.6 36.5 21.1C36.6 22.7 36.8 24.2 36.9 25.7C37.0 27.2 36.9 28.7 37.1 30.3C37.2 31.8 37.5 33.3 37.9 34.8C38.2 36.3 39.0 37.7 39.3 39.2C39.7 40.7 39.8 42.2 39.8 43.8C39.7 45.3 39.1 46.9 39.0 48.4C38.8 50.0 38.8 51.8 38.9 53.0C39.0 54.3 39.4 55.5 39.5 56.0", "M64.7 12.1C64.5 12.8 63.9 15.0 63.5 16.5C63.1 18.0 62.5 19.5 62.3 21.0C62.1 22.5 62.6 24.1 62.5 25.6C62.4 27.2 61.8 28.6 61.8 30.2C61.8 31.7 62.4 33.3 62.5 34.8C62.6 36.3 62.5 37.9 62.3 39.4C62.1 40.9 61.5 42.4 61.3 43.9C61.0 45.4 61.3 46.9 60.9 48.4C60.6 49.9 59.7 51.6 59.4 52.9C59.0 54.1 59.1 55.4 59.1 55.9"], "grid": ["M99.8 8.0C99.5 8.8 98.0 11.0 97.9 12.5C97.8 14.0 98.7 15.5 99.1 17.0C99.6 18.5 100.4 20.0 100.7 21.5C100.9 23.0 100.5 24.5 100.6 26.0C100.7 27.5 101.0 29.0 101.1 30.5C101.2 32.0 101.6 33.5 101.2 35.0C100.9 36.5 99.5 38.1 99.0 39.6C98.5 41.1 97.9 42.6 98.0 44.1C98.2 45.6 99.5 47.1 100.0 48.6C100.5 50.1 101.0 51.6 101.2 53.1C101.3 54.6 100.8 56.1 100.8 57.6C100.8 59.1 101.3 60.6 101.2 62.1C101.2 63.6 101.1 65.1 100.6 66.6C100.1 68.1 98.7 69.6 98.4 71.1C98.1 72.6 98.2 74.1 98.6 75.6C99.0 77.1 100.5 78.6 101.0 80.1C101.4 81.6 101.5 83.1 101.5 84.6C101.4 86.1 101.0 87.6 100.9 89.1C100.8 90.6 101.2 92.1 101.1 93.6C100.9 95.2 100.4 96.7 99.9 98.2C99.4 99.7 98.3 101.2 98.2 102.7C98.2 104.2 98.9 105.7 99.5 107.2C100.1 108.7 101.4 110.2 101.8 111.7C102.1 113.2 101.6 114.7 101.5 116.2C101.3 117.7 100.9 119.2 100.8 120.7C100.7 122.2 101.0 123.7 100.8 125.2C100.5 126.7 99.7 128.2 99.3 129.7C98.9 131.2 98.3 132.7 98.5 134.2C98.7 135.7 100.0 137.2 100.6 138.7C101.3 140.2 102.2 141.7 102.3 143.2C102.4 144.7 101.5 146.2 101.3 147.7C101.0 149.2 100.7 150.8 100.6 152.3C100.5 153.8 100.7 155.3 100.4 156.8C100.1 158.3 99.2 159.8 99.0 161.3C98.8 162.8 98.7 164.3 99.1 165.8C99.6 167.3 101.2 168.8 101.7 170.3C102.2 171.8 102.5 173.3 102.4 174.8C102.2 176.3 101.2 177.8 100.9 179.3C100.5 180.8 100.5 182.3 100.4 183.8C100.2 185.3 100.3 186.8 100.1 188.3C99.8 189.8 99.0 191.3 99.0 192.8C99.0 194.3 99.5 195.8 100.1 197.3C100.7 198.8 102.2 200.3 102.5 201.8C102.9 203.3 102.5 204.8 102.1 206.3C101.8 207.8 100.7 209.4 100.4 210.9C100.1 212.4 100.3 213.9 100.2 215.4C100.1 216.9 100.0 218.4 99.9 219.9C99.7 221.4 99.1 222.9 99.3 224.4C99.6 225.9 100.6 227.4 101.2 228.9C101.8 230.4 102.9 231.9 103.0 233.4C103.0 234.9 102.0 236.4 101.5 237.9C101.0 239.4 100.2 240.9 100.0 242.4C99.7 243.9 100.2 245.4 100.2 246.9C100.2 248.4 99.9 249.9 99.9 251.4C99.9 252.9 99.6 254.4 100.0 255.9C100.4 257.4 101.7 258.9 102.2 260.4C102.7 261.9 103.2 263.4 102.9 264.9C102.7 266.4 101.3 268.0 100.8 269.5C100.3 271.0 99.8 272.5 99.7 274.0C99.6 275.5 100.2 277.0 100.3 278.5C100.3 280.0 100.0 281.5 100.1 283.0C100.2 284.5 100.4 286.0 100.8 287.5C101.3 289.0 102.6 291.2 102.9 292.0", "M199.3 6.0C199.1 6.7 198.2 9.0 198.4 10.5C198.5 12.0 199.7 13.5 200.3 15.0C200.8 16.5 201.6 18.0 201.6 19.5C201.7 21.0 200.7 22.5 200.6 24.0C200.5 25.5 201.2 27.0 201.1 28.5C200.9 30.0 200.3 31.5 199.8 33.0C199.3 34.5 198.0 36.0 197.9 37.5C197.8 39.0 198.9 40.5 199.1 42.0C199.4 43.5 199.2 45.0 199.3 46.5C199.4 48.0 199.4 49.5 199.8 51.0C200.2 52.5 201.7 54.0 201.9 55.5C202.1 57.0 201.2 58.5 200.8 60.0C200.4 61.5 199.9 63.0 199.7 64.5C199.6 66.0 200.1 67.5 199.8 69.0C199.5 70.5 198.1 72.0 197.9 73.5C197.6 75.0 198.0 76.5 198.4 78.0C198.8 79.5 200.0 81.0 200.3 82.5C200.5 84.0 199.8 85.5 200.0 87.0C200.1 88.5 201.0 90.0 201.2 91.5C201.5 93.0 201.6 94.5 201.2 96.0C200.8 97.5 199.2 99.0 198.8 100.5C198.5 102.0 199.0 103.5 198.9 105.0C198.9 106.5 198.7 108.0 198.5 109.5C198.4 111.0 197.7 112.5 198.0 114.0C198.4 115.5 200.0 117.0 200.5 118.5C201.0 120.0 200.9 121.5 200.9 123.0C200.8 124.5 200.3 126.0 200.3 127.5C200.3 129.0 201.2 130.5 200.9 132.0C200.7 133.5 199.3 135.0 198.8 136.5C198.3 138.0 197.7 139.5 197.8 141.0C197.8 142.5 198.9 144.0 199.0 145.5C199.1 147.0 198.4 148.5 198.6 150.0C198.7 151.5 199.5 153.0 200.0 154.5C200.5 156.0 201.6 157.5 201.6 159.0C201.6 160.5 200.3 162.0 200.0 163.5C199.7 165.0 199.9 166.5 199.8 168.0C199.6 169.5 199.5 171.0 199.1 172.5C198.7 174.0 197.3 175.5 197.2 177.0C197.2 178.5 198.3 180.0 198.7 181.5C199.1 183.0 199.5 184.5 199.7 186.0C199.8 187.5 199.4 189.0 199.6 190.5C199.9 192.0 201.2 193.5 201.3 195.0C201.5 196.5 200.8 198.0 200.3 199.5C199.8 201.0 198.7 202.5 198.5 204.0C198.2 205.5 199.0 207.0 198.9 208.5C198.7 210.0 197.8 211.5 197.7 213.0C197.5 214.5 197.6 216.0 198.1 217.5C198.5 219.0 200.1 220.5 200.4 222.0C200.7 223.5 200.1 225.0 200.0 226.5C200.0 228.0 200.3 229.5 200.3 231.0C200.4 232.5 200.9 234.0 200.5 235.5C200.1 237.0 198.4 238.5 197.9 240.0C197.5 241.5 197.8 243.0 197.9 244.5C198.0 246.0 198.5 247.5 198.5 249.0C198.5 250.5 197.8 252.0 198.0 253.5C198.3 255.0 199.8 256.5 200.2 258.0C200.7 259.5 201.0 261.0 200.9 262.5C200.7 264.0 199.7 265.5 199.5 267.0C199.3 268.5 200.0 270.0 199.8 271.5C199.6 273.0 198.7 274.5 198.2 276.0C197.7 277.5 196.9 279.0 197.0 280.5C197.0 282.0 198.4 283.5 198.8 285.0C199.1 286.5 198.8 288.0 198.9 289.5C199.1 291.0 199.5 293.3 199.6 294.0", "M8.0 100.5C8.7 100.7 11.0 101.7 12.5 101.6C14.0 101.5 15.5 100.8 17.0 100.2C18.5 99.6 20.0 98.2 21.5 98.1C23.0 98.0 24.5 99.2 26.0 99.6C27.5 99.9 29.0 99.7 30.5 100.0C32.0 100.2 33.5 100.6 35.0 101.0C36.5 101.3 38.0 102.3 39.5 102.1C41.1 101.8 42.6 100.0 44.1 99.4C45.6 98.9 47.1 98.8 48.6 98.8C50.1 98.9 51.6 99.5 53.1 99.6C54.6 99.7 56.1 99.1 57.6 99.5C59.1 99.9 60.6 101.6 62.1 101.9C63.6 102.3 65.1 102.0 66.6 101.6C68.1 101.2 69.6 99.7 71.1 99.4C72.6 99.1 74.1 99.7 75.6 99.6C77.1 99.6 78.6 98.8 80.1 98.9C81.6 98.9 83.1 99.5 84.6 100.0C86.1 100.6 87.6 102.2 89.1 102.4C90.6 102.5 92.1 101.2 93.6 100.8C95.2 100.5 96.7 100.4 98.2 100.2C99.7 100.0 101.2 99.9 102.7 99.6C104.2 99.3 105.7 98.2 107.2 98.4C108.7 98.7 110.2 100.4 111.7 101.0C113.2 101.6 114.7 101.9 116.2 101.9C117.7 101.8 119.2 101.0 120.7 100.9C122.2 100.7 123.7 101.3 125.2 100.9C126.7 100.6 128.2 99.2 129.7 98.8C131.2 98.5 132.7 98.5 134.2 99.0C135.7 99.4 137.2 101.1 138.7 101.4C140.2 101.8 141.7 101.1 143.2 101.2C144.7 101.2 146.2 101.7 147.7 101.7C149.2 101.6 150.7 101.3 152.3 100.8C153.8 100.3 155.3 98.6 156.8 98.4C158.3 98.3 159.8 99.5 161.3 99.9C162.8 100.3 164.3 100.7 165.8 100.9C167.3 101.1 168.8 101.0 170.3 101.3C171.8 101.5 173.3 102.6 174.8 102.4C176.3 102.2 177.8 100.6 179.3 100.0C180.8 99.5 182.3 98.9 183.8 99.0C185.3 99.0 186.8 100.1 188.3 100.3C189.8 100.5 191.3 100.0 192.8 100.3C194.3 100.6 195.8 101.8 197.3 102.1C198.8 102.5 200.3 102.7 201.8 102.3C203.3 101.8 204.8 100.0 206.4 99.6C207.9 99.3 209.4 99.9 210.9 99.9C212.4 99.9 213.9 99.7 215.4 99.7C216.9 99.8 218.4 99.9 219.9 100.4C221.4 100.9 222.9 102.7 224.4 102.9C225.9 103.0 227.4 101.9 228.9 101.5C230.4 101.0 231.9 100.4 233.4 100.2C234.9 100.0 236.4 100.4 237.9 100.2C239.4 100.0 240.9 98.9 242.4 99.1C243.9 99.3 245.4 100.7 246.9 101.3C248.4 101.9 249.9 102.7 251.4 102.7C252.9 102.7 254.4 101.4 255.9 101.1C257.4 100.9 258.9 101.4 260.4 101.1C261.9 100.8 263.5 99.9 265.0 99.6C266.5 99.3 268.0 98.9 269.5 99.3C271.0 99.7 272.5 101.6 274.0 102.0C275.5 102.5 277.0 102.0 278.5 101.9C280.0 101.9 281.5 101.8 283.0 101.7C284.5 101.6 286.0 101.8 287.5 101.3C289.0 100.9 291.3 99.3 292.0 98.9", "M6.0 198.9C6.7 199.0 9.0 199.5 10.5 199.4C12.0 199.3 13.5 198.4 15.0 198.4C16.5 198.3 18.0 198.6 19.5 199.1C21.0 199.6 22.5 201.1 24.0 201.4C25.5 201.7 27.0 200.8 28.5 200.8C30.0 200.7 31.5 201.0 33.0 201.0C34.5 201.0 36.0 201.3 37.5 200.8C39.0 200.4 40.5 198.7 42.0 198.3C43.5 198.0 45.0 198.5 46.5 198.7C48.0 198.8 49.5 199.1 51.0 199.2C52.5 199.2 54.0 198.6 55.5 199.0C57.0 199.3 58.5 200.9 60.0 201.3C61.5 201.7 63.0 201.6 64.5 201.4C66.0 201.2 67.5 200.2 69.0 200.1C70.5 199.9 72.0 200.6 73.5 200.4C75.0 200.1 76.5 198.9 78.0 198.5C79.5 198.1 81.0 197.6 82.5 197.8C84.0 198.0 85.5 199.4 87.0 199.6C88.5 199.9 90.0 199.4 91.5 199.5C93.0 199.7 94.5 200.3 96.0 200.7C97.5 201.0 99.0 201.9 100.5 201.8C102.0 201.6 103.5 200.1 105.0 199.7C106.5 199.3 108.0 199.4 109.5 199.3C111.0 199.1 112.5 199.2 114.0 198.9C115.5 198.6 117.0 197.4 118.5 197.5C120.0 197.6 121.5 198.9 123.0 199.4C124.5 199.9 126.0 200.4 127.5 200.5C129.0 200.6 130.5 200.0 132.0 200.2C133.5 200.3 135.0 201.4 136.5 201.4C138.0 201.4 139.5 200.4 141.0 199.9C142.5 199.3 144.0 198.3 145.5 198.1C147.0 198.0 148.5 198.9 150.0 198.8C151.5 198.8 153.0 198.0 154.5 198.0C156.0 198.1 157.5 198.4 159.0 198.9C160.5 199.4 162.0 200.9 163.5 201.1C165.0 201.4 166.5 200.4 168.0 200.3C169.5 200.2 171.0 200.4 172.5 200.4C174.0 200.3 175.5 200.5 177.0 200.1C178.5 199.6 180.0 197.9 181.5 197.6C183.0 197.3 184.5 198.0 186.0 198.2C187.5 198.4 189.0 198.8 190.5 198.9C192.0 199.0 193.5 198.4 195.0 198.8C196.5 199.1 198.0 200.6 199.5 201.0C201.0 201.3 202.5 201.2 204.0 200.9C205.5 200.6 207.0 199.6 208.5 199.4C210.0 199.1 211.5 199.8 213.0 199.6C214.5 199.3 216.0 198.2 217.5 197.9C219.0 197.5 220.5 197.1 222.0 197.4C223.5 197.6 225.0 199.1 226.5 199.4C228.0 199.7 229.5 199.2 231.0 199.3C232.5 199.5 234.0 200.0 235.5 200.3C237.0 200.6 238.5 201.4 240.0 201.2C241.5 201.0 243.0 199.4 244.5 199.0C246.0 198.5 247.5 198.6 249.0 198.5C250.5 198.4 252.0 198.5 253.5 198.3C255.0 198.1 256.5 197.0 258.0 197.2C259.5 197.3 261.0 198.7 262.5 199.2C264.0 199.7 265.5 200.2 267.0 200.3C268.5 200.4 270.0 199.7 271.5 199.8C273.0 199.8 274.5 200.9 276.0 200.8C277.5 200.6 279.0 199.7 280.5 199.1C282.0 198.6 283.5 197.6 285.0 197.4C286.5 197.3 288.0 198.3 289.5 198.3C291.0 198.4 293.2 197.8 294.0 197.7"]};
+    const os = document.getElementById("ga-os");
+    if (!os) return;
+
+    const me = document.querySelector('script[src*="assets/js/play.js"]');
+    const ROOT = me ? me.getAttribute("src").split("assets/js/play.js")[0] : "";
+    const IMG = function (n) { return ROOT + "assets/img/play/" + n + ".png"; };
     const NS = "http://www.w3.org/2000/svg";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const narrow = window.matchMedia("(max-width: 767px)");
+    const store = {
+        get: function (k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+        set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+    };
 
-    function strokes(paths, viewBox, cls, gap) {
-        const svg = document.createElementNS(NS, "svg");
-        svg.setAttribute("viewBox", viewBox);
-        svg.setAttribute("class", cls);
-        svg.setAttribute("aria-hidden", "true");
-        paths.forEach(function (d, i) {
-            const p = document.createElementNS(NS, "path");
-            p.setAttribute("d", d);
-            p.setAttribute("pathLength", "1");
-            p.style.setProperty("--d", (i * (gap || 0.16)) + "s");
-            svg.appendChild(p);
+    function h(tag, props) {
+        const e = document.createElement(tag);
+        const p = props || {};
+        Object.keys(p).forEach(function (k) {
+            const v = p[k];
+            if (v === null || v === undefined || v === false) return;
+            if (k === "class") e.className = v;
+            else if (k === "text") e.textContent = v;
+            else if (k === "html") e.innerHTML = v;
+            else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
+            else e.setAttribute(k, v === true ? "" : v);
         });
-        return svg;
+        for (let i = 2; i < arguments.length; i++) {
+            [].concat(arguments[i]).forEach(function (c) { if (c !== null && c !== undefined) e.append(c); });
+        }
+        return e;
+    }
+    function img(name, size, cls) {
+        return h("img", { src: IMG(name), width: size, height: size, alt: "", class: cls || null, draggable: "false" });
+    }
+    // window control glyphs, pixel for pixel from 98.css
+    const GLYPH = {
+        min: '<svg width="8" height="2" viewBox="0 0 8 2" aria-hidden="true"><path d="M0 0h8v2H0z"/></svg>',
+        close: '<svg width="8" height="7" viewBox="0 0 8 7" aria-hidden="true"><path d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0z"/></svg>'
+    };
+
+    const iconsEl = os.querySelector(".ga-os-icons");
+    const winsEl = os.querySelector(".ga-os-wins");
+    const startBtn = os.querySelector(".ga-os-start");
+    const startMenu = os.querySelector(".ga-os-startmenu");
+    const tasksEl = os.querySelector(".ga-os-tasks");
+    const clockEl = os.querySelector(".ga-os-clock");
+
+    const APPS = {
+        xo: { title: "Noughts and crosses", icon: "xo", build: buildXO, pos: [0.11, 0.05] },
+        chess: { title: "Mate in two", icon: "knight", build: buildChess, pos: [0.42, 0.04] },
+        apples: { title: "Bad apples", icon: "apple", build: buildApples, pos: [0.26, 0.09] }
+    };
+    const LINKS = [
+        { label: "Work", icon: "folder-32", href: ROOT + "index.html#work" },
+        { label: "Contact", icon: "contact-32", href: ROOT + "contact.html" }
+    ];
+
+    /* ---------- desktop icons ---------- */
+    Object.keys(APPS).forEach(function (id) {
+        const a = APPS[id];
+        iconsEl.append(h("li", null, h("button", { class: "ga-os-icon", type: "button", onclick: function () { openApp(id); } }, img(a.icon + "-32", 32), h("span", { text: a.title }))));
+    });
+    LINKS.forEach(function (l) {
+        iconsEl.append(h("li", null, h("a", { class: "ga-os-icon", href: l.href }, img(l.icon, 32), h("span", { text: l.label }))));
+    });
+
+    /* ---------- windows ---------- */
+    const wins = {};
+    let z = 10, active = null;
+
+    function openApp(id) {
+        closeStart();
+        closeMenus();
+        if (wins[id]) { showWin(id); focusWin(id); return; }
+        const a = APPS[id];
+        const titleId = "ga-os-t-" + id;
+        const bar = h("div", { class: "ga-os-bar" },
+            img(a.icon + "-16", 16),
+            h("span", { class: "ga-os-bar-title", id: titleId, text: a.title }),
+            h("button", { class: "ga-os-ctrl", type: "button", "aria-label": "Minimise", html: GLYPH.min, onclick: function (e) { e.stopPropagation(); hideWin(id); } }),
+            h("button", { class: "ga-os-ctrl", type: "button", "aria-label": "Close", html: GLYPH.close, onclick: function (e) { e.stopPropagation(); closeWin(id); } }));
+        const menu = h("div", { class: "ga-os-menu" });
+        const body = h("div", { class: "ga-os-body" });
+        const status = h("div", { class: "ga-os-status" });
+        const el = h("section", { class: "ga-os-win", role: "dialog", "aria-labelledby": titleId, "data-app": id }, bar, menu, body, status);
+        winsEl.append(el);
+        const W = { id: id, el: el, bar: bar, fields: [], game: null };
+        wins[id] = W;
+        W.task = h("button", { class: "ga-os-taskbtn", type: "button", "aria-label": a.title, onclick: function () { taskClick(id); } }, img(a.icon + "-16", 16), h("span", { text: a.title }));
+        tasksEl.append(W.task);
+        const api = {
+            field: function (i, text) {
+                while (W.fields.length <= i) { const s = h("span"); W.fields.push(s); status.append(s); }
+                if (text !== undefined) W.fields[i].textContent = text;
+                return W.fields[i];
+            },
+            msg: msgbox,
+            close: function () { closeWin(id); },
+            isActive: function () { return active === id && !el.hidden; }
+        };
+        W.game = a.build(body, api) || {};
+        buildMenus(menu, W.game.menus || {});
+        place(W, a.pos);
+        el.addEventListener("pointerdown", function () { focusWin(id); }, true);
+        draggable(W);
+        if (narrow.matches) Object.keys(wins).forEach(function (k) { if (k !== id) hideWin(k); });
+        focusWin(id);
+    }
+    function place(W, pos) {
+        const dw = winsEl.clientWidth, dh = winsEl.clientHeight;
+        const ww = W.el.offsetWidth, wh = W.el.offsetHeight;
+        const left = Math.max(8, Math.min(dw - ww - 8, Math.round(pos[0] * dw)));
+        const top = Math.max(8, Math.min(dh - wh - 8, Math.round(pos[1] * dh)));
+        W.el.style.left = left + "px";
+        W.el.style.top = top + "px";
+    }
+    function focusWin(id) {
+        const W = wins[id];
+        if (!W) return;
+        active = id;
+        W.el.style.zIndex = String(++z);
+        Object.keys(wins).forEach(function (k) {
+            wins[k].el.classList.toggle("is-active", k === id);
+            wins[k].task.classList.toggle("is-active", k === id && !wins[k].el.hidden);
+        });
+    }
+    function topVisible(except) {
+        let best = null, bz = -1;
+        Object.keys(wins).forEach(function (k) {
+            const zi = +wins[k].el.style.zIndex || 0;
+            if (k !== except && !wins[k].el.hidden && zi > bz) { bz = zi; best = k; }
+        });
+        return best;
+    }
+    function hideWin(id) {
+        const W = wins[id];
+        if (!W || W.el.hidden) return;
+        W.el.hidden = true;
+        if (W.game.onHide) W.game.onHide();
+        W.task.classList.remove("is-active");
+        if (active === id) { active = null; const t = topVisible(id); if (t) focusWin(t); }
+    }
+    function showWin(id) {
+        const W = wins[id];
+        if (!W || !W.el.hidden) return;
+        if (narrow.matches) Object.keys(wins).forEach(function (k) { if (k !== id) hideWin(k); });
+        W.el.hidden = false;
+        if (W.game.onShow) W.game.onShow();
+    }
+    function closeWin(id) {
+        const W = wins[id];
+        if (!W) return;
+        if (W.game.destroy) W.game.destroy();
+        W.el.remove();
+        W.task.remove();
+        delete wins[id];
+        if (active === id) { active = null; const t = topVisible(); if (t) focusWin(t); }
+    }
+    function taskClick(id) {
+        const W = wins[id];
+        if (W.el.hidden) { showWin(id); focusWin(id); }
+        else if (active === id) hideWin(id);
+        else focusWin(id);
+    }
+    function draggable(W) {
+        let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+        W.bar.addEventListener("pointerdown", function (e) {
+            if (narrow.matches || e.button !== 0 || e.target.closest(".ga-os-ctrl")) return;
+            on = true; sx = e.clientX; sy = e.clientY; ox = W.el.offsetLeft; oy = W.el.offsetTop;
+            W.bar.setPointerCapture(e.pointerId);
+            e.preventDefault();
+        });
+        W.bar.addEventListener("pointermove", function (e) {
+            if (!on) return;
+            const maxL = winsEl.clientWidth - 70, maxT = winsEl.clientHeight - 34;
+            W.el.style.left = Math.min(maxL, Math.max(70 - W.el.offsetWidth, ox + e.clientX - sx)) + "px";
+            W.el.style.top = Math.min(maxT, Math.max(0, oy + e.clientY - sy)) + "px";
+        });
+        const stop = function () { on = false; };
+        W.bar.addEventListener("pointerup", stop);
+        W.bar.addEventListener("pointercancel", stop);
     }
 
-    /* 1. Noughts and crosses */
-    (function xo() {
-        const root = document.getElementById("xo-board");
-        if (!root) return;
-        const status = document.getElementById("xo-status");
-        const again = document.getElementById("xo-again");
+    /* ---------- menus ---------- */
+    function buildMenus(menuEl, menus) {
+        Object.keys(menus).forEach(function (name) {
+            const btn = h("button", { class: "ga-os-menu-btn", type: "button", "aria-haspopup": "true", "aria-expanded": "false", text: name });
+            const drop = h("div", { class: "ga-os-drop", role: "menu", hidden: true });
+            menus[name].forEach(function (item) {
+                if (!item) { drop.append(h("hr")); return; }
+                drop.append(h("button", { type: "button", role: "menuitem", onclick: function () { closeMenus(); item[1](); } }, h("span", { text: item[0] }), item[2] ? h("kbd", { text: item[2] }) : null));
+            });
+            btn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                const opening = drop.hidden;
+                closeMenus();
+                closeStart();
+                if (opening) { drop.hidden = false; btn.setAttribute("aria-expanded", "true"); }
+            });
+            menuEl.append(h("div", null, btn, drop));
+        });
+    }
+    function closeMenus() {
+        os.querySelectorAll(".ga-os-drop").forEach(function (d) { d.hidden = true; });
+        os.querySelectorAll(".ga-os-menu-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    }
+
+    /* ---------- message box ---------- */
+    function msgbox(opts) {
+        return new Promise(function (resolve) {
+            closeMenus();
+            const prev = document.activeElement;
+            const modal = h("div", { class: "ga-os-modal" });
+            const labels = opts.buttons || ["OK"];
+            const btns = labels.map(function (label, i) {
+                return h("button", { class: "ga-os-btn" + (i === 0 ? " is-primary" : ""), type: "button", text: label, onclick: function () { done(i); } });
+            });
+            modal.append(h("div", { class: "ga-os-msg", role: "alertdialog", "aria-modal": "true", "aria-label": opts.title },
+                h("div", { class: "ga-os-bar" }, img("apple-16", 16), h("span", { class: "ga-os-bar-title", text: opts.title })),
+                h("div", { class: "ga-os-msg-body" }, img(opts.icon || "face-32", 32), h("p", { text: opts.text })),
+                h("div", { class: "ga-os-msg-btns" }, btns)));
+            os.append(modal);
+            btns[0].focus({ preventScroll: true });
+            function key(e) { if (e.key === "Escape") { e.preventDefault(); done(labels.length - 1); } }
+            document.addEventListener("keydown", key);
+            function done(i) {
+                document.removeEventListener("keydown", key);
+                modal.remove();
+                if (prev && prev.focus && document.contains(prev)) prev.focus({ preventScroll: true });
+                resolve(i);
+            }
+        });
+    }
+
+    /* ---------- Start menu ---------- */
+    const smList = h("div", { class: "ga-os-sm-list", role: "menu" });
+    startMenu.append(h("div", { class: "ga-os-banner", "aria-hidden": "true" }, h("span", null, "Good Apples ", h("em", { text: "2000" }))), smList);
+    Object.keys(APPS).forEach(function (id) {
+        smList.append(h("button", { class: "ga-os-sm-item", type: "button", role: "menuitem", onclick: function () { openApp(id); } }, img(APPS[id].icon + "-32", 32), h("span", { text: APPS[id].title })));
+    });
+    smList.append(h("hr"));
+    [{ label: "Work", icon: "folder-32", href: ROOT + "index.html#work" }, { label: "Studio", icon: "folder-32", href: ROOT + "studio.html" }, { label: "Contact", icon: "contact-32", href: ROOT + "contact.html" }].forEach(function (l) {
+        smList.append(h("a", { class: "ga-os-sm-item", role: "menuitem", href: l.href }, img(l.icon, 32), h("span", { text: l.label })));
+    });
+    smList.append(h("hr"));
+    smList.append(h("button", { class: "ga-os-sm-item", type: "button", role: "menuitem", onclick: function () {
+        closeStart();
+        msgbox({ title: "About Good Apples 2000", text: "Three small games from Good Apples, a creative studio on the Gold Coast. Say hello at hello@good-apples.com.au.", buttons: ["OK"] });
+    } }, img("face-32", 32), h("span", { text: "About Good Apples 2000" })));
+    startBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (startMenu.hidden) openStart(); else closeStart();
+    });
+    function openStart() {
+        closeMenus();
+        startMenu.hidden = false;
+        startBtn.setAttribute("aria-expanded", "true");
+        const first = startMenu.querySelector(".ga-os-sm-item");
+        if (first) first.focus({ preventScroll: true });
+    }
+    function closeStart() {
+        if (startMenu.hidden) return;
+        startMenu.hidden = true;
+        startBtn.setAttribute("aria-expanded", "false");
+    }
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".ga-os-menu")) closeMenus();
+        if (!e.target.closest(".ga-os-startmenu") && !e.target.closest(".ga-os-start")) closeStart();
+    });
+
+    /* ---------- clock: Gold Coast time, the year is 2000 ---------- */
+    function tick() {
+        const p = {};
+        try {
+            new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Brisbane", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true })
+                .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+        } catch (e) { const d = new Date(); p.hour = d.getHours(); p.minute = String(d.getMinutes()).padStart(2, "0"); }
+        clockEl.innerHTML = "";
+        clockEl.append(h("span", { class: "d", text: [p.weekday, p.day, p.month, "2000"].filter(Boolean).join(" ") }), h("span", { text: p.hour + ":" + p.minute + (p.dayPeriod ? " " + p.dayPeriod.toLowerCase() : "") }));
+        clockEl.parentNode.title = "Gold Coast time";
+    }
+    tick();
+    setInterval(tick, 20000);
+
+    /* ---------- keys go to the window in front ---------- */
+    function frontGame() {
+        if (!active || !wins[active] || wins[active].el.hidden || os.querySelector(".ga-os-modal")) return null;
+        return wins[active].game;
+    }
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeStart(); closeMenus(); }
+        if (e.target.closest && e.target.closest("input, textarea, select")) return;
+        const g = frontGame();
+        if (g && g.onKey && g.onKey(e)) e.preventDefault();
+    });
+    document.addEventListener("keyup", function (e) {
+        const g = frontGame();
+        if (g && g.onKeyUp) g.onKeyUp(e);
+    });
+
+    /* ---------- 7-segment counter ---------- */
+    function led(digits) {
+        const SEG = { a: [2, 0, 9, 2], b: [11, 2, 2, 8], c: [11, 13, 2, 8], d: [2, 21, 9, 2], e: [0, 13, 2, 8], f: [0, 2, 2, 8], g: [2, 10, 9, 2] };
+        const MAP = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+        const n = digits || 2, width = n * 13 + (n - 1) * 3;
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 " + width + " 23");
+        svg.setAttribute("width", String(Math.round(width * 1.15)));
+        svg.setAttribute("height", String(Math.round(23 * 1.15)));
+        svg.setAttribute("shape-rendering", "crispEdges");
+        svg.setAttribute("aria-hidden", "true");
+        const segs = [];
+        for (let d = 0; d < n; d++) {
+            const set = {};
+            Object.keys(SEG).forEach(function (k) {
+                const s = SEG[k], r = document.createElementNS(NS, "rect");
+                r.setAttribute("x", String(d * 16 + s[0])); r.setAttribute("y", String(s[1]));
+                r.setAttribute("width", String(s[2])); r.setAttribute("height", String(s[3]));
+                svg.append(r);
+                set[k] = r;
+            });
+            segs.push(set);
+        }
+        const wrap = h("span", { class: "ga-led", role: "img" });
+        wrap.append(svg);
+        return {
+            el: wrap,
+            set: function (v, label) {
+                const s = String(Math.min(v, Math.pow(10, n) - 1)).padStart(n, "0");
+                segs.forEach(function (set, d) {
+                    const on = MAP[+s[d]];
+                    Object.keys(set).forEach(function (k) { set[k].setAttribute("fill", on.indexOf(k) >= 0 ? "#9DC93B" : "rgba(157,201,59,0.12)"); });
+                });
+                wrap.setAttribute("aria-label", (label || "") + " " + v);
+            }
+        };
+    }
+
+    /* ================= 1. Noughts and crosses ================= */
+    function buildXO(body, api) {
         const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-        root.appendChild(strokes(MARKS.grid, "0 0 300 300", "ga-xo-grid", 0.12));
+        const tally = Object.assign({ you: 0, draw: 0, us: 0 }, store.get("ga-xo-tally", {}));
+        let games = store.get("ga-xo-games", 0), board = [], turn = "x", over = false, gen = 0;
+        const ledYou = led(2), ledUs = led(2);
+        const faceImg = img("face-smile", 48);
+        const face = h("button", { class: "ga-xo-face", type: "button", "aria-label": "New game", title: "New game", onclick: function () { reset(); } }, faceImg);
+        const grid = h("div", { class: "ga-xo-grid", role: "group", "aria-label": "Board" });
         const cells = [];
         for (let i = 0; i < 9; i++) {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "ga-xo-cell";
-            b.addEventListener("click", function () { play(i); });
-            root.appendChild(b);
-            cells.push(b);
+            const c = h("button", { class: "ga-xo-cell", type: "button", onclick: function () { play(i); } });
+            c.addEventListener("pointerdown", function () { if (turn === "x" && !over && !board[i]) setFace("o"); });
+            cells.push(c);
+            grid.append(c);
         }
-        let board, busy, over, nx, no;
+        grid.addEventListener("pointerup", function () { if (turn === "x" && !over) setFace("smile"); });
+        grid.addEventListener("pointerleave", function () { if (turn === "x" && !over) setFace("smile"); });
+        body.append(h("div", { class: "ga-xo" },
+            h("div", { class: "ga-xo-head" },
+                h("div", { class: "ga-xo-score" }, ledYou.el, h("span", { text: "You" })),
+                face,
+                h("div", { class: "ga-xo-score" }, h("span", { text: "Us" }), ledUs.el)),
+            grid));
+        api.field(0); api.field(1);
 
+        function setFace(f) { faceImg.src = IMG("face-" + f); }
+        function paint() { ledYou.set(tally.you, "Your wins"); ledUs.set(tally.us, "Our wins"); api.field(1, "Draws " + tally.draw); }
         function winner(bd) {
             for (let k = 0; k < LINES.length; k++) {
                 const l = LINES[k];
@@ -53,294 +385,563 @@
             }
             return bd.every(Boolean) ? { who: "draw" } : null;
         }
-        // perfect play: win as soon as possible, lose as late as possible; ties between equal moves are random
-        function best(bd, turn, depth) {
+        // perfect play: win as soon as possible, lose as late as possible; at the top, the centre then a corner
+        function best(bd, t, depth) {
             const w = winner(bd);
             if (w) return { score: w.who === "o" ? 10 - depth : w.who === "x" ? depth - 10 : 0 };
             let top = null, moves = [];
             for (let i = 0; i < 9; i++) {
                 if (bd[i]) continue;
-                bd[i] = turn;
-                const s = best(bd, turn === "o" ? "x" : "o", depth + 1).score;
+                bd[i] = t;
+                const s = best(bd, t === "o" ? "x" : "o", depth + 1).score;
                 bd[i] = null;
-                if (top === null || (turn === "o" ? s > top : s < top)) { top = s; moves = [i]; }
+                if (top === null || (t === "o" ? s > top : s < top)) { top = s; moves = [i]; }
                 else if (s === top) moves.push(i);
             }
-            return { score: top, move: moves[Math.floor(Math.random() * moves.length)] };
+            let move = moves[0];
+            if (depth === 0) {
+                const pref = [4, 0, 2, 6, 8].filter(function (i) { return moves.indexOf(i) >= 0; });
+                const pool = pref.length ? (pref[0] === 4 ? [4] : pref) : moves;
+                move = pool[Math.floor(Math.random() * pool.length)];
+            }
+            return { score: top, move: move };
         }
         function label(i) {
-            cells[i].setAttribute("aria-label", "Square " + (i + 1) + (board[i] ? (board[i] === "x" ? ", yours" : ", ours") : ", empty"));
+            const r = Math.floor(i / 3) + 1, c = (i % 3) + 1;
+            cells[i].setAttribute("aria-label", "Row " + r + ", column " + c + (board[i] ? (board[i] === "x" ? ", yours" : ", ours") : ", empty"));
         }
         function mark(i, who) {
             board[i] = who;
-            const set = MARKS[who];
-            const k = who === "x" ? nx++ : no++;
-            cells[i].appendChild(strokes(set[k % set.length], "0 0 100 100", "ga-mark ga-mark-" + who, 0.16));
+            cells[i].innerHTML = "";
+            cells[i].append(img(who === "x" ? "mark-x" : "mark-o", 48));
             cells[i].disabled = true;
             label(i);
         }
-        function strike(l) {
-            const c = function (i) { return [50 + (i % 3) * 100, 50 + Math.floor(i / 3) * 100]; };
-            const a = c(l[0]), z = c(l[2]);
-            const dx = (z[0] - a[0]) * 0.2, dy = (z[1] - a[1]) * 0.2;
-            const d = "M" + (a[0] - dx) + " " + (a[1] - dy) + "L" + (z[0] + dx) + " " + (z[1] + dy);
-            root.appendChild(strokes([d], "0 0 300 300", "ga-xo-strike", 0));
-        }
         function finish(w) {
             over = true;
+            grid.classList.remove("is-turn");
             cells.forEach(function (c) { c.disabled = true; });
-            if (w.line) strike(w.line);
-            if (w.who === "o") status.textContent = "Told you. Again?";
-            else if (w.who === "x") status.innerHTML = "That wasn't supposed to happen. <a href=\"contact.html\">Come and tell us how.</a>";
-            else status.innerHTML = "A draw. Best anyone gets. <a href=\"contact.html\">Let's talk.</a>";
-            again.hidden = false;
+            if (w.line) cells.forEach(function (c, i) { c.classList.add(w.line.indexOf(i) >= 0 ? "is-win" : "is-dim"); });
+            if (w.who === "o") { tally.us++; setFace("cool"); api.field(0, "We win. Click the apple to go again."); }
+            else if (w.who === "x") { tally.you++; setFace("dizzy"); api.field(0, "You won. That shouldn't happen."); }
+            else { tally.draw++; setFace("flat"); api.field(0, "Draw. As good as it gets."); }
+            store.set("ga-xo-tally", tally);
+            paint();
+        }
+        function bot() {
+            const g = gen;
+            setFace("o");
+            api.field(0, "Thinking.");
+            setTimeout(function () {
+                if (g !== gen) return;
+                mark(best(board.slice(), "o", 0).move, "o");
+                const w = winner(board);
+                if (w) { finish(w); return; }
+                turn = "x";
+                grid.classList.add("is-turn");
+                setFace("smile");
+                api.field(0, "Your move.");
+            }, reduced ? 60 : 420);
         }
         function play(i) {
-            if (busy || over || board[i]) return;
+            if (over || turn !== "x" || board[i]) return;
             mark(i, "x");
-            let w = winner(board);
-            if (w) return finish(w);
-            busy = true;
-            status.textContent = "Thinking...";
-            setTimeout(function () {
-                mark(best(board.slice(), "o", 0).move, "o");
-                busy = false;
-                w = winner(board);
-                if (w) return finish(w);
-                status.textContent = "Your move.";
-            }, reduced ? 0 : 450);
+            const w = winner(board);
+            if (w) { finish(w); return; }
+            turn = "o";
+            grid.classList.remove("is-turn");
+            bot();
         }
         function reset() {
+            gen++;
             board = Array(9).fill(null);
-            busy = false; over = false; nx = 0; no = 0;
-            cells.forEach(function (c, i) { c.innerHTML = ""; c.disabled = false; label(i); });
-            const s = root.querySelector(".ga-xo-strike");
-            if (s) s.remove();
-            status.textContent = "You're X. You go first.";
-            again.hidden = true;
+            over = false;
+            cells.forEach(function (c, i) {
+                c.innerHTML = "";
+                c.disabled = false;
+                c.classList.remove("is-win", "is-dim");
+                c.append(img("mark-x", 48, "ghost"));
+                label(i);
+            });
+            const youFirst = games % 2 === 0;
+            games++;
+            store.set("ga-xo-games", games);
+            setFace("smile");
+            if (youFirst) { turn = "x"; grid.classList.add("is-turn"); api.field(0, "You're X. Your move."); }
+            else { turn = "o"; grid.classList.remove("is-turn"); bot(); }
         }
-        again.addEventListener("click", reset);
+        paint();
         reset();
-    })();
+        return {
+            menus: {
+                Game: [["New game", reset, "F2"], ["Reset scores", function () { tally.you = tally.draw = tally.us = 0; store.set("ga-xo-tally", tally); paint(); }], null, ["Close", api.close]],
+                Help: [["How to play", function () { api.msg({ title: "Noughts and crosses", text: "Three in a row wins. You're X, and you start every other game. We don't lose, so a draw is a good result. Keys 1 to 9 play the squares.", buttons: ["OK"] }); }]]
+            },
+            onKey: function (e) {
+                if (/^[1-9]$/.test(e.key)) { play(+e.key - 1); return true; }
+                if (e.key === "F2") { reset(); return true; }
+                return false;
+            },
+            destroy: function () { gen++; }
+        };
+    }
 
-    /* 2. Mate in two */
-    (function chess() {
-        const root = document.getElementById("chess-board");
-        if (!root) return;
-        const status = document.getElementById("chess-status");
-        const again = document.getElementById("chess-again");
-        const hint = document.getElementById("chess-hint");
+    /* ================= 2. Mate in two ================= */
+    function buildChess(body, api) {
+        const F = "abcdefgh";
         const START = "r4r1k/pp4pp/1q5N/8/2Q5/8/5PPP/3R2K1";
-        const GLYPH = { K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
-                        k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟︎" };
-        const NAME = { K: "white king", Q: "white queen", R: "white rook", B: "white bishop", N: "white knight", P: "white pawn",
-                       k: "black king", q: "black queen", r: "black rook", b: "black bishop", n: "black knight", p: "black pawn" };
-        const KEY = ["c4", "g8"], REPLY = ["f8", "g8"], MATE = ["h6", "f7"];
+        const STEPS = [{ from: "c4", to: "g8", san: "Qg8+" }, { from: "f8", to: "g8", san: "Rxg8" }, { from: "h6", to: "f7", san: "Nf7#" }];
+        const FILL = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+        const LINE = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
+        const NAME = { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
+        const KN = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+        const KG = [[1, 1], [1, 0], [1, -1], [0, 1], [0, -1], [-1, 1], [-1, 0], [-1, -1]];
+        const ORTH = [[1, 0], [-1, 0], [0, 1], [0, -1]], DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+        const board = h("div", { class: "ga-ch-board" });
+        const sqGrid = h("div", { class: "ga-ch-sq-grid", role: "group", "aria-label": "Chess board" });
+        const layer = h("div", { class: "ga-ch-pieces", "aria-hidden": "true" });
+        board.append(sqGrid, layer);
+        const ranks = h("div", { class: "ga-ch-ranks", "aria-hidden": "true" });
+        for (let r = 8; r >= 1; r--) ranks.append(h("span", { text: String(r) }));
+        const files = h("div", { class: "ga-ch-files", "aria-hidden": "true" });
+        for (let f = 0; f < 8; f++) files.append(h("span", { text: F[f] }));
+        const hintBtn = h("button", { class: "ga-os-btn", type: "button", text: "Hint", onclick: function () { hint(); } });
+        const resetBtn = h("button", { class: "ga-os-btn", type: "button", text: "Start again", onclick: function () { reset(); } });
+        body.append(h("div", { class: "ga-ch" }, ranks, board, files), h("div", { class: "ga-ch-btns" }, hintBtn, resetBtn));
+        api.field(0); api.field(1);
+
         const sq = {};
         for (let r = 8; r >= 1; r--) {
             for (let f = 0; f < 8; f++) {
-                const name = "abcdefgh"[f] + r;
-                const b = document.createElement("button");
-                b.type = "button";
-                b.className = "ga-sq-cell " + ((f + r) % 2 ? "is-dark" : "is-light");
-                b.addEventListener("click", function () { tap(name); });
-                root.appendChild(b);
+                const name = F[f] + r;
+                const b = h("button", { class: "ga-ch-sq " + ((f + r) % 2 ? "is-dark" : "is-light"), type: "button", tabindex: "-1", "data-sq": name });
+                sqGrid.append(b);
                 sq[name] = b;
             }
         }
-        let pos, stage, sel, misses, moved;
-        const white = function (p) { return !!p && p === p.toUpperCase(); };
+        let pos = {}, els = {}, stage = "first", sel = null, targets = [], busy = false, misses = 0, hints = 0, moves = [], lastMove = null, mateSq = null, focusSq = "e1", gen = 0;
+        const xy = function (s) { return [F.indexOf(s[0]), +s[1]]; };
+        const at = function (f, r) { return f >= 0 && f < 8 && r >= 1 && r <= 8 ? F[f] + r : null; };
+        const isW = function (p) { return !!p && p === p.toUpperCase(); };
+
         function parse(fen) {
             const p = {};
             fen.split("/").forEach(function (row, i) {
                 let f = 0;
                 for (const ch of row) {
                     if (/\d/.test(ch)) f += +ch;
-                    else { p["abcdefgh"[f] + (8 - i)] = ch; f++; }
+                    else { p[F[f] + (8 - i)] = ch; f++; }
                 }
             });
             return p;
         }
+        function put(e, s) { const c = xy(s); e.style.transform = "translate(" + c[0] * 100 + "%, " + (8 - c[1]) * 100 + "%)"; }
+        function pieceEl(s, p) {
+            const w = isW(p), t = p.toLowerCase();
+            const e = h("span", { class: "ga-pc " + (w ? "ga-pc--w" : "ga-pc--b") }, h("span", { class: "ga-pc-fill", text: FILL[t] }), w ? h("span", { class: "ga-pc-line", text: LINE[t] }) : null);
+            put(e, s);
+            layer.append(e);
+            return e;
+        }
         function render() {
-            Object.keys(sq).forEach(function (k) {
-                const p = pos[k];
-                sq[k].textContent = p ? GLYPH[p] : "";
-                sq[k].setAttribute("aria-label", k + (p ? ", " + NAME[p] : ""));
-                sq[k].classList.toggle("is-sel", k === sel);
-                sq[k].classList.toggle("is-moved", moved.indexOf(k) >= 0);
+            layer.innerHTML = "";
+            els = {};
+            Object.keys(pos).forEach(function (s) { els[s] = pieceEl(s, pos[s]); });
+            marks();
+        }
+        function marks() {
+            Object.keys(sq).forEach(function (s) {
+                const p = pos[s], b = sq[s];
+                b.classList.toggle("is-own", isW(p));
+                b.classList.toggle("is-sel", s === sel);
+                b.classList.toggle("is-target", targets.indexOf(s) >= 0);
+                b.classList.toggle("has-piece", !!p);
+                b.classList.toggle("is-last", !!lastMove && lastMove.indexOf(s) >= 0);
+                b.classList.toggle("is-mate", s === mateSq);
+                b.setAttribute("aria-label", s + (p ? ", " + (isW(p) ? "white " : "black ") + NAME[p.toLowerCase()] : "") + (targets.indexOf(s) >= 0 ? ", can move here" : ""));
+                b.tabIndex = s === focusSq ? 0 : -1;
             });
         }
-        function move(a, b) { pos[b] = pos[a]; delete pos[a]; moved = [a, b]; }
-        function tap(name) {
-            if (stage === "done" || stage === "wait") return;
-            Object.keys(sq).forEach(function (k) { sq[k].classList.remove("is-hint"); });
-            if (white(pos[name]) && name !== sel) { sel = name; render(); return; }
-            if (!sel) return;
-            if (name === sel) { sel = null; render(); return; }
-            const want = stage === "first" ? KEY : MATE;
-            if (sel === want[0] && name === want[1]) {
-                move(sel, name);
-                sel = null;
-                render();
-                if (stage === "first") {
-                    stage = "wait";
-                    status.textContent = "Check. You just gave away your queen, by the way.";
-                    setTimeout(function () {
-                        move(REPLY[0], REPLY[1]);
-                        render();
-                        stage = "second";
-                        status.textContent = "Rook takes. Now finish it.";
-                    }, reduced ? 0 : 900);
-                } else {
-                    stage = "done";
-                    status.textContent = "Mate. Smothered, in two. That's strategy.";
-                    hint.hidden = true;
-                    again.hidden = false;
-                }
+        // white's moves from s, ignoring check
+        function pseudo(p, s) {
+            const c = p[s], at0 = xy(s), f = at0[0], r = at0[1], out = [];
+            const add = function (ff, rr) {
+                const t = at(ff, rr);
+                if (!t || isW(p[t])) return false;
+                out.push(t);
+                return !p[t];
+            };
+            const slide = function (dirs) { dirs.forEach(function (d) { let ff = f + d[0], rr = r + d[1]; while (add(ff, rr)) { ff += d[0]; rr += d[1]; } }); };
+            if (c === "N") KN.forEach(function (d) { add(f + d[0], r + d[1]); });
+            if (c === "K") KG.forEach(function (d) { add(f + d[0], r + d[1]); });
+            if (c === "B") slide(DIAG);
+            if (c === "R") slide(ORTH);
+            if (c === "Q") slide(DIAG.concat(ORTH));
+            if (c === "P") {
+                const one = at(f, r + 1);
+                if (one && !p[one]) { out.push(one); const two = at(f, r + 2); if (r === 2 && two && !p[two]) out.push(two); }
+                [-1, 1].forEach(function (d) { const t = at(f + d, r + 1); if (t && p[t] && !isW(p[t])) out.push(t); });
+            }
+            return out;
+        }
+        function attackedByBlack(p, s) {
+            const c = xy(s), f = c[0], r = c[1];
+            const is = function (t, chars) { return !!t && !!p[t] && chars.indexOf(p[t]) >= 0; };
+            if (KN.some(function (d) { return is(at(f + d[0], r + d[1]), "n"); })) return true;
+            if (KG.some(function (d) { return is(at(f + d[0], r + d[1]), "k"); })) return true;
+            if (is(at(f - 1, r + 1), "p") || is(at(f + 1, r + 1), "p")) return true;
+            const ray = function (dirs, chars) {
+                return dirs.some(function (d) {
+                    let ff = f + d[0], rr = r + d[1];
+                    for (;;) {
+                        const t = at(ff, rr);
+                        if (!t) return false;
+                        if (p[t]) return chars.indexOf(p[t]) >= 0;
+                        ff += d[0]; rr += d[1];
+                    }
+                });
+            };
+            return ray(ORTH, "rq") || ray(DIAG, "bq");
+        }
+        function legal(p, s) {
+            return pseudo(p, s).filter(function (t) {
+                const q = Object.assign({}, p);
+                q[t] = q[s];
+                delete q[s];
+                const k = Object.keys(q).find(function (x) { return q[x] === "K"; });
+                return !attackedByBlack(q, k);
+            });
+        }
+        function select(s) { sel = s; targets = s ? legal(pos, s) : []; marks(); }
+        function clearHints() { Object.keys(sq).forEach(function (k) { sq[k].classList.remove("is-hint"); }); }
+        function doMove(a, b) {
+            const cap = els[b];
+            if (cap) { cap.classList.add("is-gone"); setTimeout(function () { cap.remove(); }, 260); }
+            els[b] = els[a];
+            delete els[a];
+            put(els[b], b);
+            pos[b] = pos[a];
+            delete pos[a];
+            lastMove = [a, b];
+            sel = null;
+            targets = [];
+            clearHints();
+            marks();
+        }
+        function showMoves() {
+            let out = "";
+            for (let i = 0; i < moves.length; i += 2) out += (i / 2 + 1) + ". " + moves[i] + (moves[i + 1] ? " " + moves[i + 1] : "") + "  ";
+            api.field(1, out.trim() || "No moves yet");
+        }
+        function tryMove(a, b) {
+            if (busy || (stage !== "first" && stage !== "second")) return;
+            const step = STEPS[stage === "first" ? 0 : 2];
+            if (a === step.from && b === step.to) { doMove(a, b); right(); return; }
+            // legal, but not the answer: play it, then take it back
+            const snap = Object.assign({}, pos), prevLast = lastMove, g = gen;
+            busy = true;
+            misses++;
+            doMove(a, b);
+            api.field(0, "Black has an answer to that.");
+            setTimeout(function () {
+                if (g !== gen) return;
+                if (els[b]) put(els[b], a);
+                setTimeout(function () {
+                    if (g !== gen) return;
+                    pos = snap;
+                    lastMove = prevLast;
+                    render();
+                    busy = false;
+                    api.field(0, misses >= 2 && hints === 0 ? "Try again. Hint's there if you want it." : "Try again.");
+                }, reduced ? 0 : 240);
+            }, reduced ? 250 : 900);
+        }
+        function right() {
+            const g = gen;
+            if (stage === "first") {
+                moves.push(STEPS[0].san);
+                showMoves();
+                stage = "wait";
+                busy = true;
+                api.field(0, "Check.");
+                setTimeout(function () {
+                    if (g !== gen) return;
+                    doMove(STEPS[1].from, STEPS[1].to);
+                    moves.push(STEPS[1].san);
+                    showMoves();
+                    stage = "second";
+                    busy = false;
+                    hints = 0;
+                    api.field(0, "Rook takes. Your move.");
+                }, reduced ? 200 : 750);
             } else {
-                sel = null;
-                misses++;
-                render();
-                status.textContent = misses > 1 ? "Not that one. There's a hint if you want it." : "Not that one.";
-                if (misses > 1) hint.hidden = false;
+                moves.push(STEPS[2].san);
+                showMoves();
+                stage = "done";
+                mateSq = "h8";
+                marks();
+                hintBtn.disabled = true;
+                api.field(0, "Checkmate.");
+                setTimeout(function () {
+                    if (g !== gen) return;
+                    api.msg({ title: "Mate in two", text: "Checkmate, smothered: 1. Qg8+ Rxg8 2. Nf7#. The queen goes so the knight can finish it.", buttons: ["Play again", "OK"] }).then(function (i) { if (i === 0) reset(); });
+                }, reduced ? 100 : 550);
             }
         }
-        hint.addEventListener("click", function () {
-            const from = stage === "second" ? MATE[0] : KEY[0];
-            sq[from].classList.add("is-hint");
-            status.textContent = stage === "second" ? "The knight." : "Start with the queen. Yes, really.";
-        });
+        function hint() {
+            if (busy || (stage !== "first" && stage !== "second")) return;
+            const step = STEPS[stage === "first" ? 0 : 2];
+            hints++;
+            clearHints();
+            sq[step.from].classList.add("is-hint");
+            if (hints > 1) sq[step.to].classList.add("is-hint");
+            api.field(0, stage === "first" ? (hints > 1 ? "Queen to g8, with check." : "Start with the queen.") : (hints > 1 ? "Knight to f7." : "The knight."));
+        }
         function reset() {
+            gen++;
             pos = parse(START);
-            stage = "first"; sel = null; misses = 0; moved = [];
+            stage = "first"; sel = null; targets = []; busy = false; misses = 0; hints = 0; moves = []; lastMove = null; mateSq = null;
+            hintBtn.disabled = false;
+            clearHints();
             render();
-            status.textContent = "White to move. Most people miss it.";
-            again.hidden = true;
-            hint.hidden = true;
+            api.field(0, "White to move and mate in two.");
+            showMoves();
         }
-        again.addEventListener("click", reset);
+
+        // drag a piece, or tap it and then a square
+        let drag = null;
+        sqGrid.addEventListener("pointerdown", function (e) {
+            const b = e.target.closest(".ga-ch-sq");
+            if (!b || busy || (stage !== "first" && stage !== "second")) return;
+            const s = b.dataset.sq;
+            focusSq = s;
+            if (sel && targets.indexOf(s) >= 0) { tryMove(sel, s); return; }
+            if (isW(pos[s])) {
+                select(s);
+                drag = { s: s, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, el: els[s] };
+                sqGrid.setPointerCapture(e.pointerId);
+            } else {
+                select(null);
+            }
+        });
+        sqGrid.addEventListener("pointermove", function (e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+            drag.moved = true;
+            const r = board.getBoundingClientRect(), size = r.width / 8;
+            drag.el.classList.add("is-drag");
+            drag.el.style.transform = "translate(" + (e.clientX - r.left - size / 2) + "px, " + (e.clientY - r.top - size / 2) + "px)";
+        });
+        sqGrid.addEventListener("pointerup", function (e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            const d = drag;
+            drag = null;
+            if (!d.moved) return;
+            d.el.classList.remove("is-drag");
+            const r = board.getBoundingClientRect(), size = r.width / 8;
+            const s = at(Math.floor((e.clientX - r.left) / size), 8 - Math.floor((e.clientY - r.top) / size));
+            if (s && targets.indexOf(s) >= 0) {
+                d.el.style.transition = "none";
+                put(d.el, s);
+                requestAnimationFrame(function () { d.el.style.transition = ""; });
+                tryMove(d.s, s);
+            } else {
+                put(d.el, d.s);
+            }
+        });
+        sqGrid.addEventListener("pointercancel", function () {
+            if (!drag) return;
+            drag.el.classList.remove("is-drag");
+            put(drag.el, drag.s);
+            drag = null;
+        });
+        sqGrid.addEventListener("keydown", function (e) {
+            const c = xy(focusSq);
+            const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+            if (mv) {
+                e.preventDefault();
+                const n = at(c[0] + mv[0], c[1] + mv[1]);
+                if (n) { focusSq = n; marks(); sq[n].focus(); }
+                return;
+            }
+            if ((e.key === "Enter" || e.key === " ") && !busy && (stage === "first" || stage === "second")) {
+                e.preventDefault();
+                const s = focusSq;
+                if (sel && targets.indexOf(s) >= 0) tryMove(sel, s);
+                else if (isW(pos[s])) select(s);
+                else select(null);
+            }
+        });
         reset();
-    })();
+        return {
+            menus: {
+                Game: [["New game", reset], ["Hint", hint], null, ["Close", api.close]],
+                Help: [["How to play", function () { api.msg({ title: "Mate in two", text: "White to move and checkmate in two. Drag a piece, or click it and then a square. The dots show where it can go.", buttons: ["OK"] }); }]]
+            },
+            destroy: function () { gen++; }
+        };
+    }
 
-    /* 3. Bad apples */
-    (function apples() {
-        const cv = document.getElementById("apples-canvas");
-        if (!cv || !cv.getContext) return;
+    /* ================= 3. Bad apples ================= */
+    function buildApples(body, api) {
+        const W = 384, H = 288, SECONDS = 30, BW = 48, BH = 26, BY = H - BH - 14;
+        const cv = h("canvas", { width: W, height: H, "aria-label": "Bad apples" });
+        const startBtn = h("button", { class: "ga-os-btn is-primary ga-ap-start", type: "button", text: "Start", onclick: function () { start(); } });
+        body.append(h("div", { class: "ga-ap" }, cv, startBtn));
         const ctx = cv.getContext("2d");
-        const status = document.getElementById("apples-status");
-        const btn = document.getElementById("apples-start");
-        const good = new Image(), bad = new Image();
-        good.src = cv.dataset.good;
-        bad.src = cv.dataset.bad;
-        const basket = MARKS.basket.map(function (d) { return new Path2D(d); });
-        const SECONDS = 30, CREAM = "#F3F2EE";
-        let W = 0, H = 0, bx = null, running = false, list = [], pops = [], score = 0, t0 = 0, last = 0, spawnIn = 0, raf = 0, visible = true;
+        ctx.imageSmoothingEnabled = false;
+        const sprite = { good: new Image(), bad: new Image(), basket: new Image() };
+        sprite.good.src = IMG("apple-32");
+        sprite.bad.src = IMG("bad-apple-32");
+        sprite.basket.src = IMG("basket");
+        // the ground: a 2px dither strip, drawn once
+        const ground = document.createElement("canvas");
+        ground.width = W; ground.height = 10;
+        const gx = ground.getContext("2d");
+        gx.fillStyle = "rgba(13,59,1,0.22)";
+        for (let y = 0; y < 10; y += 2) for (let x = (y / 2) % 2 ? 0 : 2; x < W; x += 4) gx.fillRect(x, y, 2, 2);
 
-        const bw = function () { return Math.max(86, W * 0.17); };
-        const bTop = function () { return H - bw() * 0.6 - 12; };
-        function size() {
-            const r = cv.getBoundingClientRect();
-            const dpr = Math.min(2, window.devicePixelRatio || 1);
-            W = r.width; H = r.height;
-            cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            if (bx === null || bx > W) bx = W / 2;
-            draw();
-        }
-        function draw() {
+        let best = store.get("ga-apples-best", 0), running = false, paused = false, count = 0, list = [], score = 0;
+        let t0 = 0, prev = 0, pausedAt = 0, spawnIn = 0, raf = 0, bx = W / 2, tx = W / 2, bump = 0, gen = 0;
+        const keys = { l: false, r: false };
+        api.field(0, "Score 0"); api.field(1, "Best " + best); api.field(2, SECONDS + "s");
+
+        function draw(now) {
             ctx.clearRect(0, 0, W, H);
-            list.forEach(function (a) {
-                const img = a.bad ? bad : good;
-                if (!img.complete || !img.naturalWidth) return;
-                ctx.save();
-                ctx.translate(a.x, a.y);
-                ctx.rotate(a.rot);
-                ctx.drawImage(img, -a.r, -a.r * 1.15, a.r * 2, a.r * 2.3);
-                ctx.restore();
-            });
-            const w = bw(), s = w / 100;
-            ctx.save();
-            ctx.translate(bx - w / 2, bTop());
-            ctx.scale(s, s);
-            ctx.lineWidth = 6.5; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = CREAM;
-            basket.forEach(function (p) { ctx.stroke(p); });
-            ctx.restore();
-            ctx.fillStyle = CREAM;
-            ctx.font = "500 " + Math.round(Math.max(15, W * 0.028)) + "px 'Helvetica Neue', Helvetica, Arial, sans-serif";
-            pops.forEach(function (p) { ctx.globalAlpha = Math.max(0, p.t / 0.7); ctx.fillText(p.text, p.x, p.y); });
-            ctx.globalAlpha = 1;
+            ctx.drawImage(ground, 0, H - 10);
             if (running) {
-                const left = Math.max(0, SECONDS - (performance.now() - t0) / 1000);
-                ctx.textAlign = "left"; ctx.fillText(score + " good", 16, 32);
-                ctx.textAlign = "right"; ctx.fillText(Math.ceil(left) + "s", W - 16, 32);
-                ctx.textAlign = "left";
+                const left = Math.max(0, 1 - (now - t0) / (SECONDS * 1000));
+                ctx.fillStyle = "#0A0A0A";
+                ctx.fillRect(0, 0, Math.round(W * left), 3);
+            }
+            list.forEach(function (a) { ctx.drawImage(a.bad ? sprite.bad : sprite.good, Math.round(a.x - 16), Math.round(a.y - 16)); });
+            ctx.drawImage(sprite.basket, Math.round(bx - BW / 2), BY + (bump > 0 ? 2 : 0));
+            if (count > 0) {
+                ctx.fillStyle = "#0A0A0A";
+                ctx.font = "600 72px 'Pixelify Sans', sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(String(count), W / 2, H / 2 - 12);
             }
         }
         function spawn(el) {
-            const r = Math.max(18, W * 0.038);
-            list.push({ x: r + Math.random() * (W - 2 * r), y: -r * 1.3, r: r, rot: Math.random() * 0.6 - 0.3, spin: Math.random() * 1.4 - 0.7,
-                        v: H * 0.34 * (1 + el / 24) * (0.85 + Math.random() * 0.3), bad: Math.random() < 0.28 + el / 110 });
+            list.push({ x: 20 + Math.random() * (W - 40), y: -16, v: (96 + el * 3.2) * (0.85 + Math.random() * 0.3), bad: Math.random() < 0.27 + el / 120 });
         }
         function frame(now) {
-            const dt = Math.min(0.05, (now - last) / 1000);
-            last = now;
+            if (paused || !running) return;
+            const dt = Math.min(0.05, (now - prev) / 1000);
+            prev = now;
             const el = (now - t0) / 1000;
-            if (el >= SECONDS) return end();
+            if (el >= SECONDS) { end(); return; }
+            api.field(2, Math.ceil(SECONDS - el) + "s");
             spawnIn -= dt;
-            if (spawnIn <= 0) { spawn(el); spawnIn = Math.max(0.3, 0.78 - el * 0.016); }
-            const w = bw(), top = bTop();
+            if (spawnIn <= 0) { spawn(el); spawnIn = Math.max(0.32, 0.85 - el * 0.017); }
+            if (keys.l) tx -= 280 * dt;
+            if (keys.r) tx += 280 * dt;
+            tx = Math.max(BW / 2, Math.min(W - BW / 2, tx));
+            bx += (tx - bx) * Math.min(1, dt * 16);
+            bump = Math.max(0, bump - dt);
             list = list.filter(function (a) {
                 a.y += a.v * dt;
-                a.rot += a.spin * dt;
-                if (a.y + a.r > top && a.y < top + w * 0.25 && Math.abs(a.x - bx) < w / 2) {
-                    if (a.bad) { score = Math.max(0, score - 3); pops.push({ text: "-3", x: a.x, y: top - 8, t: 0.7 }); }
-                    else { score++; pops.push({ text: "+1", x: a.x, y: top - 8, t: 0.7 }); }
+                if (a.y + 12 >= BY && a.y - 12 <= BY + 10 && Math.abs(a.x - bx) <= BW / 2) {
+                    score = a.bad ? Math.max(0, score - 3) : score + 1;
+                    bump = 0.08;
+                    api.field(0, "Score " + score);
                     return false;
                 }
-                return a.y - a.r * 1.2 < H;
+                return a.y - 16 < H;
             });
-            pops = pops.filter(function (p) { p.t -= dt; p.y -= 30 * dt; return p.t > 0; });
-            draw();
+            draw(now);
             raf = requestAnimationFrame(frame);
         }
         function start() {
-            score = 0; list = []; pops = [];
-            t0 = performance.now(); last = t0; spawnIn = 0;
-            running = true;
-            cv.classList.add("is-running");
-            btn.hidden = true;
-            status.textContent = "Go. Thirty seconds.";
+            const g = ++gen;
             cancelAnimationFrame(raf);
-            raf = requestAnimationFrame(frame);
+            running = false; paused = false; list = []; score = 0;
+            api.field(0, "Score 0"); api.field(2, SECONDS + "s");
+            startBtn.hidden = true;
+            count = 3;
+            draw(performance.now());
+            const step = function () {
+                if (g !== gen) return;
+                count--;
+                if (count > 0) { draw(performance.now()); setTimeout(step, reduced ? 250 : 600); return; }
+                running = true;
+                cv.classList.add("is-running");
+                t0 = prev = performance.now();
+                spawnIn = 0;
+                raf = requestAnimationFrame(frame);
+            };
+            setTimeout(step, reduced ? 250 : 600);
         }
         function end() {
             running = false;
             cv.classList.remove("is-running");
-            list = []; pops = [];
-            draw();
-            btn.hidden = false;
-            btn.textContent = "Again";
-            status.textContent = score + " good apple" + (score === 1 ? "" : "s") + ". " +
-                (score >= 25 ? "Good apple. We'd work with you." : score >= 12 ? "Not bad. Bruised, but good." : "A few bad apples in there.");
+            list = [];
+            draw(performance.now());
+            const isBest = score > best;
+            if (isBest) { best = score; store.set("ga-apples-best", best); }
+            api.field(1, "Best " + best);
+            api.field(2, "0s");
+            startBtn.textContent = "Play again";
+            startBtn.hidden = false;
+            api.msg({ title: "Bad apples", text: score + " good apple" + (score === 1 ? "" : "s") + "." + (isBest && score > 0 ? " Your best yet." : " Your best is " + best + "."), buttons: ["Play again", "OK"] })
+                .then(function (i) { if (i === 0) start(); });
         }
-        function to(x) {
-            const r = cv.getBoundingClientRect();
-            bx = Math.min(W - bw() / 2, Math.max(bw() / 2, x - r.left));
-            if (!running) draw();
-        }
-        cv.addEventListener("pointermove", function (e) { to(e.clientX); });
-        cv.addEventListener("pointerdown", function (e) { to(e.clientX); });
-        cv.addEventListener("touchmove", function (e) { if (running) e.preventDefault(); to(e.touches[0].clientX); }, { passive: false });
-        window.addEventListener("keydown", function (e) {
-            if (!running) return;
-            if (e.key === "ArrowLeft") { bx = Math.max(bw() / 2, bx - W * 0.06); e.preventDefault(); }
-            if (e.key === "ArrowRight") { bx = Math.min(W - bw() / 2, bx + W * 0.06); e.preventDefault(); }
-        });
-        document.addEventListener("visibilitychange", function () { if (document.hidden && running) end(); });
-        btn.addEventListener("click", start);
-        window.addEventListener("resize", size);
-        good.onload = bad.onload = draw;
-        size();
-        status.textContent = "Thirty seconds. Move the basket with your mouse, finger or arrow keys.";
-    })();
+        function pause() { if (running && !paused) { paused = true; pausedAt = performance.now(); cancelAnimationFrame(raf); } }
+        function resume() { if (running && paused) { paused = false; const n = performance.now(); t0 += n - pausedAt; prev = n; raf = requestAnimationFrame(frame); } }
+        const aim = function (e) { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) * (W / r.width); };
+        cv.addEventListener("pointermove", aim);
+        cv.addEventListener("pointerdown", aim);
+        const onVis = function () { if (document.hidden) pause(); else if (!cv.closest(".ga-os-win").hidden) resume(); };
+        document.addEventListener("visibilitychange", onVis);
+        let loaded = 0;
+        [sprite.good, sprite.bad, sprite.basket].forEach(function (s) { s.onload = function () { if (++loaded === 3) draw(performance.now()); }; });
+        if (document.fonts && document.fonts.load) document.fonts.load("600 72px 'Pixelify Sans'");
+        return {
+            menus: {
+                Game: [["New game", start], null, ["Close", api.close]],
+                Help: [["How to play", function () { api.msg({ title: "Bad apples", text: "Catch the good apples in the basket for thirty seconds. A bad one costs three. Move with your mouse, a finger or the arrow keys.", buttons: ["OK"] }); }]]
+            },
+            onKey: function (e) {
+                if (!running) return false;
+                if (e.key === "ArrowLeft") { keys.l = true; return true; }
+                if (e.key === "ArrowRight") { keys.r = true; return true; }
+                return false;
+            },
+            onKeyUp: function (e) {
+                if (e.key === "ArrowLeft") keys.l = false;
+                if (e.key === "ArrowRight") keys.r = false;
+            },
+            onHide: pause,
+            onShow: resume,
+            destroy: function () { gen++; running = false; cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", onVis); }
+        };
+    }
+
+    /* ---------- routing: play.html#xo, #chess, #apples, and the footer links ---------- */
+    function scrollToOs() {
+        const target = os.closest(".ga-os-area") || os;
+        const sm = window.ScrollSmoother && window.ScrollSmoother.get && window.ScrollSmoother.get();
+        if (sm) { sm.scrollTo(target, !reduced, "top 90px"); return; }
+        const y = target.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+    }
+    function route(hash, scroll) {
+        const id = String(hash || "").replace("#", "");
+        if (!APPS[id]) return false;
+        openApp(id);
+        if (scroll) scrollToOs();
+        return true;
+    }
+    document.addEventListener("click", function (e) {
+        const a = e.target.closest && e.target.closest('a[href*="play.html#"]');
+        if (!a) return;
+        const url = new URL(a.getAttribute("href"), location.href);
+        if (url.pathname !== location.pathname) return;
+        if (route(url.hash, true)) { e.preventDefault(); e.stopPropagation(); history.replaceState(null, "", url.hash); }
+    }, true);
+    window.addEventListener("hashchange", function () { route(location.hash, false); });
+    if (!route(location.hash, false)) openApp("xo");
 })();

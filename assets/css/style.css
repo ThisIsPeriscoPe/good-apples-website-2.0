@@ -3122,7 +3122,7 @@ body.ga-thumb-on #ball {
 }
 .ga-goods-title { text-wrap: balance; }
 /* no orphans in any big heading (Joey, 2 Dec 2026: "orphan is ick") */
-.ga-case-head .ga-case-title, .ga-val-name, .ga-game-title, .ga-play-title, .ga-foot-big { text-wrap: balance; }
+.ga-case-head .ga-case-title, .ga-val-name, .ga-foot-big { text-wrap: balance; }
 
 /*----------------------------------------*/
 /*  About: what we work by, as strips (Joey, 2 Dec 2026: "something way more interesting... compact and interactive...
@@ -3241,112 +3241,214 @@ body.ga-thumb-on #ball {
 @media (max-width: 991px) { .ga-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .ga-foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/*----------------------------------------*/
-/*  Play page, "Take five" (Joey, 2 Dec 2026: an easter egg game, "test your strategy", then "i actually like them
-    all" and "maybe its not so hidden"). Three games on brand-colour panels: noughts and crosses against a bot that
-    can't lose, a mate-in-two chess puzzle, and bad apples. Marks are hand-drawn marker strokes (play_marks.py).
-    assets/js/play.js. */
-/*----------------------------------------*/
-.ga-play-area { padding: 0 0 clamp(70px, 8vw, 150px); }
-.ga-play-intro { text-align: center; padding: clamp(28px, 3.4vw, 64px) 0 clamp(36px, 4vw, 72px); }
-.ga-play-title { margin: 0; font: 500 clamp(52px, 7vw, 136px)/0.9 var(--ga-ff-heading); letter-spacing: 0; text-transform: uppercase; color: #0A0A0A; }
-.ga-play-sub { margin: clamp(14px, 1.4vw, 24px) auto 0; max-width: 30em; font: 400 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui); color: #55554f; }
-.ga-game {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(28px, 4vw, 80px);
-    align-items: center;
-    padding: clamp(28px, 3.6vw, 68px);
-    scroll-margin-top: 90px;
-}
-.ga-game + .ga-game { margin-top: clamp(12px, 1.2vw, 20px); }
-.ga-game--xo { background: #9DC93B; color: #0D3B01; }
-.ga-game--chess { background: #0D3B01; color: #F3F2EE; }
-.ga-game--apples { background: #40303A; color: #F3F2EE; }
-.ga-game-title { margin: 0; font: 500 clamp(34px, 3.6vw, 68px)/0.92 var(--ga-ff-heading); letter-spacing: 0; text-transform: uppercase; color: inherit; }
-.ga-game-pitch { margin: clamp(12px, 1.2vw, 20px) 0 0; max-width: 24em; font: 400 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui); color: inherit; }
-.ga-game-status { margin: clamp(20px, 2vw, 34px) 0 0; min-height: 2.9em; max-width: 24em; font: 500 clamp(16px, 1.2vw, 20px)/1.45 var(--ga-ff-ui); color: inherit; }
-.ga-game-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.ga-game-btns { display: flex; gap: 10px; margin-top: 14px; min-height: 46px; }
-.ga-game-btn { appearance: none; border: 0; border-radius: 0; cursor: pointer; padding: 14px 22px; font: 500 15px/1 var(--ga-ff-ui); background: #0A0A0A; color: #FEFFF8; }
-.ga-game--chess .ga-game-btn, .ga-game--apples .ga-game-btn { background: #F3F2EE; color: #0A0A0A; }
-.ga-game-btn:hover, .ga-game-btn:focus-visible { background: var(--ga-accent); color: #0A0A0A; }
-.ga-game-stage { display: flex; justify-content: center; }
-.ga-mark path, .ga-xo-grid path, .ga-xo-strike path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; animation: ga-redraw .5s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
-/* noughts and crosses */
-.ga-xo { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 470px); aspect-ratio: 1; }
-.ga-xo-grid, .ga-xo-strike { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ga-xo-grid path { stroke-width: 5; animation-duration: .7s; }
-.ga-xo-strike path { stroke-width: 9; animation-duration: .45s; }
-.ga-xo-cell { position: relative; appearance: none; border: 0; background: transparent; padding: 14%; cursor: pointer; color: inherit; }
-.ga-xo-cell:disabled { cursor: default; }
-.ga-xo-cell:focus-visible { outline: 3px solid #0D3B01; outline-offset: -8px; }
-.ga-mark { display: block; width: 100%; height: 100%; overflow: visible; }
-.ga-mark path { stroke-width: 9; }
-/* mate in two */
-.ga-chess { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 560px); aspect-ratio: 1; }
-.ga-sq-cell {
-    appearance: none; border: 0; border-radius: 0; padding: 0; margin: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif;
-    font-size: clamp(24px, 3.3vw, 54px); line-height: 1; color: #0A0A0A; cursor: pointer;
-}
-.ga-sq-cell.is-light { background: #F3F2EE; }
-.ga-sq-cell.is-dark { background: #9DC93B; }
-.ga-sq-cell.is-moved { background: #E8E36A; }
-.ga-sq-cell.is-sel, .ga-sq-cell.is-hint { outline: 4px solid #0A0A0A; outline-offset: -4px; }
-.ga-sq-cell.is-hint { outline-color: #40303A; animation: ga-pulse .9s ease-in-out 3; }
-@keyframes ga-pulse { 50% { outline-offset: -8px; } }
-/* bad apples */
-.ga-apples-canvas { display: block; width: 100%; max-width: 660px; aspect-ratio: 4 / 3; background: rgba(243, 242, 238, 0.06); touch-action: pan-y; cursor: crosshair; }
-.ga-apples-canvas.is-running { touch-action: none; cursor: none; }
-@media (max-width: 991px) {
-    .ga-game { grid-template-columns: minmax(0, 1fr); padding: 28px 20px 32px; }
-    .ga-game-status { min-height: 0; }
-    .ga-apples-canvas { aspect-ratio: 4 / 5; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .ga-mark path, .ga-xo-grid path, .ga-xo-strike path, .ga-sq-cell.is-hint { animation: none !important; }
-}
-/* Phones and tablets, second go (Joey, 2 Dec 2026: the stacked accordion "feels so text cluttered"): a row of five
-   colour squares with just the icons, and one panel underneath with the open value's name and line, in its colour.
-   Tap a square to switch. */
-.ga-vals-panel { display: none; }
-@media (max-width: 991px), (hover: none) {
-    .ga-vals { flex-direction: row; height: auto; }
-    .ga-val { flex: 1 1 0; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.08; padding: 0; }
-    .ga-val-icon, .ga-val.is-open .ga-val-icon { position: static; width: 60%; max-width: 72px; }
-    .ga-val-tab, .ga-val-text { display: none; }
-    .ga-vals-panel { display: block; min-height: 172px; padding: 22px 20px 28px; }
-    .ga-vals-panel .ga-val-name { font-size: clamp(24px, 6.4vw, 34px); }
-    .ga-vals-panel .ga-val-copy { margin-top: 10px; max-width: 30em; font-size: 16px; }
-    .ga-vals-panel.is-in > * { animation: ga-panel-in .35s ease both; }
-    .ga-vals-panel.is-in > .ga-val-copy { animation-delay: .06s; }
-}
-@keyframes ga-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 991px), (hover: none) {
-    /* the open square widens like the desktop strips; the row stays short so the panel does the talking */
-    .ga-vals { height: clamp(112px, 30vw, 160px); }
-    .ga-val { aspect-ratio: auto; }
-    .ga-val.is-open .ga-val-icon { width: auto; height: 62%; max-width: none; }
-    .ga-val:not(.is-open) .ga-val-icon { width: 62%; max-width: 46px; }
-}
-/* Play page, second pass: the games are full-width colour bands stacked edge to edge (no boxed panels), like the
-   About strips; the chess board keeps eight equal rows; last-move squares are tints of the board colours */
-.ga-game { display: block; padding: clamp(48px, 6vw, 110px) 0; }
-.ga-game + .ga-game { margin-top: 0; }
-.ga-game-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 80px); align-items: center; }
-.ga-chess { grid-template-rows: repeat(8, minmax(0, 1fr)); }
-.ga-sq-cell { min-width: 0; min-height: 0; overflow: hidden; }
-.ga-sq-cell.is-light.is-moved { background: #DFE3BE; }
-.ga-sq-cell.is-dark.is-moved { background: #BBD978; }
-@media (max-width: 991px) {
-    .ga-game { padding: 40px 0 44px; }
-    .ga-game-in { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-}
 /* footer on phones: two columns now there are five groups (Say hello still runs full width underneath) */
 @media (max-width: 767px) { .ga-foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* no orphans anywhere (Joey, 2 Dec 2026: "orphan is ick"): headings balance their lines, copy avoids a lone last word */
 h1, h2, h3, h4 { text-wrap: balance; }
-p, li, figcaption, .ga-game-status { text-wrap: pretty; }
-@media (max-width: 991px) { .ga-sq-cell { font-size: clamp(26px, 8.6vw, 54px); } }
+p, li, figcaption { text-wrap: pretty; }
+
+/*----------------------------------------*/
+/*  Headings in Archivo (Joey, 2 Dec 2026: Coolvetica can't go on the web without a paid licence, "pick the closest
+    websafe version please"). Twenty free (open licence) grotesks were scored against Coolvetica letter by letter in
+    caps (overlap of the rendered letters at the same cap height); Archivo at weight 700, width 90% came out closest
+    (0.888, then Geist 0.877, Inter 0.865), and it is the family the Good Apples brand guide already uses (Archivo
+    Narrow). It is the self-hosted variable file the site already loads, so nothing new ships. Coolvetica sets
+    tighter, so the letters close up by 0.033em (the average gap difference, measured on the site's own headings).
+    Logo unchanged (SVG). Workings: Claude tools/type-spec.md. */
+/*----------------------------------------*/
+:root { --ga-ff-heading: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.ga-case-head .ga-case-title,
+.ga-foot-big,
+.ga-service-name,
+.ga-menu-list a,
+.ga-svcA-word,
+.ga-stage .ga-sq,
+.ga-goods-title,
+.ga-val-name,
+.ga-val-tab {
+    font-family: var(--ga-ff-heading) !important;
+    font-weight: 700 !important;
+    font-stretch: 90% !important;
+    letter-spacing: -0.033em !important;
+}
+
+
+/*----------------------------------------*/
+/*  Take five: Good Apples 2000 (Joey, 2 Dec 2026: "retro windows inspired... lean into y2k", then "contemporary
+    modern retro... retro done tastefully and aligns with a modern site", "pull only the best of the best references").
+    Researched in Chrome: PostHog's desktop site, Poolsuite, ryOS, Playdate, Nothing (board: Assets/Site previews/
+    Take five references (2 Dec).png; measurements: Claude tools/play-spec.md). What it takes from them: Poolsuite's
+    cream windows with a 1px ink outline and 6px corners and 1px / 4px inner panels; pixel type for UI labels only
+    (Pixelify Sans, open licence) with Archivo for the big moments; pixel icons; a fine dither; brand green as the one
+    accent; a taskbar with a Start menu and a clock dated 2000. No bevels, no drop shadows. assets/js/play.js. */
+/*----------------------------------------*/
+@font-face { font-family: "Pixelify Sans"; src: url("../fonts/pixelify-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "GA Chess"; src: url("../fonts/chess-pieces.woff2") format("woff2"); unicode-range: U+2654-265F; font-display: block; }
+.ga-os-area { padding: 0 0 clamp(60px, 7vw, 130px); }
+.ga-os {
+    --ink: #0A0A0A; --cream: #FEFFF8; --pulp: #F3F2EE; --green: #9DC93B; --core: #0D3B01; --plum: #40303A;
+    --px: "Pixelify Sans", "Archivo", sans-serif;
+    position: relative;
+    height: clamp(660px, calc(100vh - 150px), 880px);
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 8px;
+    background: repeating-conic-gradient(#40303A 0 25%, #47363F 0 50%) 0 0 / 4px 4px;
+    font: 400 14px/1.4 var(--ga-ff-ui);
+    color: var(--ink);
+    -webkit-user-select: none;
+    user-select: none;
+    isolation: isolate;
+}
+.ga-os img { image-rendering: pixelated; }
+.ga-os button { font: inherit; color: inherit; }
+.ga-os-nojs { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cream); font: 400 18px/1 var(--px); }
+.ga-os-wall { position: absolute; inset: 0 0 41px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; pointer-events: none; }
+.ga-os-wall-logo { width: min(34%, 420px); aspect-ratio: 2412 / 1517; background: #5A4653; -webkit-mask: url("../img/ga-logo.svg") center / contain no-repeat; mask: url("../img/ga-logo.svg") center / contain no-repeat; }
+.ga-os-wall-sub { font: 500 clamp(18px, 1.7vw, 28px)/1 var(--px); color: #5A4653; }
+/* desktop icons: click once to open (Windows 98's "web style"), the name underlines on hover */
+.ga-os-icons { position: absolute; left: 12px; top: 12px; z-index: 1; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ga-os-icon { appearance: none; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 0; background: none; color: var(--cream); text-decoration: none; cursor: pointer; }
+.ga-os-icon img { display: block; width: 32px; height: 32px; }
+.ga-os-icon span { padding: 1px 5px 2px; border-radius: 2px; font: 400 14px/1.2 var(--px); text-align: center; }
+.ga-os-icon:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ga-os-icon:focus-visible { outline: none; }
+.ga-os-icon:focus-visible span { background: var(--green); color: var(--ink); text-decoration: none; }
+/* windows */
+.ga-os-wins { position: absolute; inset: 0 0 41px; z-index: 2; pointer-events: none; }
+.ga-os-win { position: absolute; display: flex; flex-direction: column; max-width: calc(100% - 16px); background: var(--cream); border: 1px solid var(--ink); border-radius: 6px; pointer-events: auto; }
+.ga-os-win[hidden] { display: none; }
+.ga-os-bar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 5px 0 10px; border-bottom: 1px solid var(--ink); border-radius: 5px 5px 0 0; background: var(--pulp); touch-action: none; cursor: default; }
+.ga-os-win.is-active .ga-os-bar, .ga-os-msg .ga-os-bar { background: var(--green); }
+.ga-os-bar img { width: 16px; height: 16px; flex: none; }
+.ga-os-bar-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 15px/1 var(--px); }
+.ga-os-win:not(.is-active) .ga-os-bar-title { color: rgba(10, 10, 10, 0.5); }
+.ga-os-ctrl { appearance: none; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 1px solid var(--ink); border-radius: 4px; background: var(--cream); cursor: pointer; }
+.ga-os-ctrl svg { display: block; fill: currentColor; }
+.ga-os-ctrl:hover, .ga-os-ctrl:focus-visible { background: var(--ink); color: var(--cream); outline: none; }
+.ga-os-menu { display: flex; gap: 2px; padding: 3px 4px; border-bottom: 1px solid var(--ink); }
+.ga-os-menu > div { position: relative; }
+.ga-os-menu-btn { appearance: none; padding: 3px 8px 4px; border: 0; border-radius: 3px; background: none; font: 400 14px/1.2 var(--px) !important; cursor: pointer; }
+.ga-os-menu-btn:hover, .ga-os-menu-btn:focus-visible, .ga-os-menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--cream) !important; outline: none; }
+.ga-os-drop { position: absolute; left: 0; top: calc(100% + 5px); z-index: 5; display: flex; flex-direction: column; min-width: 190px; padding: 4px; background: var(--cream); border: 1px solid var(--ink); border-radius: 4px; }
+.ga-os-drop[hidden] { display: none; }
+.ga-os-drop button { appearance: none; display: flex; justify-content: space-between; gap: 20px; padding: 6px 10px; border: 0; border-radius: 3px; background: none; text-align: left; font: 400 14px/1.2 var(--px) !important; cursor: pointer; }
+.ga-os-drop button:hover, .ga-os-drop button:focus-visible { background: var(--green); outline: none; }
+.ga-os-drop kbd { font: inherit; color: rgba(10, 10, 10, 0.45); }
+.ga-os-drop hr, .ga-os-sm-list hr { margin: 4px 6px; border: 0; border-top: 1px solid rgba(10, 10, 10, 0.18); }
+.ga-os-body { padding: 12px; }
+.ga-os-status { display: flex; border-top: 1px solid var(--ink); font: 400 13px/1 var(--px); }
+.ga-os-status span { padding: 7px 10px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ga-os-status span:first-child { flex: 1; }
+.ga-os-status span + span { border-left: 1px solid var(--ink); }
+.ga-os-btn { appearance: none; height: 32px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 4px; background: var(--cream); font: 500 15px/1 var(--px) !important; cursor: pointer; }
+.ga-os-btn:hover { background: var(--pulp); }
+.ga-os-btn.is-primary { background: var(--green); }
+.ga-os-btn.is-primary:hover { background: #B2D663; }
+.ga-os-btn:active { background: var(--ink); color: var(--cream) !important; }
+.ga-os-btn:disabled { opacity: 0.4; cursor: default; }
+.ga-os-btn:focus-visible, .ga-os-start:focus-visible, .ga-os-taskbtn:focus-visible, .ga-xo-face:focus-visible { outline: 2px solid var(--core); outline-offset: 2px; }
+/* taskbar and Start menu */
+.ga-os-taskbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 6px; height: 41px; padding: 0 5px; background: var(--cream); border-top: 1px solid var(--ink); }
+.ga-os-start { appearance: none; display: flex; align-items: center; gap: 7px; height: 31px; padding: 0 12px 0 9px; border: 1px solid var(--ink); border-radius: 4px; background: var(--green); font: 600 15px/1 var(--px) !important; cursor: pointer; }
+.ga-os-start b { font-weight: 600; }
+.ga-os-start[aria-expanded="true"] { background: var(--ink); color: var(--cream) !important; }
+.ga-os-tasks { display: flex; flex: 1; gap: 6px; min-width: 0; }
+.ga-os-taskbtn { appearance: none; display: flex; flex: 0 1 190px; align-items: center; gap: 7px; min-width: 0; height: 31px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 4px; background: var(--cream); font: 400 14px/1 var(--px) !important; cursor: pointer; }
+.ga-os-taskbtn span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ga-os-taskbtn.is-active { background: var(--ink); color: var(--cream) !important; }
+.ga-os-tray { display: flex; align-items: center; height: 31px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 4px; white-space: nowrap; font: 400 14px/1 var(--px); }
+.ga-os-startmenu { position: absolute; left: 5px; bottom: 46px; z-index: 6; display: flex; width: 300px; overflow: hidden; background: var(--cream); border: 1px solid var(--ink); border-radius: 6px; }
+.ga-os-startmenu[hidden] { display: none; }
+.ga-os-banner { display: flex; align-items: center; flex: 0 0 40px; padding: 14px 0; background: var(--core); color: var(--cream); writing-mode: vertical-rl; transform: rotate(180deg); font: 700 22px/40px var(--ga-ff-heading); font-stretch: 90%; letter-spacing: -0.03em; text-transform: uppercase; }
+.ga-os-banner em { font-style: normal; color: var(--green); }
+.ga-os-sm-list { display: flex; flex: 1; flex-direction: column; padding: 6px; }
+.ga-os-sm-item { appearance: none; display: flex; align-items: center; gap: 12px; padding: 6px 10px; border: 0; border-radius: 4px; background: none; color: var(--ink); text-align: left; text-decoration: none; font: 400 15px/1.2 var(--ga-ff-ui) !important; cursor: pointer; }
+.ga-os-sm-item img { width: 32px; height: 32px; flex: none; }
+.ga-os-sm-item:hover, .ga-os-sm-item:focus-visible { background: var(--green); outline: none; }
+/* message box */
+.ga-os-modal { position: absolute; inset: 0 0 41px; z-index: 8; display: grid; place-items: center; }
+.ga-os-msg { width: min(350px, calc(100% - 24px)); background: var(--cream); border: 1px solid var(--ink); border-radius: 6px; }
+.ga-os-msg-body { display: flex; align-items: flex-start; gap: 14px; padding: 16px 16px 14px; }
+.ga-os-msg-body img { width: 32px; height: 32px; flex: none; }
+.ga-os-msg-body p { margin: 5px 0 0; font: 400 15px/1.45 var(--ga-ff-ui); text-wrap: pretty; }
+.ga-os-msg-btns { display: flex; justify-content: flex-end; gap: 8px; padding: 0 16px 16px; }
+/* noughts and crosses: Minesweeper's head (two counters and the face between), in our colours */
+.ga-xo { width: 254px; }
+.ga-xo-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 8px 10px; background: var(--pulp); border: 1px solid var(--ink); border-radius: 4px; }
+.ga-xo-score { display: flex; align-items: center; gap: 8px; font: 400 13px/1 var(--px); }
+.ga-xo-score:last-child { justify-content: flex-end; }
+.ga-led { display: inline-block; padding: 5px 6px; background: var(--ink); border-radius: 3px; line-height: 0; }
+.ga-led svg { display: block; }
+.ga-xo-face { appearance: none; display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border: 1px solid var(--ink); border-radius: 4px; background: var(--cream); cursor: pointer; }
+.ga-xo-face img { width: 48px; height: 48px; }
+.ga-xo-face:active { background: var(--pulp); }
+.ga-xo-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; overflow: hidden; border: 1px solid var(--ink); border-radius: 4px; }
+.ga-xo-cell { appearance: none; position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--cream); cursor: pointer; }
+.ga-xo-cell:nth-child(3n) { border-right: 0; }
+.ga-xo-cell:nth-child(n+7) { border-bottom: 0; }
+.ga-xo-cell img { width: 48px; height: 48px; }
+.ga-xo-cell .ghost { opacity: 0; }
+.ga-xo-grid.is-turn .ga-xo-cell:not(:disabled):hover { background: var(--pulp); }
+.ga-xo-grid.is-turn .ga-xo-cell:not(:disabled):hover .ghost { opacity: 0.2; }
+.ga-xo-cell:disabled { cursor: default; }
+.ga-xo-cell.is-win { background: var(--green); }
+.ga-xo-cell.is-dim img { opacity: 0.28; }
+.ga-xo-cell:focus-visible { outline: 2px solid var(--core); outline-offset: -5px; }
+/* mate in two */
+.ga-ch { display: grid; grid-template-columns: 14px auto; grid-template-rows: auto 18px; column-gap: 5px; }
+.ga-ch-ranks, .ga-ch-files { display: grid; font: 400 12px/1 var(--px); color: rgba(10, 10, 10, 0.55); text-align: center; }
+.ga-ch-ranks { grid-template-rows: repeat(8, 1fr); align-items: center; }
+.ga-ch-files { grid-column: 2; grid-template-columns: repeat(8, 1fr); align-items: end; }
+.ga-ch-board { position: relative; width: min(304px, calc(100vw - 86px)); aspect-ratio: 1; overflow: hidden; border: 1px solid var(--ink); border-radius: 4px; container-type: inline-size; }
+.ga-ch-sq-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }
+.ga-ch-sq { appearance: none; position: relative; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; cursor: pointer; }
+.ga-ch-sq.is-light { background: var(--cream); }
+.ga-ch-sq.is-dark { background: #BFD98A; }
+.ga-ch-sq.is-own { touch-action: none; }
+.ga-ch-sq.is-last::before, .ga-ch-sq.is-sel::before, .ga-ch-sq.is-mate::before { content: ""; position: absolute; inset: 0; }
+.ga-ch-sq.is-last::before { background: rgba(157, 201, 59, 0.6); }
+.ga-ch-sq.is-sel::before { background: rgba(10, 10, 10, 0.12); }
+.ga-ch-sq.is-sel { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 1; }
+.ga-ch-sq.is-mate::before { background: rgba(64, 48, 58, 0.55); }
+.ga-ch-sq.is-target::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: rgba(10, 10, 10, 0.42); }
+.ga-ch-sq.is-target.has-piece::after { left: 3px; top: 3px; right: 3px; bottom: 3px; width: auto; height: auto; margin: 0; background: none; outline: 2px dotted rgba(10, 10, 10, 0.6); }
+.ga-ch-sq.is-hint { outline: 2px dashed var(--core); outline-offset: -3px; z-index: 1; }
+.ga-ch-sq:focus-visible { outline: 2px solid var(--core); outline-offset: -2px; z-index: 2; }
+.ga-ch-pieces { position: absolute; inset: 0; pointer-events: none; }
+.ga-pc { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 12.5%; height: 12.5%; font-family: "GA Chess", "Apple Symbols", "Segoe UI Symbol", serif; font-size: 10.4cqw; line-height: 1; font-variant-emoji: text; transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.22s ease; }
+.ga-pc > span { grid-area: 1 / 1; }
+.ga-pc--w .ga-pc-fill { color: var(--cream); }
+.ga-pc--w .ga-pc-line, .ga-pc--b .ga-pc-fill { color: var(--ink); }
+.ga-pc.is-drag { z-index: 3; transition: none; }
+.ga-pc.is-gone { opacity: 0; }
+.ga-ch-btns { display: flex; gap: 8px; margin-top: 12px; }
+/* bad apples */
+.ga-ap { position: relative; width: min(384px, calc(100vw - 60px)); }
+.ga-ap canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--pulp); border: 1px solid var(--ink); border-radius: 4px; image-rendering: pixelated; touch-action: pan-y; }
+.ga-ap canvas.is-running { touch-action: none; cursor: none; }
+.ga-ap-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.ga-ap-start[hidden] { display: none; }
+.ga-os-clock .d { margin-right: 8px; }
+@media (max-width: 767px) {
+    .ga-os { height: auto; min-height: 740px; border-radius: 6px; }
+    .ga-os-icons { position: relative; left: auto; top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0; padding: 8px 4px 0; }
+    .ga-os-icon { width: 68px; padding: 6px 2px; }
+    .ga-os-icon span { font-size: 13px; }
+    .ga-os-wall, .ga-os-wins { inset: 96px 0 41px; }
+    .ga-os-wall-logo { width: 60%; }
+    .ga-os-win { left: 6px !important; right: 6px; top: 6px !important; width: auto !important; max-width: none; }
+    .ga-os-body { display: flex; flex-direction: column; align-items: center; }
+    .ga-os-startmenu { width: calc(100% - 10px); }
+    .ga-os-clock .d { display: none; }
+    .ga-os-taskbtn { flex-basis: 44px; justify-content: center; }
+    .ga-os-taskbtn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ga-pc { transition: none; }
+}
+/* desktop icon names stay cream (the button reset above would make them inherit ink) */
+.ga-os .ga-os-icon { color: var(--cream); }
+/* a short laptop window still gets the whole desktop on screen, taskbar included */
+.ga-os { height: clamp(560px, calc(100vh - 120px), 880px); }
+@media (max-width: 767px) { .ga-os { height: auto; } }
