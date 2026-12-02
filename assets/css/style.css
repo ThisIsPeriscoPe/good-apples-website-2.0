@@ -3095,3 +3095,19 @@ body.ga-thumb-on #ball {
 .ga-values .ga-svcA-row { align-items: start; }
 .ga-values .ga-svcA-num { padding-top: 0.5em; }
 .ga-values .ga-svcA-copy { margin: 0.35em 0 0; }
+
+/* Home work heading (Joey, 2 Dec 2026: "not sure on the small text and the padding space... would some kind of
+   larger heading throw visual balance and flow out?"): "Some of the good ones" as a big left-aligned Coolvetica
+   heading at the case-title size, the "20 projects" count dropped, and the gap above it roughly halved
+   (~330px to ~140px at 1891 wide). */
+.ga-goods-title {
+    font: 500 clamp(40px, 6vw, 116px)/0.9 var(--ga-ff-heading) !important;
+    text-transform: uppercase !important;
+    color: #0A0A0A;
+}
+.ga-goods-head { margin-bottom: clamp(20px, 2.4vw, 44px); }
+.ga-intro-area:not(.ga-studio-hero-area) { padding-bottom: clamp(20px, 2.5vw, 48px); }
+.ga-intro-area:not(.ga-studio-hero-area) .ga-intro.ga-stage { padding-bottom: clamp(40px, 4.4vw, 84px); }
+@media (max-width: 767px) {
+    .ga-goods-title { font-size: 11vw !important; }
+}

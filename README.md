@@ -99,6 +99,9 @@ Read this first when picking the project up, from either Claude account.
 - Clicking Work (or any link to a section on the same page) glides there with easing instead of jumping:
   main.js section 20. Desktop uses ScrollSmoother's own `scrollTo`; a hand-made tween fought the smoother
   and snapped back, so don't go back to that. Elsewhere an eased 1.4s scroll; instant with reduced motion.
+- Home work heading (Joey: "not sure on the small text and the padding space"): "Some of the good ones" is now a big
+  left-aligned Coolvetica heading at the case-title size, the "20 projects" count is gone, and the gap above it is ~140px
+  (was ~330px at 1891 wide).
 - Footer apples: on phones a tilted apple resting on the right wall poked out and let the page pan
   sideways. The apple layer now clips sideways only (`.ga-apples { overflow-x: clip }`).
 - Home services photos: Joey asked for a bank to pick from. Sheet sent 2 Dec:
