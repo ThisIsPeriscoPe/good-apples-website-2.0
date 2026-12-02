@@ -1477,4 +1477,29 @@
     })();
 
 
+    /*----------------------------------------*/
+    /*  21. About: the values tiles draw their icons in
+    /*----------------------------------------*/
+    // The icons wait undrawn until the row is a third on screen, then each stroke draws in (CSS transitions,
+    // staggered per tile and per stroke). A tap replays a tile's icon on phones; on a desktop hover does it.
+    (function valueTiles() {
+        const list = document.querySelector(".ga-vals");
+        if (!list) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+        list.classList.add("is-waiting");
+        const io = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            list.classList.remove("is-waiting");
+            io.disconnect();
+        }, { threshold: 0.35 });
+        io.observe(list);
+        list.querySelectorAll(".ga-val").forEach(function (li) {
+            li.addEventListener("click", function () {
+                li.classList.remove("is-play");
+                void li.offsetWidth;
+                li.classList.add("is-play");
+            });
+        });
+    })();
+
 })();

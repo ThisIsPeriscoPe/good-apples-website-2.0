@@ -3111,3 +3111,107 @@ body.ga-thumb-on #ball {
 @media (max-width: 767px) {
     .ga-goods-title { font-size: 11vw !important; }
 }
+
+/*----------------------------------------*/
+/*  About: what we work by, as five tiles (Joey, 2 Dec 2026: "something way more interesting for the skilled
+    operators etc... more compact and interactive / visually interesting. Icons, animations"). The tiles sit
+    edge to edge like the colour swatches in the Good Apples brand guide (Pulp White #F3F2EE, Skin Green
+    #9DC93B, Core Green #0D3B01, Accent Plum #40303A), each with an icon in the guide's hand-drawn marker
+    style (Claude tools/value_icons.py). The icons draw themselves in when the row comes into view; on a
+    desktop the tile under the mouse widens, shows its line and replays its icon (the eye blinks, the
+    battery charges, the sun comes up, the apple hops). Phones swipe through them. main.js section 21. */
+/*----------------------------------------*/
+.ga-vals-area { background: #0A0A0A; padding: clamp(56px, 6vw, 120px) 0; }
+.ga-vals { list-style: none; margin: 0; padding: 0; display: flex; height: clamp(380px, 29vw, 540px); }
+.ga-val {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(18px, 1.7vw, 32px);
+    overflow: hidden;
+    outline: none;
+    transition: flex-grow .65s cubic-bezier(.2, .7, .2, 1);
+}
+.ga-val--skin { background: #9DC93B; color: #0D3B01; }
+.ga-val--pulp { background: #F3F2EE; color: #0D3B01; }
+.ga-val--core { background: #0D3B01; color: #F3F2EE; }
+.ga-val--plum { background: #40303A; color: #F3F2EE; }
+.ga-val:nth-child(1) { --t: 0s; }
+.ga-val:nth-child(2) { --t: .12s; }
+.ga-val:nth-child(3) { --t: .24s; }
+.ga-val:nth-child(4) { --t: .36s; }
+.ga-val:nth-child(5) { --t: .48s; }
+.ga-val-icon { display: block; width: clamp(84px, 7.6vw, 144px); height: auto; overflow: visible; }
+.ga-val-icon path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.1s cubic-bezier(.65, 0, .35, 1) calc(var(--t, 0s) + var(--d, 0s));
+}
+.ga-vals.is-waiting .ga-val-icon path { stroke-dashoffset: 1; transition: none; }
+.ga-val-icon g { transform-box: fill-box; transform-origin: 50% 50%; }
+.ga-val-name {
+    margin: 0;
+    font-family: var(--ga-ff-heading);
+    font-weight: 500;
+    font-size: clamp(22px, 1.9vw, 38px);
+    line-height: 0.92;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: inherit;
+}
+.ga-val-copy {
+    margin: clamp(10px, 1vw, 16px) 0 0;
+    max-width: 24em;
+    font: 400 clamp(14px, 1vw, 17px)/1.45 var(--ga-ff-ui);
+    color: inherit;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .35s ease, transform .35s ease;
+}
+/* desktop with a mouse: the tile under the mouse widens and shows its line */
+@media (hover: hover) and (pointer: fine) and (min-width: 992px) {
+    .ga-val:hover, .ga-val:focus-visible { flex-grow: 1.8; }
+    .ga-val:hover .ga-val-copy, .ga-val:focus-visible .ga-val-copy { opacity: .9; transform: none; transition-delay: .25s; }
+    .ga-val:hover .ga-val-icon path, .ga-val:focus-visible .ga-val-icon path { animation: ga-redraw .9s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
+    .ga-val-operators:hover .gi-pencil { animation: ga-write .9s ease-in-out .1s; }
+    .ga-val-honesty:hover .gi-eye { animation: ga-blink .32s ease-in-out .95s 2; }
+    .ga-val-active:hover .gi-sun { animation: ga-rise 1s cubic-bezier(.2, .7, .2, 1) .2s both; }
+    .ga-val-humans:hover .gi-apple { animation: ga-hop .8s cubic-bezier(.3, .7, .3, 1) .9s; }
+}
+.ga-val.is-play .ga-val-icon path { animation: ga-redraw .9s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
+@keyframes ga-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ga-write { 0%, 100% { transform: none; } 30% { transform: translate(5px, -3px) rotate(-7deg); } 65% { transform: translate(-3px, 2px) rotate(4deg); } }
+@keyframes ga-blink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.08); } }
+@keyframes ga-rise { from { transform: translateY(30px); } to { transform: none; } }
+@keyframes ga-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-14px) rotate(-6deg); } 55% { transform: translateY(0) scale(1.04, .96); } 75% { transform: translateY(-5px) rotate(3deg); } }
+/* phones and tablets: a row you swipe through, each tile with its line showing */
+@media (max-width: 991px), (hover: none) {
+    .ga-vals { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -15px; padding: 0 15px; }
+    .ga-vals::-webkit-scrollbar { display: none; }
+    .ga-val { flex: 0 0 min(76vw, 380px); min-height: clamp(400px, 110vw, 460px); scroll-snap-align: start; scroll-margin-left: 15px; }
+    .ga-val-copy { opacity: .9; transform: none; }
+    .ga-val-name { font-size: clamp(26px, 7.2vw, 34px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ga-val, .ga-val-icon path, .ga-val-copy { transition: none; }
+    .ga-val-icon path, .ga-val-icon g { animation: none !important; }
+}
+/* the line under each name opens out (rows 0fr to 1fr), so at rest the name sits at the foot of the tile */
+.ga-val-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2, .7, .2, 1); }
+.ga-val-more > div { min-height: 0; overflow: hidden; }
+@media (hover: hover) and (pointer: fine) and (min-width: 992px) {
+    .ga-val:hover .ga-val-more, .ga-val:focus-visible .ga-val-more { grid-template-rows: 1fr; }
+}
+@media (max-width: 991px), (hover: none) {
+    .ga-val-more { grid-template-rows: 1fr; }
+    .ga-val { min-height: clamp(320px, 88vw, 380px); }
+    .ga-val-icon { width: clamp(88px, 24vw, 120px); }
+}
