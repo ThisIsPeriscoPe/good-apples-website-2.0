@@ -3044,3 +3044,9 @@ body.ga-thumb-on #ball {
    steps run into one line under it with their names in black. */
 .ga-close-area { padding-top: 0; padding-bottom: clamp(40px, 5vw, 90px); }
 .ga-close-body strong { font-weight: 500; color: #0A0A0A; }
+
+/* Home intro: less air under the ticker (Joey, 2 Dec 2026: "too much top padding"; it was ~320px at 1891 wide,
+   now ~150). The About and Contact tops have their own rule (.ga-studio-hero-area). */
+.ga-intro-area:not(.ga-studio-hero-area) { padding-top: clamp(20px, 2.5vw, 48px); }
+.ga-intro-area:not(.ga-studio-hero-area) .ga-intro.ga-stage { padding-top: clamp(48px, 5.5vw, 104px); }
+.ga-intro-area:not(.ga-studio-hero-area) .ga-intro .ga-float-b { top: 0; }

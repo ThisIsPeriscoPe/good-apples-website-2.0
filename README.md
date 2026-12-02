@@ -76,6 +76,8 @@ Read this first when picking the project up, from either Claude account.
 - Tried and dropped the same evening: "How we work" as a pinned sideways sequence (statement, then 01 / 02 / 03
   panels with giant pale numbers). Joey: "cooked". In his 1891px-wide Chrome it held the page for about two
   screens of scrolling and the panels looked empty. Don't bring back sideways scroll-jacking.
+- Home intro: less air under the green ticker (Joey: "too much top padding"). It was ~320px at his 1891px
+  window, now ~150px (`.ga-intro-area:not(.ga-studio-hero-area)`, end of style.css).
 - Nav boxes (Work / Studio / Contact, the current page in black) are on every page now: studio, contact
   and the 20 case pages, not just home.
 - Clicking Work (or any link to a section on the same page) glides there with easing instead of jumping:
