@@ -819,7 +819,7 @@
             ctx.drawImage(sprite.basket, Math.round(bx - BW / 2), BY + (bump > 0 ? 2 : 0));
             if (count > 0) {
                 ctx.fillStyle = "#0A0A0A";
-                ctx.font = "600 72px 'Pixelify Sans', sans-serif";
+                ctx.font = "bold 64px Tahoma, Verdana, sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText(String(count), W / 2, H / 2 - 12);
@@ -898,7 +898,6 @@
         document.addEventListener("visibilitychange", onVis);
         let loaded = 0;
         [sprite.good, sprite.bad, sprite.basket].forEach(function (s) { s.onload = function () { if (++loaded === 3) draw(performance.now()); }; });
-        if (document.fonts && document.fonts.load) document.fonts.load("600 72px 'Pixelify Sans'");
         return {
             menus: {
                 Game: [["New game", start], null, ["Close", api.close]],

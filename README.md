@@ -71,6 +71,17 @@ Read this first when picking the project up, from either Claude account.
   (`assets/img/play/`). Phones: icons in a row, one window at a time, full width. Code: `assets/js/play.js`; CSS block
   "Take five: Good Apples 2000" at the end of style.css. Linked from the "Take five" footer column on every page
   (play.html#xo / #chess / #apples open that window).
+- Second pass the same night (Joey: "something about it still looks clauded, how do we dial that back"): the tell was
+  sameness (one rounded outline on every control, pastel green on every state, a soft free pixel font, an empty
+  wallpaper). Now: square corners; Windows 2000 title bars as a Core Green to Skin Green gradient with bold cream
+  Tahoma (inactive ones grey); Tahoma drawn without smoothing for all UI type (the pixel font is gone); one-pixel
+  bevels on buttons, raised squares on the noughts and crosses board until played, sunken status fields; the default
+  button marked by a heavier border; the active taskbar button pressed with the checker fill; desktop icon names on
+  plum chips; and the footer's green apple, ordered-dithered into four brand tones, centred as the wallpaper
+  (`assets/img/play/wall-apple.png`, made by play_pixels.py). Headland photos were tried as the wallpaper first; dithered,
+  their skies went green and they read as posters.
+- Joey asked whether it should also live on Contact or About. Claude's view: About, not Contact (Contact has one job);
+  keep the games on their own page and add a doorway at the end of About. Waiting on Joey's yes.
   1. Noughts and crosses: Minesweeper's head (two green 7-segment counters, You and Us) with the brand's smiling
      apple as the face button: "o" while you press, sunglasses when we win, straight on a draw, click it for a new
      game. The bot plays perfect minimax, alternates who starts, and keeps score in the browser. Proven: every human

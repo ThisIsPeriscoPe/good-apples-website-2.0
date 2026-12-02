@@ -3279,15 +3279,14 @@ p, li, figcaption { text-wrap: pretty; }
     Researched in Chrome: PostHog's desktop site, Poolsuite, ryOS, Playdate, Nothing (board: Assets/Site previews/
     Take five references (2 Dec).png; measurements: Claude tools/play-spec.md). What it takes from them: Poolsuite's
     cream windows with a 1px ink outline and 6px corners and 1px / 4px inner panels; pixel type for UI labels only
-    (Pixelify Sans, open licence) with Archivo for the big moments; pixel icons; a fine dither; brand green as the one
+    (Tahoma since the second pass below) with Archivo for the big moments; pixel icons; a fine dither; brand green as the one
     accent; a taskbar with a Start menu and a clock dated 2000. No bevels, no drop shadows. assets/js/play.js. */
 /*----------------------------------------*/
-@font-face { font-family: "Pixelify Sans"; src: url("../fonts/pixelify-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "GA Chess"; src: url("../fonts/chess-pieces.woff2") format("woff2"); unicode-range: U+2654-265F; font-display: block; }
 .ga-os-area { padding: 0 0 clamp(60px, 7vw, 130px); }
 .ga-os {
     --ink: #0A0A0A; --cream: #FEFFF8; --pulp: #F3F2EE; --green: #9DC93B; --core: #0D3B01; --plum: #40303A;
-    --px: "Pixelify Sans", "Archivo", sans-serif;
+    --px: Tahoma, Verdana, "Segoe UI", sans-serif;
     position: relative;
     height: clamp(660px, calc(100vh - 150px), 880px);
     overflow: hidden;
@@ -3452,3 +3451,83 @@ p, li, figcaption { text-wrap: pretty; }
 /* a short laptop window still gets the whole desktop on screen, taskbar included */
 .ga-os { height: clamp(560px, calc(100vh - 120px), 880px); }
 @media (max-width: 767px) { .ga-os { height: auto; } }
+
+/*----------------------------------------*/
+/*  Good Apples 2000, second pass (Joey, 2 Dec 2026: "something about it still looks clauded, how do we dial that
+    back"). The tell was sameness: one rounded 1px outline on every control, pastel green on every state, a soft free
+    pixel font, an empty wallpaper. Now closer to the real thing, in our colours: square corners; Windows 2000 title
+    bars as a Core Green to Skin Green gradient with bold cream type (inactive ones grey); Tahoma, the Windows 2000
+    interface face, drawn without smoothing, instead of the pixel font; one-pixel bevels on buttons, raised squares
+    on the board, sunken status fields; the default button marked by a heavier border rather than a fill; the active
+    taskbar button pressed with the checker fill; and the brand's green apple, ordered-dithered into four tones, as a
+    centred wallpaper (Windows' old "Center" setting) on the fine plum dither. */
+/*----------------------------------------*/
+.ga-os {
+    --px: Tahoma, Verdana, "Segoe UI", sans-serif;
+    --face: #ECEAE4; --hi: #FFFFFF; --lo: #A9A49B;
+    border-radius: 0;
+    -webkit-font-smoothing: none;
+    background:
+        url("../img/play/wall-apple.png") center calc(50% - 18px) / 416px auto no-repeat,
+        repeating-conic-gradient(#40303A 0 25%, #47363F 0 50%) 0 0 / 4px 4px;
+    image-rendering: pixelated;
+}
+.ga-os-wins, .ga-os-modal { inset: 0 0 35px; }
+.ga-os-icon span { padding: 1px 3px; border-radius: 0; background: #40303A; font: 400 12px/1.3 var(--px); }
+.ga-os-icon:focus-visible span { background: var(--core); color: #F3F2EE; outline: 1px dotted #F3F2EE; }
+/* windows */
+.ga-os-win, .ga-os-msg { border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--hi); }
+.ga-os-bar { height: 26px; gap: 6px; padding: 0 3px 0 6px; border-radius: 0; background: linear-gradient(90deg, #8D867F, #CFCAC1); }
+.ga-os-win.is-active .ga-os-bar, .ga-os-msg .ga-os-bar { background: linear-gradient(90deg, #0D3B01, #9DC93B); }
+.ga-os-bar-title, .ga-os-win:not(.is-active) .ga-os-bar-title { font: 700 12px/1 var(--px); color: #F3F2EE; }
+.ga-os-ctrl { width: 18px; height: 16px; border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--lo); }
+.ga-os-ctrl:hover, .ga-os-ctrl:focus-visible { background: var(--face); color: var(--ink); }
+.ga-os-ctrl:active { box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-os-ctrl:focus-visible { outline: 1px dotted var(--ink); outline-offset: -4px; }
+.ga-os-menu { padding: 2px 3px; }
+.ga-os-menu-btn { padding: 3px 7px; border-radius: 0; font: 400 12px/1.2 var(--px) !important; }
+.ga-os-menu-btn:hover, .ga-os-menu-btn:focus-visible, .ga-os-menu-btn[aria-expanded="true"] { background: var(--core); color: #F3F2EE !important; }
+.ga-os-drop { padding: 3px; border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--hi); }
+.ga-os-drop button { padding: 5px 16px 5px 20px; border-radius: 0; font: 400 12px/1.2 var(--px) !important; }
+.ga-os-drop button:hover, .ga-os-drop button:focus-visible { background: var(--core); color: #F3F2EE; }
+.ga-os-drop kbd { color: inherit; opacity: 0.6; }
+.ga-os-status { gap: 2px; padding: 2px; font: 400 11px/1 var(--px); }
+.ga-os-status span { padding: 4px 6px; box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-os-status span + span { border-left: 0; }
+.ga-os-btn { min-width: 75px; height: 26px; padding: 0 12px; border-radius: 0; background: var(--face); font: 400 12px/1 var(--px) !important; box-shadow: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--lo); }
+.ga-os-btn:hover, .ga-os-btn.is-primary, .ga-os-btn.is-primary:hover { background: var(--face); }
+.ga-os-btn.is-primary { border-width: 2px; }
+.ga-os-btn:active { padding-top: 2px; background: var(--face); color: var(--ink) !important; box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-os-btn:focus-visible { outline: 1px dotted var(--ink); outline-offset: -5px; }
+/* taskbar and Start menu */
+.ga-os-taskbar { height: 34px; gap: 4px; padding: 0 3px; background: var(--face); box-shadow: inset 0 1px 0 var(--hi); }
+.ga-os-start, .ga-os-taskbtn { height: 26px; border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--lo); }
+.ga-os-start { gap: 6px; padding: 0 9px 0 6px; font: 700 12px/1 var(--px) !important; }
+.ga-os-start b { font-weight: 700; }
+.ga-os-start[aria-expanded="true"] { background: var(--face); color: var(--ink) !important; box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-os-taskbtn { flex-basis: 170px; font: 400 12px/1 var(--px) !important; }
+.ga-os-taskbtn.is-active { background: repeating-conic-gradient(#FFFFFF 0 25%, var(--face) 0 50%) 0 0 / 2px 2px; color: var(--ink) !important; font-weight: 700 !important; box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-os-tray { height: 26px; padding: 0 9px; border: 0; border-radius: 0; font: 400 12px/1 var(--px); box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-os-startmenu { bottom: 37px; width: 280px; border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--hi); }
+.ga-os-banner { flex-basis: 34px; background: linear-gradient(0deg, #0D3B01, #9DC93B); font-size: 20px; line-height: 34px; }
+.ga-os-sm-item { gap: 10px; padding: 5px 10px; border-radius: 0; font: 400 12px/1.2 var(--px) !important; }
+.ga-os-sm-item:hover, .ga-os-sm-item:focus-visible { background: var(--core); color: #F3F2EE; }
+.ga-os-msg-body p { font: 400 12px/1.5 var(--px); }
+/* noughts and crosses: a sunken head, raised squares until they're played (Minesweeper's own trick) */
+.ga-xo-head { border: 0; border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-xo-score { font: 400 11px/1 var(--px); }
+.ga-led { border-radius: 0; }
+.ga-xo-face { border-radius: 0; background: var(--face); box-shadow: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--lo); }
+.ga-xo-face:active { background: var(--face); box-shadow: inset 1px 1px 0 var(--lo), inset -1px -1px 0 var(--hi); }
+.ga-xo-grid { border-radius: 0; }
+.ga-xo-cell { background: var(--face); box-shadow: inset 2px 2px 0 var(--hi), inset -2px -2px 0 var(--lo); }
+.ga-xo-cell:disabled { background: #F8F7F3; box-shadow: none; }
+.ga-xo-grid.is-turn .ga-xo-cell:not(:disabled):hover { background: var(--face); }
+.ga-xo-cell.is-win { background: var(--green); }
+.ga-ch-board, .ga-ap canvas { border-radius: 0; }
+.ga-ch-ranks, .ga-ch-files { font: 400 11px/1 var(--px); }
+@media (max-width: 767px) {
+    .ga-os { background-size: 208px auto, 4px 4px; background-position: center 62%, 0 0; }
+    .ga-os-wins { inset: 96px 0 35px; }
+}
+@media (max-width: 767px) { .ga-os-taskbtn { flex-basis: 44px; } }
