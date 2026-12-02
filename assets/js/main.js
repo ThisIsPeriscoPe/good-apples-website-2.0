@@ -1478,28 +1478,45 @@
 
 
     /*----------------------------------------*/
-    /*  21. About: the values tiles draw their icons in
+    /*  21. About: the values strips
     /*----------------------------------------*/
-    // The icons wait undrawn until the row is a third on screen, then each stroke draws in (CSS transitions,
-    // staggered per tile and per stroke). A tap replays a tile's icon on phones; on a desktop hover does it.
-    (function valueTiles() {
+    // One strip is open at a time. On a desktop the strip under the mouse opens (and stays open when the mouse
+    // leaves); a tap or the keyboard opens one anywhere. Opening a strip replays its icon. The icons wait undrawn
+    // until the row is a third on screen, then draw in (CSS transitions, staggered per strip and per stroke).
+    (function valueStrips() {
         const list = document.querySelector(".ga-vals");
         if (!list) return;
+        const items = Array.from(list.querySelectorAll(".ga-val"));
+        const desk = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 992px)");
+        function open(li, replay) {
+            items.forEach(function (x) {
+                const on = x === li;
+                x.classList.toggle("is-open", on);
+                x.setAttribute("aria-expanded", on ? "true" : "false");
+                if (!on) x.classList.remove("is-play");
+            });
+            if (replay && !li.classList.contains("is-play")) {
+                void li.offsetWidth;
+                li.classList.add("is-play");
+            }
+        }
+        open(items[0], false);
+        items.forEach(function (li) {
+            li.addEventListener("mouseenter", function () { if (desk.matches && !li.classList.contains("is-open")) open(li, true); });
+            li.addEventListener("click", function () { if (!li.classList.contains("is-open")) open(li, true); });
+            li.addEventListener("focus", function () { if (!li.classList.contains("is-open")) open(li, true); });
+            li.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(li, true); }
+            });
+        });
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
         list.classList.add("is-waiting");
         const io = new IntersectionObserver(function (entries) {
             if (!entries[0].isIntersecting) return;
             list.classList.remove("is-waiting");
             io.disconnect();
-        }, { threshold: 0.35 });
+        }, { threshold: 0.3 });
         io.observe(list);
-        list.querySelectorAll(".ga-val").forEach(function (li) {
-            li.addEventListener("click", function () {
-                li.classList.remove("is-play");
-                void li.offsetWidth;
-                li.classList.add("is-play");
-            });
-        });
     })();
 
 })();

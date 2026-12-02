@@ -3112,29 +3112,33 @@ body.ga-thumb-on #ball {
     .ga-goods-title { font-size: 11vw !important; }
 }
 
-/*----------------------------------------*/
-/*  About: what we work by, as five tiles (Joey, 2 Dec 2026: "something way more interesting for the skilled
-    operators etc... more compact and interactive / visually interesting. Icons, animations"). The tiles sit
-    edge to edge like the colour swatches in the Good Apples brand guide (Pulp White #F3F2EE, Skin Green
-    #9DC93B, Core Green #0D3B01, Accent Plum #40303A), each with an icon in the guide's hand-drawn marker
-    style (Claude tools/value_icons.py). The icons draw themselves in when the row comes into view; on a
-    desktop the tile under the mouse widens, shows its line and replays its icon (the eye blinks, the
-    battery charges, the sun comes up, the apple hops). Phones swipe through them. main.js section 21. */
-/*----------------------------------------*/
-.ga-vals-area { background: #0A0A0A; padding: clamp(56px, 6vw, 120px) 0; }
-.ga-vals { list-style: none; margin: 0; padding: 0; display: flex; height: clamp(380px, 29vw, 540px); }
-.ga-val {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(18px, 1.7vw, 32px);
-    overflow: hidden;
-    outline: none;
-    transition: flex-grow .65s cubic-bezier(.2, .7, .2, 1);
+/* Joey, 2 Dec 2026 (later): the 6vw left-aligned version "doesn't look visually appealing or balanced". Now a
+   mid-size centred title on the same axis as the statement above, clearly smaller than it. */
+.ga-goods-head { justify-content: center; margin-bottom: clamp(26px, 2.6vw, 48px); }
+.ga-goods-title { font-size: clamp(30px, 3vw, 58px) !important; text-align: center; }
+.ga-intro-area + .ga-work-area { padding-top: clamp(30px, 3vw, 60px); }
+@media (max-width: 767px) {
+    .ga-goods-title { font-size: 8.4vw !important; }
 }
+.ga-goods-title { text-wrap: balance; }
+/* no orphans in any big heading (Joey, 2 Dec 2026: "orphan is ick") */
+.ga-case-head .ga-case-title, .ga-val-name, .ga-game-title, .ga-play-title, .ga-foot-big { text-wrap: balance; }
+
+/*----------------------------------------*/
+/*  About: what we work by, as strips (Joey, 2 Dec 2026: "something way more interesting... compact and interactive...
+    Icons, animations", then the boxed tiles looked "like a static design mockup with the padded black bg... something
+    interactive with hovers to expand one and collapse others"). Full-width strips in the brand guide's colours (Skin
+    Green #9DC93B, Pulp White #F3F2EE, Core Green #0D3B01, Accent Plum #40303A), edge to edge in the page flow. One strip
+    is open (big icon, name, line); the others are narrow with the name running up the side. The strip under the
+    mouse opens and the rest close, and stays open when the mouse leaves. The icons are hand-drawn marker strokes in the
+    guide's style (Claude tools/value_icons.py) that draw themselves in, and replay when a strip opens (the eye blinks,
+    the battery charges, the sun comes up, the apple hops). Phones: an accordion, tap a row to open it. main.js 21. */
+/*----------------------------------------*/
+.ga-vals-area { position: relative; }
+.ga-vals { list-style: none; margin: 0; padding: 0; display: flex; height: clamp(480px, 72vh, 760px); }
+.ga-val { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; outline: none; cursor: pointer; transition: flex-grow .75s cubic-bezier(.2, .7, .2, 1); }
+.ga-val.is-open { flex-grow: 4.2; cursor: default; }
+.ga-val:focus-visible { outline: 3px solid var(--ga-accent); outline-offset: -3px; }
 .ga-val--skin { background: #9DC93B; color: #0D3B01; }
 .ga-val--pulp { background: #F3F2EE; color: #0D3B01; }
 .ga-val--core { background: #0D3B01; color: #F3F2EE; }
@@ -3144,7 +3148,17 @@ body.ga-thumb-on #ball {
 .ga-val:nth-child(3) { --t: .24s; }
 .ga-val:nth-child(4) { --t: .36s; }
 .ga-val:nth-child(5) { --t: .48s; }
-.ga-val-icon { display: block; width: clamp(84px, 7.6vw, 144px); height: auto; overflow: visible; }
+.ga-val-icon {
+    position: absolute;
+    left: clamp(20px, 2vw, 40px);
+    top: clamp(24px, 2.8vw, 52px);
+    display: block;
+    width: clamp(56px, 4.4vw, 84px);
+    height: auto;
+    overflow: visible;
+    transition: width .75s cubic-bezier(.2, .7, .2, 1);
+}
+.ga-val.is-open .ga-val-icon { width: clamp(110px, 9vw, 170px); }
 .ga-val-icon path {
     fill: none;
     stroke: currentColor;
@@ -3157,70 +3171,67 @@ body.ga-thumb-on #ball {
 }
 .ga-vals.is-waiting .ga-val-icon path { stroke-dashoffset: 1; transition: none; }
 .ga-val-icon g { transform-box: fill-box; transform-origin: 50% 50%; }
+.ga-val-tab {
+    position: absolute;
+    left: clamp(20px, 2vw, 40px);
+    bottom: clamp(24px, 2.8vw, 52px);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font: 500 clamp(20px, 1.6vw, 30px)/1 var(--ga-ff-heading);
+    letter-spacing: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: opacity .3s ease .4s;
+}
+.ga-val.is-open .ga-val-tab { opacity: 0; transition-delay: 0s; }
+.ga-val-text {
+    position: absolute;
+    left: clamp(24px, 2.6vw, 52px);
+    bottom: clamp(24px, 2.8vw, 52px);
+    width: min(38vw, 620px);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+.ga-val.is-open .ga-val-text { opacity: 1; transform: none; pointer-events: auto; transition: opacity .5s ease .4s, transform .6s cubic-bezier(.2, .7, .2, 1) .4s; }
 .ga-val-name {
     margin: 0;
     font-family: var(--ga-ff-heading);
     font-weight: 500;
-    font-size: clamp(22px, 1.9vw, 38px);
+    font-size: clamp(34px, 3.4vw, 66px);
     line-height: 0.92;
     letter-spacing: 0;
     text-transform: uppercase;
     color: inherit;
+    text-wrap: balance;
 }
-.ga-val-copy {
-    margin: clamp(10px, 1vw, 16px) 0 0;
-    max-width: 24em;
-    font: 400 clamp(14px, 1vw, 17px)/1.45 var(--ga-ff-ui);
-    color: inherit;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .35s ease, transform .35s ease;
-}
-/* desktop with a mouse: the tile under the mouse widens and shows its line */
-@media (hover: hover) and (pointer: fine) and (min-width: 992px) {
-    .ga-val:hover, .ga-val:focus-visible { flex-grow: 1.8; }
-    .ga-val:hover .ga-val-copy, .ga-val:focus-visible .ga-val-copy { opacity: .9; transform: none; transition-delay: .25s; }
-    .ga-val:hover .ga-val-icon path, .ga-val:focus-visible .ga-val-icon path { animation: ga-redraw .9s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
-    .ga-val-operators:hover .gi-pencil { animation: ga-write .9s ease-in-out .1s; }
-    .ga-val-honesty:hover .gi-eye { animation: ga-blink .32s ease-in-out .95s 2; }
-    .ga-val-active:hover .gi-sun { animation: ga-rise 1s cubic-bezier(.2, .7, .2, 1) .2s both; }
-    .ga-val-humans:hover .gi-apple { animation: ga-hop .8s cubic-bezier(.3, .7, .3, 1) .9s; }
-}
+.ga-val-copy { margin: clamp(12px, 1.2vw, 20px) 0 0; max-width: 26em; font: 400 clamp(16px, 1.15vw, 20px)/1.45 var(--ga-ff-ui); color: inherit; opacity: .9; }
+/* a strip opened by the mouse or a tap replays its icon */
 .ga-val.is-play .ga-val-icon path { animation: ga-redraw .9s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
+.ga-val-operators.is-play .gi-pencil { animation: ga-write .9s ease-in-out .1s; }
+.ga-val-honesty.is-play .gi-eye { animation: ga-blink .32s ease-in-out .95s 2; }
+.ga-val-active.is-play .gi-sun { animation: ga-rise 1s cubic-bezier(.2, .7, .2, 1) .2s both; }
+.ga-val-humans.is-play .gi-apple { animation: ga-hop .8s cubic-bezier(.3, .7, .3, 1) .9s; }
 @keyframes ga-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes ga-write { 0%, 100% { transform: none; } 30% { transform: translate(5px, -3px) rotate(-7deg); } 65% { transform: translate(-3px, 2px) rotate(4deg); } }
 @keyframes ga-blink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.08); } }
 @keyframes ga-rise { from { transform: translateY(30px); } to { transform: none; } }
 @keyframes ga-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-14px) rotate(-6deg); } 55% { transform: translateY(0) scale(1.04, .96); } 75% { transform: translateY(-5px) rotate(3deg); } }
-/* phones and tablets: a row you swipe through, each tile with its line showing */
+/* phones and tablets: an accordion, one row open at a time */
 @media (max-width: 991px), (hover: none) {
-    .ga-vals { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -15px; padding: 0 15px; }
-    .ga-vals::-webkit-scrollbar { display: none; }
-    .ga-val { flex: 0 0 min(76vw, 380px); min-height: clamp(400px, 110vw, 460px); scroll-snap-align: start; scroll-margin-left: 15px; }
-    .ga-val-copy { opacity: .9; transform: none; }
-    .ga-val-name { font-size: clamp(26px, 7.2vw, 34px); }
+    .ga-vals { flex-direction: column; height: auto; }
+    .ga-val { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 18px 16px; transition: none; }
+    .ga-val-icon, .ga-val.is-open .ga-val-icon { position: static; width: 54px; transition: none; }
+    .ga-val-tab { display: none; }
+    .ga-val-text, .ga-val.is-open .ga-val-text { position: static; width: auto; opacity: 1; transform: none; pointer-events: auto; transition: none; }
+    .ga-val-name { font-size: clamp(24px, 6.6vw, 32px); }
+    .ga-val-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1); }
+    .ga-val.is-open .ga-val-more { grid-template-rows: 1fr; }
+    .ga-val-more > div { min-height: 0; overflow: hidden; }
+    .ga-val-copy { margin-top: 8px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .ga-val, .ga-val-icon path, .ga-val-copy { transition: none; }
+    .ga-val, .ga-val-icon, .ga-val-icon path, .ga-val-text, .ga-val-tab, .ga-val-more { transition: none !important; }
     .ga-val-icon path, .ga-val-icon g { animation: none !important; }
 }
-/* the line under each name opens out (rows 0fr to 1fr), so at rest the name sits at the foot of the tile */
-.ga-val-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2, .7, .2, 1); }
-.ga-val-more > div { min-height: 0; overflow: hidden; }
-@media (hover: hover) and (pointer: fine) and (min-width: 992px) {
-    .ga-val:hover .ga-val-more, .ga-val:focus-visible .ga-val-more { grid-template-rows: 1fr; }
-}
-@media (max-width: 991px), (hover: none) {
-    .ga-val-more { grid-template-rows: 1fr; }
-    .ga-val { min-height: clamp(320px, 88vw, 380px); }
-    .ga-val-icon { width: clamp(88px, 24vw, 120px); }
-}
-/* Joey, 2 Dec 2026 (later): the 6vw left-aligned version "doesn't look visually appealing or balanced". Now a
-   mid-size centred title on the same axis as the statement above, clearly smaller than it. */
-.ga-goods-head { justify-content: center; margin-bottom: clamp(26px, 2.6vw, 48px); }
-.ga-goods-title { font-size: clamp(30px, 3vw, 58px) !important; text-align: center; }
-.ga-intro-area + .ga-work-area { padding-top: clamp(30px, 3vw, 60px); }
-@media (max-width: 767px) {
-    .ga-goods-title { font-size: 8.4vw !important; }
-}
-.ga-goods-title { text-wrap: balance; }
