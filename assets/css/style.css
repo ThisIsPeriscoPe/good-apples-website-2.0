@@ -3050,3 +3050,48 @@ body.ga-thumb-on #ball {
 .ga-intro-area:not(.ga-studio-hero-area) { padding-top: clamp(20px, 2.5vw, 48px); }
 .ga-intro-area:not(.ga-studio-hero-area) .ga-intro.ga-stage { padding-top: clamp(48px, 5.5vw, 104px); }
 .ga-intro-area:not(.ga-studio-hero-area) .ga-intro .ga-float-b { top: 0; }
+
+/*----------------------------------------*/
+/*  Headings in Coolvetica caps (Joey, 2 Dec 2026: Martin isn't a fan of the narrow Helvetica, "could we try
+    coolvetica all caps? logo can stay as is"). Typodermic's Coolvetica Rg. Its free desktop licence does not
+    cover embedding in websites, so no font file ships: the stack uses the copy installed on the viewer's
+    computer (Joey's Mac has it; Chrome uses installed fonts, Safari doesn't) and falls back to Helvetica Neue
+    Medium. Before launch: buy a MyFonts webfont licence and self-host it. The half-width squash is off
+    everywhere. Coolvetica runs ~1.72x wider than the squash at the same size (measured from the font files),
+    so the sizes are retuned, with the one-line words sized so even the Helvetica fallback fits. */
+/*----------------------------------------*/
+:root {
+    --ga-ff-heading: "Coolvetica Rg", "Coolvetica", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ga-squash: scaleX(1);
+}
+.ga-case-head .ga-case-title,
+.ga-foot-line,
+.ga-service-name,
+.ga-svcA-word span,
+.ga-sq-in { width: auto; transform: none; }
+.ga-case-head .ga-case-title { font-size: clamp(44px, 6vw, 116px); line-height: 0.9; }
+.ga-foot-big { font-size: clamp(32px, 5.2vw, 100px); line-height: 0.92; }
+.ga-service-name { font-size: clamp(26px, 2.6vw, 50px); line-height: 0.9; }
+.ga-menu-list a { font-size: clamp(44px, min(5.6vw, 9.5vh), 84px); transform: none; }
+.ga-menu-list a:hover { transform: translateX(clamp(8px, 1.2vw, 22px)); }
+.ga-svcA-word { font-size: clamp(44px, 6.2vw, 120px); line-height: 0.88; }
+.ga-values .ga-svcA-word { font-size: clamp(34px, 4.2vw, 80px); }
+.ga-stage .ga-sq { width: min(64vw, 100%); font-size: clamp(34px, 4.8vw, 96px) !important; line-height: 0.92 !important; }
+.ga-contact-stage .ga-sq { font-size: clamp(56px, 8vw, 156px) !important; }
+@media (max-height: 640px) {
+    .ga-menu-list a { font-size: clamp(22px, 6.5vh, 40px); }
+}
+@media (max-width: 767px) {
+    .ga-foot-big { font-size: 7.4vw; }
+    .ga-svcA-word { font-size: 12.5vw; }
+    .ga-values .ga-svcA-word { font-size: 10vw; }
+    .ga-stage .ga-sq { width: 100%; font-size: 9.6vw !important; }
+    .ga-contact-stage .ga-sq { font-size: 15vw !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ga-menu-list a:hover, .ga-service:hover .ga-service-name { transform: none; }
+}
+/* the values: with the smaller Coolvetica words, top-align the row so the word lines up with its copy */
+.ga-values .ga-svcA-row { align-items: start; }
+.ga-values .ga-svcA-num { padding-top: 0.5em; }
+.ga-values .ga-svcA-copy { margin: 0.35em 0 0; }

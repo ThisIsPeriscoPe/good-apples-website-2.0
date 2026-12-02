@@ -53,8 +53,24 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 2 Dec 2026 (late): headings in Coolvetica caps (trial)**
+- Joey: Martin "isn't fan of the narrow helvetica... could we try coolvetica all caps? logo can stay as is".
+  Every squashed heading (statements, services and values words, case titles, footer line, menu, Let's talk)
+  is now Coolvetica Rg in caps at normal width; the squash is off (`--ga-squash: scaleX(1)`, the 200% wrappers
+  reset). Coolvetica runs ~1.72x wider than the squash at the same size, so sizes were retuned (block at the end
+  of style.css; measurements in `Claude tools/type-spec.md`). The logo SVG is unchanged.
+- Licence (checked 2 Dec on typodermicfonts.com/license and /coolvetica): the free desktop licence excludes
+  "Embedding in websites"; web use needs a paid MyFonts webfont licence. So no font file ships: the stack is
+  `"Coolvetica Rg", ..., "Helvetica Neue"`, which uses the copy installed on the viewer's computer (Joey's Mac
+  has it, in Chrome; Safari ignores user-installed fonts). Anyone without it sees Helvetica Neue Medium caps.
+  Martin needs the free desktop font installed to see it, or screenshots. Before launch: Joey/Martin to buy the
+  MyFonts webfont licence if Coolvetica stays; then self-host the licensed WOFF2.
+
 **Open (2 Dec 2026)**
 - Joey to pick the home services photos from the sheet (one number per group), then swap them in (see below).
+- Coolvetica: Martin's verdict on the trial, and the MyFonts webfont licence if it stays (Joey/Martin).
+- Easter egg (Joey's idea, 2 Dec): Claude suggested unbeatable noughts and crosses with apples, a one-move chess
+  puzzle, or a bad-apples catch game; waiting on Joey's pick.
 - Martin's call on more or fewer case studies (fewer could use Performance Lab's big two-up cards).
 - The 1 Dec "next up" (services as a reconnectmethod.fr list, the "hectic" hover thumbnails) is done: services A, live.
 
