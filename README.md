@@ -53,6 +53,42 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 7 Dec 2026 (evening): home hero frames redone**
+- His notes on the first set of 10: Rygg, Volk and TreeArc good, but Rygg and Volk cropped "like you were drunk";
+  Switch and BSKT "trash"; Fjord "the busiest marble pattern", and he asked for "anything clean with people in it that
+  is candid/shows expression"; She Means Business "could be something else like design mockup"; BikeChain "are you
+  drunk?"; Sprout and Veteran Games "meh". On the next round (shown as a sheet, never live): "switch, sprout, bskt,:
+  better, but we can do better still".
+- Live now: same 10 slots and file names in `assets/img/banner/`, each changed src stamped `?v=20261207e`.
+  - TreeArc: unchanged.
+  - She Means Business: the poster mockup (three "she means..." posters on a wall, Drive id
+    16GDKBTLhc_6DS7-EUM2-MxLDpEIFIcLK), `outpaint smb_posters -410 384 7209`.
+  - Rygg: IMG_5814 again, reframed so heads and bars sit clear: `bgext IMG_5814 -961 -515 6532` (hue 96-114, S>=20,
+    V>=200).
+  - Fjord: the woman laughing in the stone ice bath, a frame at 2.4s of the Fjord homepage film, 200px of tiles added
+    on top: `outpaint <frame> 0 -200 1920`.
+  - Veteran Games: Drive vg_498 (15FwyriXW0h0pguO393nJIVnBnQD47Ry6), crop 0 900 3648.
+  - BikeChain: the site's own work thumb (`work/bikechain.jpg`), crop 0 0 1600.
+  - CMBT: the old Volk frame, `bgext -144 0 1800` (96-114, 20, 200).
+  - BSKT: Ryan House shoot P1021164 (BSKT Drive): the Davidson Plum pack on the dining table, the couple behind.
+    `outpaint P1021164 -900 0 4140`, then the added wall on the left blurred to the photo's own bokeh (LaMa leaves
+    streaks on big soft areas).
+  - Switch: DSC08481 from the Switch lifestyle shoot (smiling on the stairs with a mug), crop 288 0 4600. That shoot is
+    private to its owner: the link URLs return a sign-in page, but the Drive connector's download_file_content gets
+    files up to 10MB.
+  - Sprout: 051A5289 (mum and son on the pink sofa, him drinking from the heart cup), crop 0 0 6300.
+  - Framing, --pos-m / --pos-t: smb 60/62, rygg 74/65, fjord 63/67, vg 90/90, bike 79/83, cmbt 83/83, bskt 56/58,
+    switch 50/48, sprout 41/45. On phones Sprout sits on mum's face: both faces don't fit the strip, and the boy's face
+    cut in half looked wrong.
+  - Checked frame by frame at 1891x929, 1440x900, 1024x768, 768x1024 and 390x844. The known gap stays: at 1024x768 the
+    wordmark nips Rygg's arm and the bottom corner of the BSKT pack.
+  - Tried and dropped: Switch on the arch window seat (head cut, plain white wall under the logo), the Sprout laughing
+    toddler (mum hidden behind her hair) and the backlit pair (hazy, head cut), the BSKT bar with paint (the added left
+    side looked fake). The Drive folder "day1" next to the BSKT shoots is another brand's shoot (tubs marked CHEF).
+  - Trying candidates: `node "Claude tools/banner_try.mjs" <out> http://127.0.0.1:4321/ <cands.json> <sizes>` puts
+    them behind the real hero (the base URL needs its trailing slash, or every shot comes out white).
+    `hero_frames.mjs` shoots the frames as built.
+
 **Joey's calls, 7 Dec 2026 (afternoon): "???", Zesty thumb, home banner**
 - "???" (a case page screenshot): the home work-title change (bigger, centred `.ga-goods-title`) also hit the "More good
   ones" row on all 20 case pages, so the All work button sat jammed against the title. `.ga-goods-head` now stacks
@@ -69,7 +105,8 @@ Read this first when picking the project up, from either Claude account.
     script (ExtendScript's syntheticFill errors "not available"), and LaMa beat content-aware fill.
 - "main page can we make the Hero gif banner instead have Treearc, she means business, rygg, fjord, veteran games,
   bikechain, cmbt, bskt, switch, sprout. please only choose clean visually aethetic images that dont clash with text
-  overlayed on it": the flipbook is now those 10, in that order, `assets/img/banner/<brand>.jpg` (1800x1200). Every
+  overlayed on it" (frames replaced the same evening, see above): the flipbook is now those 10, in that order,
+  `assets/img/banner/<brand>.jpg` (1800x1200). Every
   frame keeps its subject right of the wordmark (36% across or more at 1891x929) with calm photo behind the logo.
   The old 15 frames (frame-01..16.jpg) are deleted from the repo (in git history).
   - TreeArc: the business cards (`work/treearc/treearc-2.jpg`), concrete softened behind the cards so the first
