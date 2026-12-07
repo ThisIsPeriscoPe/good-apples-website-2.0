@@ -7,7 +7,7 @@ the folder over HTTP (the fonts need a real origin, so `file://` won't do).
 python3 -m http.server 4321
 ```
 
-## Handoff (updated 2 Dec 2026)
+## Handoff (updated 7 Dec 2026)
 
 Read this first when picking the project up, from either Claude account.
 
@@ -52,6 +52,20 @@ Read this first when picking the project up, from either Claude account.
   logo use (Monotype).
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
+
+**Joey's calls, 7 Dec 2026: "studio page is cooked"**
+- Two faults on the live About page, both from 2 Dec work:
+  1. The values' phone rules (icon row + one panel, `.ga-vals-panel`) were deleted by accident when the old games
+     styles were cut out by marker range: the phone block sat between those markers. Desktop then showed the phone
+     panel under the strips (a second "Skilled Operators" hanging below them) and phones fell back to the cluttered
+     accordion. Restored from commit 489d60d.
+  2. Archivo sets wider than the squashed Helvetica / Coolvetica it replaced, so the hook ran into the photo top right
+     and the closing statement touched the bottle. The statement column is now 56vw (`.ga-stage .ga-sq`), clear of
+     both photos at every size.
+- New check in `Claude tools/qa.mjs` (reported as clashSteps): a heading line running into a `.ga-float` photo, and the
+  same heading visible twice on one screen. It flags both faults on the old live page and passes on the fix.
+- Lesson: when cutting CSS by marker range, assert that nothing unrelated is inside the range, and re-shoot every page
+  that shares the stylesheet at desktop and phone, not only the page being changed.
 
 **Joey's calls, 2 Dec 2026 (night): Take five rebuilt as Good Apples 2000, values on phones, no orphans**
 - Joey wanted an easter egg ("like a game of chess? tie it into strategy"), liked all three game ideas, and asked for

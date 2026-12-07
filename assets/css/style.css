@@ -3558,3 +3558,35 @@ p, li, figcaption { text-wrap: pretty; }
     .ga-door-desk { height: 124px; gap: 0; padding: 10px 4px; background-size: 150px auto, 4px 4px; background-position: right -24px center, 0 0; }
     .ga-door-icon { width: 76px; }
 }
+
+/* Restored 7 Dec 2026: these phone rules for the values (icon row + one panel) were cut by mistake with the old games
+   styles on 2 Dec, which put the phone panel on desktop under the strips and brought back the cluttered accordion. */
+/* Phones and tablets, second go (Joey, 2 Dec 2026: the stacked accordion "feels so text cluttered"): a row of five
+   colour squares with just the icons, and one panel underneath with the open value's name and line, in its colour.
+   Tap a square to switch. */
+.ga-vals-panel { display: none; }
+@media (max-width: 991px), (hover: none) {
+    .ga-vals { flex-direction: row; height: auto; }
+    .ga-val { flex: 1 1 0; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1.08; padding: 0; }
+    .ga-val-icon, .ga-val.is-open .ga-val-icon { position: static; width: 60%; max-width: 72px; }
+    .ga-val-tab, .ga-val-text { display: none; }
+    .ga-vals-panel { display: block; min-height: 172px; padding: 22px 20px 28px; }
+    .ga-vals-panel .ga-val-name { font-size: clamp(24px, 6.4vw, 34px); }
+    .ga-vals-panel .ga-val-copy { margin-top: 10px; max-width: 30em; font-size: 16px; }
+    .ga-vals-panel.is-in > * { animation: ga-panel-in .35s ease both; }
+    .ga-vals-panel.is-in > .ga-val-copy { animation-delay: .06s; }
+}
+@keyframes ga-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 991px), (hover: none) {
+    /* the open square widens like the desktop strips; the row stays short so the panel does the talking */
+    .ga-vals { height: clamp(112px, 30vw, 160px); }
+    .ga-val { aspect-ratio: auto; }
+    .ga-val.is-open .ga-val-icon { width: auto; height: 62%; max-width: none; }
+    .ga-val:not(.is-open) .ga-val-icon { width: 62%; max-width: 46px; }
+}
+
+/* Big statements in Archivo (Joey, 7 Dec 2026: "studio page is cooked"): Archivo sets wider than the squashed Helvetica
+   and Coolvetica it replaced, so a full line reached the photos either side (the About hook ran into the photo top
+   right). The column is now 56vw, clear of both photos (left photo ends at 15.5vw, right photo starts at 82.4vw). */
+.ga-stage .ga-sq { width: min(56vw, 100%); }
+@media (max-width: 767px) { .ga-stage .ga-sq { width: 100%; } }
