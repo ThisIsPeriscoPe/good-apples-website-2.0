@@ -1948,6 +1948,38 @@ body.ga-thumb-on #ball {
     margin-top: -130px;
 }
 
+/* Each frame is composed for the wide crop: subject right of centre, calm on
+   the left where the wordmark sits (Joey, 7 Dec 2026: "only choose clean
+   visually aethetic images that dont clash with text overlayed on it").
+   Anchored left so a narrower laptop window (16:10) trims the right edge
+   instead of sliding the subject under the wordmark; squarer windows centre
+   it; upright screens only see a strip, so each frame names its own
+   (style="--pos-m: x% 50%" in index.html, --pos-t for upright tablets). */
+.ga-hero .ga-banner-frame {
+    object-position: 0% 50%;
+}
+
+@media (max-aspect-ratio: 3/2) {
+    .ga-hero .ga-banner-frame {
+        object-position: 50% 50%;
+    }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .ga-hero .ga-banner-frame {
+        object-position: var(--pos-m, 50% 50%);
+    }
+}
+
+/* Upright tablets see a wider strip than a phone; where the phone's strip
+   would leave a sliver of a second subject at the edge, the frame says where
+   to sit instead (--pos-t). */
+@media (max-aspect-ratio: 1/1) and (min-width: 600px) {
+    .ga-hero .ga-banner-frame {
+        object-position: var(--pos-t, var(--pos-m, 50% 50%));
+    }
+}
+
 /* The frames are photographs, so the cream wordmark needs a floor to sit on.
    Weighted to the bottom, where the lockup is, with a lighter band across
    the top for the menu button; the middle stays almost clear so the gif

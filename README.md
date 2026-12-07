@@ -53,6 +53,56 @@ Read this first when picking the project up, from either Claude account.
 - The Spiritland idea not used yet: the whole page fading from white to black as you scroll into
   a dark section (their trigger: the section top 300px from the window top, 1.5s fade).
 
+**Joey's calls, 7 Dec 2026 (afternoon): "???", Zesty thumb, home banner**
+- "???" (a case page screenshot): the home work-title change (bigger, centred `.ga-goods-title`) also hit the "More good
+  ones" row on all 20 case pages, so the All work button sat jammed against the title. `.ga-goods-head` now stacks
+  title and button in a centred column (home has no button there). qa.mjs's clash check now also flags a `.ga-box`
+  button less than 8px from a heading on the same line. Live 9a16fab, checked on kioni at 1891x929 and 390x844.
+- "zesty paws thumb gen remove area looks a bit fucked still": the type ("Zesty Pause") was removed again, this time
+  with LaMa, an inpainting model built for taking text off photos, run locally on just the dilated letter shapes
+  (old fill was Photoshop content-aware over a block twice the size). Tool: `Claude tools/lama/` (`venv/bin/python
+  lama_fill.py <image> <mask> <out>`, model `model/lama_fp32.onnx` from Hugging Face Carve/LaMa-ONNX). Master:
+  `Assets/Zesty Paws retouch/Zesty Pause lab, type removed (LaMa, 7 Dec) 720x900.png`, mask `lama_mask_7dec.png`.
+  Thumb = crop (0,40,720,760) to 1000x1000, live 7c7e823 (image links stamped `?v=20261207c`).
+  - Tried and dropped: rebuilding the fur from the lab video (DYfG8SlkXSr): "esty" sits in the same place in every
+    frame, and the patches from the moving letters came out blotchy. Photoshop Generative Fill can't be run from a
+    script (ExtendScript's syntheticFill errors "not available"), and LaMa beat content-aware fill.
+- "main page can we make the Hero gif banner instead have Treearc, she means business, rygg, fjord, veteran games,
+  bikechain, cmbt, bskt, switch, sprout. please only choose clean visually aethetic images that dont clash with text
+  overlayed on it": the flipbook is now those 10, in that order, `assets/img/banner/<brand>.jpg` (1800x1200). Every
+  frame keeps its subject right of the wordmark (36% across or more at 1891x929) with calm photo behind the logo.
+  The old 15 frames (frame-01..16.jpg) are deleted from the repo (in git history).
+  - TreeArc: the business cards (`work/treearc/treearc-2.jpg`), concrete softened behind the cards so the first
+    frame (the one the page waits for) is 507KB, not 780KB.
+  - She Means Business: PewPew shoot 33317 (three women, two dogs), field widened left and top.
+  - Rygg: IMG_5814 (the couple) with clean sky added top and left. Before, heads were cut and an arm sat by GOOD.
+  - Fjord: Si Studio, centred. BikeChain: the Santini aerial switchback still.
+  - Veteran Games: the VG site's own home hero (climbers on the wall), sky added on top so no head is cut.
+    Every other VG shot had people right across the bottom left.
+  - CMBT: the existing Volk Bar frame, sky added top and left so the arm and bar clear the wordmark (source kept as
+    `Assets/CMBT/Volk Bar banner frame (old hero frame-13, 1800x1200).jpg`).
+  - BSKT: Vanilla Cacao pack on orange (Best picks 04), orange carried on so the pack sits right. The old red frame
+    had a hand under the wordmark.
+  - Switch: thermal and vitality jars on the grey seamless, widened. The Alpha shot was dropped: the jar sat under
+    APPLES and its base was cut off.
+  - Sprout: the kid with the flower from the brand film at 0.2s (`Assets/Sprout/Sprout film frame 0.2s, clean
+    (2048x1080).png`), background widened left and top.
+  - Framing: frames anchor left on wide screens, so a 16:10 laptop trims the right edge instead of sliding the subject
+    under the wordmark. They centre at 3:2 and squarer. Phones and upright tablets show a strip, set per frame with
+    `--pos-m` / `--pos-t` in index.html (riders for BikeChain, Volk's face for CMBT, the label for BSKT). Checked
+    frame by frame at 1891x929, 1440x789, 1440x900, 1024x768, 768x1024 and 390x844. Known gap: at 1024x768 landscape
+    the wordmark is 19vw and still overlaps the Rygg couple and the CMBT bar. Fixing that needs a smaller wordmark.
+  - Tools in `Claude tools/lama/`: `bgext.py` adds smooth backdrop (sky, seamless), because LaMa blotches big flat
+    areas. `mirext.py` mirrors an out-of-focus background. `outpaint.py` is LaMa canvas extension, and
+    `lama_band.py` repaints the mirror seam. `bskt_frame.py` makes the BSKT frame. `Claude tools/hero_frames.mjs`
+    shoots each frame of the real hero at any sizes.
+  - Recipes, as window x0 y0 w in source px: rygg `bgext IMG_5814 -1200 -800 6960` (hue 98-110, S>=25, V>=200).
+    cmbt `bgext <old frame-13> -508 -338 2308` (100-112, 30, 180, fade 700, feather 72). switch
+    `bgext "Switch thermal and vitality" -420 -80 2040` (0-180, S<=15, 200). vg `outpaint home-hero-poster 245
+    -200 2758` (win 512). smb `mirext 33317 -198 -132 2198` (maxblur 1.5), then `lama_band` x 132-196 and y 84-134.
+    sprout `mirext <film frame> -215 -100 1770`, LaMa on the top 102px, then `lama_band` x 187-251. bike: crop 0,0,1620
+    of the 1920x1080 still. fjord: centred 3:2.
+
 **Joey's calls, 7 Dec 2026: "studio page is cooked"**
 - Two faults on the live About page, both from 2 Dec work:
   1. The values' phone rules (icon row + one panel, `.ga-vals-panel`) were deleted by accident when the old games
@@ -724,7 +774,8 @@ Read this first when picking the project up, from either Claude account.
    long as the copy doesn't claim the brand or packaging), and "business
    cards are fine for treearc", staff details on them are fine. No cleaner
    TreeArc image beat the cards, and the cards are back in the TreeArc
-   gallery too. Frames live in `assets/img/banner/frame-01..16.jpg`.
+   gallery too. (Superseded 7 Dec 2026: the hero is now 10 brand frames, `assets/img/banner/<brand>.jpg`, see
+   Joey's calls, 7 Dec afternoon.)
 
 **Where things live**
 - Hero contact sheet: Desktop/Good Apples/Web/Work hero picks (17 Nov).jpg.
@@ -909,7 +960,7 @@ assets/fonts/         Archivo variable (OFL). Unused since 24 Nov 2026: the logo
                       assets/img/ga-logo.svg (Helvetica Neue Bold, half width)
 assets/vendor/        GSAP + ScrollTrigger + ScrollSmoother, Swiper
 assets/img/hero/      hero grid thumbnails, cropped per subject
-assets/img/banner/    16 frames for the full-bleed flipbook band
+assets/img/banner/    10 brand frames (1800x1200) for the hero flipbook
 images/               original uncropped source images
 ```
 
