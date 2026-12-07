@@ -3590,3 +3590,6 @@ p, li, figcaption { text-wrap: pretty; }
    right). The column is now 56vw, clear of both photos (left photo ends at 15.5vw, right photo starts at 82.4vw). */
 .ga-stage .ga-sq { width: min(56vw, 100%); }
 @media (max-width: 767px) { .ga-stage .ga-sq { width: 100%; } }
+/* Case pages' "More good ones" row (Joey, 7 Dec 2026: "???", the All work button was jammed against the bigger centred
+   title after the home change): title and button stack, centred, like About us under the home intro. Home has no button. */
+.ga-goods-head { flex-direction: column; align-items: center; gap: clamp(14px, 1.4vw, 22px); }
